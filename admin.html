@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RICK TOWN — لوحة تحكم البيجر (المسؤولين)</title>
+    <style>
+        :root {
+            --bg: #070b12;
+            --card: #101724;
+            --card-2: #172133;
+            --accent: #38bdf8;
+            --green: #22c55e;
+            --amber: #f59e0b;
+            --red: #ef4444;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, sans-serif; }
+        body {
+            background: var(--bg);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .panel {
+            width: 100%;
+            max-width: 540px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+        }
+        h1 { font-size: 1.3rem; color: var(--accent); margin-bottom: 6px; }
+        p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 18px; }
+
+        .input-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        input {
+            width: 100%;
+            background: var(--card-2);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            outline: none;
+            text-align: center;
+        }
+        input:focus { border-color: var(--accent); }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .btn {
+            background: var(--card-2);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 14px 8px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+        .btn.amber { color: var(--amber); }
+        .btn.amber:hover { border-color: var(--amber); }
+        .btn.red { color: var(--red); }
+        .btn.red:hover { border-color: var(--red); }
+
+        .send-btn {
+            width: 100%;
+            background: var(--green);
+            color: #05160b;
+            border: none;
+            padding: 13px;
+            border-radius: 12px;
+            font-weight: 900;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .status {
+            margin-top: 14px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--green);
+            min-height: 22px;
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <!-- شاشة قفل المسؤولين -->
+    <div id="loginBox" class="panel">
+        <h1>🔒 دخول لوحة تحكم البيجر</h1>
+        <p>أدخل رمز المسؤولين (PIN) لفتح لوحة إرسال الشفرات</p>
+        <input type="password" id="pinInput" placeholder="رمز الدخول" style="margin-bottom: 12px;">
+        <button class="send-btn" onclick="checkPin()">دخول اللوحة</button>
+        <div id="loginMsg" class="status" style="color: var(--red);"></div>
+    </div>
+
+    <!-- لوحة إرسال الشفرات -->
+    <div id="controlBox" class="panel hidden">
+        <h1>📡 لوحة إرسال الشفرات — RICK TOWN</h1>
+        <p>أي شفرة ترسلها هنا تصل فوراً مع صوت تنبيه لأجهزة البيجر</p>
+
+        <div class="input-group">
+            <input type="text" id="unitInput" placeholder="الوحدة / القطاع (مثال: A-1)">
+            <input type="text" id="customCodeInput" placeholder="شفرة مخصصة (مثال: 10-71)">
+        </div>
+
+        <div class="grid">
+            <button class="btn" onclick="sendCode('10-4', 'normal')">10-4</button>
+            <button class="btn" onclick="sendCode('10-8', 'normal')">10-8</button>
+            <button class="btn" onclick="sendCode('10-7', 'normal')">10-7</button>
+            <button class="btn amber" onclick="sendCode('10-20', 'amber')">10-20</button>
+            <button class="btn amber" onclick="sendCode('10-32', 'amber')">10-32</button>
+            <button class="btn amber" onclick="sendCode('CODE-2', 'amber')">CODE-2</button>
+            <button class="btn red" onclick="sendCode('CODE-3', 'red')">CODE-3</button>
+            <button class="btn red" onclick="sendCode('10-99', 'red')">10-99</button>
+            <button class="btn red" onclick="sendCode('CODE-0', 'red')">CODE-0</button>
+        </div>
+
+        <button class="send-btn" onclick="sendCustom()">📤 إرسال الشفرة المخصصة</button>
+        <div id="statusMsg" class="status"></div>
+    </div>
+
+    <script>
+        // 1. نفس اسم القناة الموجودة في ملف pager.html
+        const CHANNEL_ID = 'ricktown_pager_live_9988';
+
+        // 2. رمز دخول المسؤولين (غيّره للي تبيه)
+        const ADMIN_PIN = '2026';
+
+        function checkPin() {
+            const val = document.getElementById('pinInput').value;
+            if (val === ADMIN_PIN) {
+                document.getElementById('loginBox').classList.add('hidden');
+                document.getElementById('controlBox').classList.remove('hidden');
+            } else {
+                document.getElementById('loginMsg').textContent = '❌ رمز الدخول غير صحيح';
+            }
+        }
+
+        async function sendCode(code, level = 'normal') {
+            const unit = document.getElementById('unitInput').value.trim().toUpperCase();
+            const cleanCode = code.trim().toUpperCase();
+            const status = document.getElementById('statusMsg');
+
+            status.style.color = '#38bdf8';
+            status.textContent = '⏳ جاري إرسال الشفرة...';
+
+            try {
+                await fetch(`https://ntfy.sh/${CHANNEL_ID}`, {
+                    method: 'POST',
+                    body: JSON.stringify({ code: cleanCode, unit, level })
+                });
+                status.style.color = '#22c55e';
+                status.textContent = `✅ تم بث الشفرة [${cleanCode}] لجميع أجهزة البيجر`;
+            } catch (e) {
+                status.style.color = '#ef4444';
+                status.textContent = '❌ تعذر الإرسال، تأكد من الاتصال بالإنترنت';
+            }
+        }
+
+        function sendCustom() {
+            const custom = document.getElementById('customCodeInput').value;
+            if (!custom.trim()) return;
+            const isDanger = custom.includes('99') || custom.includes('0') || custom.toUpperCase().includes('CODE-3');
+            sendCode(custom, isDanger ? 'red' : 'amber');
+            document.getElementById('customCodeInput').value = '';
+        }
+    </script>
+</body>
+</html>
