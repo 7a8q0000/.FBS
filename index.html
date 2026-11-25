@@ -3,54 +3,388 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منصة العدالة الجنائية</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <title>RICK TOWN — بيجر الشفرات (Code Pager)</title>
+    <style>
+        :root {
+            --bg: #050709;
+            --casing: #141920;
+            --screen: #08140d;
+            --lcd: #39ff88;
+            --lcd-dim: rgba(57, 255, 136, 0.22);
+            --danger: #ff4757;
+            --warn: #ffa502;
+            --border: #252f3d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Courier New", Courier, monospace;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #0e141c 0%, var(--bg) 75%);
+            color: var(--lcd);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .pager-device {
+            width: 100%;
+            max-width: 520px;
+            background: linear-gradient(180deg, #1b222c 0%, var(--casing) 100%);
+            border: 2px solid var(--border);
+            border-radius: 26px;
+            padding: 20px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255,255,255,0.08);
+        }
+
+        .device-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            color: #8b9bb0;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .led {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: var(--lcd);
+            box-shadow: 0 0 12px var(--lcd);
+            display: inline-block;
+            margin-left: 6px;
+        }
+
+        .led.alert {
+            background: var(--danger);
+            box-shadow: 0 0 14px var(--danger);
+            animation: blink 0.45s infinite alternate;
+        }
+
+        @keyframes blink {
+            from { opacity: 1; }
+            to { opacity: 0.2; }
+        }
+
+        .lcd-screen {
+            background: var(--screen);
+            border: 2px solid #163322;
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 18px;
+            box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.85);
+            position: relative;
+        }
+
+        .lcd-bar {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: rgba(57, 255, 136, 0.75);
+            border-bottom: 1px dashed var(--lcd-dim);
+            padding-bottom: 8px;
+            margin-bottom: 14px;
+        }
+
+        .active-code {
+            text-align: center;
+            padding: 12px 6px;
+        }
+
+        .code-big {
+            font-size: 2.3rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-shadow: 0 0 14px rgba(57, 255, 136, 0.55);
+            margin-bottom: 6px;
+        }
+
+        .code-big.red {
+            color: var(--danger);
+            text-shadow: 0 0 14px rgba(255, 71, 87, 0.65);
+        }
+
+        .code-big.amber {
+            color: var(--warn);
+            text-shadow: 0 0 14px rgba(255, 165, 2, 0.55);
+        }
+
+        .code-sub {
+            font-size: 0.95rem;
+            color: #b7ffd3;
+            letter-spacing: 1px;
+        }
+
+        .codes-pad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 9px;
+            margin-bottom: 14px;
+        }
+
+        .code-btn {
+            background: #0d1218;
+            border: 1px solid var(--border);
+            color: var(--lcd);
+            padding: 12px 6px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.12s ease;
+        }
+
+        .code-btn:hover {
+            background: #14221b;
+            border-color: var(--lcd);
+            transform: translateY(-1px);
+        }
+
+        .code-btn.danger {
+            color: var(--danger);
+        }
+
+        .code-btn.danger:hover {
+            border-color: var(--danger);
+            background: #231115;
+        }
+
+        .code-btn.warn {
+            color: var(--warn);
+        }
+
+        .code-btn.warn:hover {
+            border-color: var(--warn);
+            background: #241b0d;
+        }
+
+        .custom-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        input {
+            background: #0b0f14;
+            border: 1px solid var(--border);
+            color: var(--lcd);
+            padding: 10px;
+            border-radius: 9px;
+            font-size: 0.9rem;
+            outline: none;
+            text-align: center;
+        }
+
+        input:focus {
+            border-color: var(--lcd);
+        }
+
+        .send-btn {
+            background: var(--lcd);
+            color: #041109;
+            border: none;
+            padding: 0 16px;
+            border-radius: 9px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .history {
+            background: #0a0e13;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .history-title {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            color: #7c8da3;
+            margin-bottom: 8px;
+        }
+
+        .clear-link {
+            color: var(--danger);
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 0.78rem;
+        }
+
+        .log-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .log-row:last-child {
+            border-bottom: none;
+        }
+    </style>
 </head>
 <body>
-
-    <!-- الهيدر أو القائمة العلوية -->
-    <header>
-        <div class="logo">العدالة الجنائية</div>
-        <nav>
-            <a href="#about">عن الموقع</a>
-            <a href="#fields">المجالات</a>
-            <a href="#resources">المراجع</a>
-        </nav>
-    </header>
-
-    <!-- الواجهة الرئيسية -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1>بوابة علوم العدالة الجنائية والتحقيق</h1>
-            <p>وجهتك الشاملة لاستكشاف أنظمة القانون، الأدلة الرقمية، وعلم الإجرام بطريقة احترافية.</p>
-            <a href="#fields" class="btn">استكشف الأقسام</a>
+    <div class="pager-device">
+        <div class="device-top">
+            <span><span id="led" class="led"></span>RICK TOWN // PAGER-X1</span>
+            <span id="clock">00:00:00</span>
         </div>
-    </section>
 
-    <!-- أقسام الموقع -->
-    <section id="fields" class="container">
-        <h2>أقسام التخصص</h2>
-        <div class="grid">
-            <div class="card">
-                <h3>القانون الجنائي</h3>
-                <p>دراسة النصوص القانونية، الحقوق، والإجراءات القضائية المتبعة في المحاكم.</p>
+        <div class="lcd-screen">
+            <div class="lcd-bar">
+                <span>CH: TAC-01</span>
+                <span id="sectorDisplay">SEC: ALL</span>
             </div>
-            <div class="card">
-                <h3>الأدلة الجنائية والتحقيق</h3>
-                <p>طرق جمع الأدلة من مسرح الجريمة، التحليل المخبري، والأدلة الرقمية.</p>
-            </div>
-            <div class="card">
-                <h3>علم الإجرام</h3>
-                <p>تحليل الدوافع والظواهر السلوكية وتطوير وسائل الوقاية من الجريمة.</p>
+            <div class="active-code">
+                <div id="codeDisplay" class="code-big">STANDBY</div>
+                <div id="metaDisplay" class="code-sub">-- بانتظار إشارة الشفرة --</div>
             </div>
         </div>
-    </section>
 
-    <!-- التذييل -->
-    <footer>
-        <p>جميع الحقوق محفوظة &copy; 2026 | منصة العدالة الجنائية</p>
-    </footer>
+        <!-- أزرار الشفرات السريعة -->
+        <div class="codes-pad">
+            <button class="code-btn" onclick="triggerCode('10-4', 'normal')">10-4</button>
+            <button class="code-btn" onclick="triggerCode('10-8', 'normal')">10-8</button>
+            <button class="code-btn" onclick="triggerCode('10-7', 'normal')">10-7</button>
+            <button class="code-btn warn" onclick="triggerCode('10-20', 'amber')">10-20</button>
+            <button class="code-btn warn" onclick="triggerCode('10-32', 'amber')">10-32</button>
+            <button class="code-btn warn" onclick="triggerCode('CODE-2', 'amber')">CODE-2</button>
+            <button class="code-btn danger" onclick="triggerCode('CODE-3', 'red')">CODE-3</button>
+            <button class="code-btn danger" onclick="triggerCode('10-99', 'red')">10-99</button>
+            <button class="code-btn danger" onclick="triggerCode('CODE-0', 'red')">CODE-0</button>
+        </div>
 
+        <!-- إرسال شفرة مخصصة + رقم القطاع أو الوحدة -->
+        <form class="custom-bar" onsubmit="sendCustom(event)">
+            <input type="text" id="customCode" placeholder="الشفرة (10-71)" maxlength="12" required>
+            <input type="text" id="customUnit" placeholder="الوحدة / القطاع (A-1)" maxlength="12">
+            <button type="submit" class="send-btn">بث</button>
+        </form>
+
+        <div class="history">
+            <div class="history-title">
+                <span>سجل الشفرات المستلمة</span>
+                <button class="clear-link" onclick="clearLogs()">مسح</button>
+            </div>
+            <div id="logList"></div>
+        </div>
+    </div>
+
+    <script>
+        const KEY = 'rt_code_pager_v1';
+
+        function updateClock() {
+            document.getElementById('clock').textContent = new Date().toLocaleTimeString('en-GB');
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        function beep(level) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const playTone = (freq, delay, dur) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+                    gain.gain.setValueAtTime(0.06, ctx.currentTime + delay);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + delay);
+                    osc.stop(ctx.currentTime + delay + dur);
+                };
+
+                if (level === 'red') {
+                    playTone(1200, 0, 0.12);
+                    playTone(1500, 0.16, 0.12);
+                    playTone(1200, 0.32, 0.18);
+                } else {
+                    playTone(1050, 0, 0.14);
+                    playTone(1050, 0.18, 0.14);
+                }
+            } catch (e) {}
+        }
+
+        function getLogs() {
+            try {
+                return JSON.parse(localStorage.getItem(KEY) || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function renderLogs() {
+            const list = document.getElementById('logList');
+            const logs = getLogs();
+            if (!logs.length) {
+                list.innerHTML = '<div class="log-row"><span>-- لا يوجد بث --</span><span>--:--</span></div>';
+                return;
+            }
+            list.innerHTML = logs.map(item => `
+                <div class="log-row">
+                    <span>[${item.code}] ${item.unit ? '// ' + item.unit : ''}</span>
+                    <span>${item.time}</span>
+                </div>
+            `).join('');
+        }
+
+        function triggerCode(code, level = 'normal', unit = '') {
+            const upperCode = code.toUpperCase().trim();
+            const upperUnit = (unit || document.getElementById('customUnit').value || 'ALL').toUpperCase().trim();
+            const time = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+            const codeEl = document.getElementById('codeDisplay');
+            codeEl.textContent = upperCode;
+            codeEl.className = 'code-big' + (level === 'red' ? ' red' : level === 'amber' ? ' amber' : '');
+
+            document.getElementById('sectorDisplay').textContent = 'UNIT: ' + upperUnit;
+            document.getElementById('metaDisplay').textContent = `TX // ${time}`;
+
+            const led = document.getElementById('led');
+            led.classList.add('alert');
+            setTimeout(() => led.classList.remove('alert'), 2200);
+
+            const logs = getLogs();
+            logs.unshift({ code: upperCode, unit: upperUnit, time });
+            localStorage.setItem(KEY, JSON.stringify(logs.slice(0, 25)));
+
+            renderLogs();
+            beep(level);
+        }
+
+        function sendCustom(e) {
+            e.preventDefault();
+            const codeVal = document.getElementById('customCode').value;
+            const unitVal = document.getElementById('customUnit').value;
+            if (!codeVal.trim()) return;
+
+            const isEmergency = codeVal.includes('99') || codeVal.includes('0') || codeVal.toUpperCase().includes('CODE-3');
+            triggerCode(codeVal, isEmergency ? 'red' : 'amber', unitVal);
+            document.getElementById('customCode').value = '';
+        }
+
+        function clearLogs() {
+            localStorage.removeItem(KEY);
+            document.getElementById('codeDisplay').textContent = 'STANDBY';
+            document.getElementById('codeDisplay').className = 'code-big';
+            document.getElementById('metaDisplay').textContent = '-- بانتظار إشارة الشفرة --';
+            renderLogs();
+        }
+
+        renderLogs();
+    </script>
 </body>
 </html>
