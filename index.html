@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>بوابة الإدارة — Rick Town</title>
   <style>
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, sans-serif;
@@ -16,7 +17,7 @@
     }
     .wrap {
       width: 100%;
-      max-width: 760px;
+      max-width: 820px;
     }
     .card {
       background: #161926;
@@ -25,124 +26,275 @@
       padding: 20px;
       margin-bottom: 16px;
     }
+    h2, h3, h4 { margin: 0 0 10px; }
+    p { margin: 0 0 14px; color: #9ca3af; font-size: 14px; line-height: 1.6; }
     .btn {
       background: #5865f2;
       color: #fff;
       border: 0;
       border-radius: 10px;
-      padding: 12px 18px;
-      font-size: 15px;
+      padding: 11px 16px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      width: 100%;
+      transition: background 0.15s ease;
     }
     .btn:hover { background: #4752c4; }
+    .btn-full { width: 100%; }
+    .btn-green { background: #16a34a; }
+    .btn-green:hover { background: #15803d; }
+    .btn-red { background: #dc2626; }
+    .btn-red:hover { background: #b91c1c; }
     .btn-ghost {
       background: transparent;
       border: 1px solid #2e3550;
-      color: #9ca3af;
+      color: #cbd5e1;
       padding: 8px 12px;
       border-radius: 8px;
       cursor: pointer;
       font-size: 12px;
-      margin-top: 10px;
     }
-    .status-err {
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.04); }
+    .status-err, .status-ok {
       margin-top: 12px;
       padding: 12px;
       border-radius: 10px;
+      font-size: 13px;
+      display: none;
+    }
+    .status-err {
       background: rgba(239, 68, 68, 0.14);
       border: 1px solid rgba(239, 68, 68, 0.45);
       color: #fca5a5;
-      display: none;
     }
     .status-ok {
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 10px;
       background: rgba(34, 197, 94, 0.14);
       border: 1px solid rgba(34, 197, 94, 0.45);
       color: #86efac;
-      display: none;
     }
-    .hidden-config {
-      display: none;
+    .hidden-config { display: none; }
+    label {
+      font-size: 13px;
+      color: #cbd5e1;
+      display: block;
+      margin-bottom: 5px;
     }
-    input {
+    input, select, textarea {
       width: 100%;
-      box-sizing: border-box;
       padding: 10px 12px;
-      margin: 6px 0 12px;
+      margin-bottom: 12px;
       border-radius: 8px;
       border: 1px solid #2d344e;
       background: #0e111b;
       color: #fff;
-      direction: ltr;
+      font-family: inherit;
+      font-size: 14px;
     }
-    label { font-size: 13px; color: #cbd5e1; display: block; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
-    .stat { background: #10131e; border: 1px solid #23283d; border-radius: 10px; padding: 14px; }
-    .stat small { color: #9ca3af; display: block; }
+    textarea { min-height: 76px; resize: vertical; }
+    .ltr { direction: ltr; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .stat {
+      background: #10131e;
+      border: 1px solid #23283d;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .stat small { color: #9ca3af; display: block; font-size: 12px; }
     .stat strong { font-size: 20px; margin-top: 6px; display: block; }
+    .breakdown-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .breakdown-item {
+      background: #10131e;
+      border: 1px solid #22273c;
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .user-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #23283d;
+      border: 1px solid #343c5c;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .row-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .row-actions .btn { flex: 1; min-width: 140px; }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <!-- بطاقة تسجيل الدخول -->
     <div class="card" id="loginCard">
-      <h2 style="margin:0 0 6px;">بوابة الإدارة — Rick Town</h2>
-      <p style="margin:0 0 16px;color:#9ca3af;font-size:14px;">
-        تسجيل الدخول عبر ديسكورد للتحقق من الرتبة الإدارية وعرض النقاط والطلبات.
-      </p>
-      <button class="btn" id="discordLoginBtn" type="button">🔐 تسجيل الدخول عبر ديسكورد</button>
+      <h2>بوابة الإدارة — Rick Town</h2>
+      <p>تسجيل الدخول عبر ديسكورد للتحقق من الرتبة الإدارية وعرض النقاط وإدارة الخدمة والطلبات.</p>
+      <button class="btn btn-full" id="discordLoginBtn" type="button">🔐 تسجيل الدخول عبر ديسكورد</button>
       <div class="status-err" id="errBox"></div>
       <div class="status-ok" id="okBox"></div>
-      <button class="btn-ghost" id="toggleConfigBtn" type="button" title="إظهار إعدادات الربط">إعدادات الربط (مخفية)</button>
+      <button class="btn-ghost" id="toggleConfigBtn" type="button" style="margin-top:12px;">إعدادات الربط (مخفية)</button>
     </div>
 
-    <!-- قسم الإعدادات مخفي افتراضياً ومضبوط تلقائياً -->
+    <!-- إعدادات الربط المخفية افتراضياً -->
     <div class="card hidden-config" id="configCard">
-      <h3 style="margin:0 0 10px;">إعدادات الربط التلقائية</h3>
+      <h3>إعدادات الربط التلقائية</h3>
       <label>رابط الـ API (HTTPS)</label>
-      <input id="apiUrlInput" type="text" />
+      <input id="apiUrlInput" type="text" class="ltr" />
       <label>معرف السيرفر (Guild ID)</label>
-      <input id="guildIdInput" type="text" />
+      <input id="guildIdInput" type="text" class="ltr" />
       <label>Discord Client ID</label>
-      <input id="clientIdInput" type="text" />
-      <button class="btn" id="saveConfigBtn" type="button">حفظ وتطبيق</button>
+      <input id="clientIdInput" type="text" class="ltr" />
+      <button class="btn btn-full" id="saveConfigBtn" type="button">حفظ وتطبيق</button>
     </div>
 
-    <div class="card" id="dashboardCard" style="display:none;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-        <div>
-          <h3 style="margin:0;" id="adminName">مرحباً بك</h3>
-          <small style="color:#9ca3af;" id="adminMeta"></small>
+    <!-- لوحة الإدارة بعد التحقق -->
+    <div id="dashboardWrapper" style="display:none;">
+      <div class="card">
+        <div class="top-bar">
+          <div class="user-box">
+            <img id="adminAvatar" class="avatar" src="" alt="Avatar" style="display:none;" />
+            <div>
+              <h3 id="adminName" style="margin:0;">مرحباً بك</h3>
+              <small style="color:#9ca3af;" id="adminMeta"></small>
+            </div>
+          </div>
+          <div class="row-actions" style="flex:0;">
+            <button class="btn-ghost" id="refreshPointsBtn" type="button">تحديث النقاط</button>
+            <button class="btn-ghost" id="logoutBtn" type="button">تسجيل خروج</button>
+          </div>
         </div>
-        <button class="btn-ghost" id="logoutBtn" type="button" style="width:auto;margin:0;">تسجيل خروج</button>
+
+        <div class="grid" style="margin-top:16px;">
+          <div class="stat">
+            <small>إجمالي النقاط</small>
+            <strong id="totalPointsStat">0</strong>
+          </div>
+          <div class="stat">
+            <small>حالة الصلاحية</small>
+            <strong id="roleStatusStat" style="color:#86efac;">مخوّل</strong>
+          </div>
+        </div>
+
+        <div class="breakdown-list" id="breakdownGrid"></div>
       </div>
 
-      <div class="grid" style="margin-top:16px;">
-        <div class="stat">
-          <small>إجمالي النقاط</small>
-          <strong id="totalPointsStat">0</strong>
+      <!-- تسجيل الدخول والخروج من الخدمة -->
+      <div class="card">
+        <h3>الخدمة الإدارية (Duty)</h3>
+        <p>سجّل دخولك أو خروجك من الخدمة الإدارية ليتم إرسال الإشعار في قناة السجل.</p>
+        <div class="row-actions">
+          <button class="btn btn-green" id="dutyLoginBtn" type="button">🟢 تسجيل دخول خدمة</button>
+          <button class="btn btn-red" id="dutyLogoutBtn" type="button">🔴 تسجيل خروج خدمة</button>
         </div>
-        <div class="stat">
-          <small>حالة الصلاحية</small>
-          <strong id="roleStatusStat">مخوّل</strong>
+        <div class="status-err" id="dashErrBox"></div>
+        <div class="status-ok" id="dashOkBox"></div>
+      </div>
+
+      <div class="grid-2">
+        <!-- تقديم طلب ترقية أو إجازة -->
+        <div class="card">
+          <h3>تقديم طلب إداري</h3>
+          <label>نوع الطلب</label>
+          <select id="reqTypeSelect">
+            <option value="promotion">طلب ترقية إدارية</option>
+            <option value="vacation">طلب إجازة إدارية</option>
+          </select>
+
+          <div id="promotionFields">
+            <label>الرتبة المطلوبة</label>
+            <input id="targetRankInput" type="text" placeholder="مثال: مشرف" />
+          </div>
+
+          <div id="vacationFields" style="display:none;">
+            <label>مدة الإجازة (بالأيام)</label>
+            <input id="vacationDaysInput" type="number" min="1" placeholder="مثال: 3" />
+          </div>
+
+          <label>السبب</label>
+          <textarea id="reqReasonInput" placeholder="اكتب سبب الطلب..."></textarea>
+
+          <button class="btn btn-full" id="submitRequestBtn" type="button">إرسال الطلب</button>
+        </div>
+
+        <!-- اعتماد أو رفض طلب (للمسؤولين) -->
+        <div class="card">
+          <h3>اعتماد أو رفض طلب</h3>
+          <label>آيدي العضو مقدم الطلب (User ID)</label>
+          <input id="decideUserIdInput" type="text" class="ltr" placeholder="1171857853502472235" />
+
+          <label>نوع الطلب</label>
+          <select id="decideReqTypeSelect">
+            <option value="promotion">ترقية</option>
+            <option value="vacation">إجازة</option>
+          </select>
+
+          <label>تفاصيل إضافية (اختياري: رتبة أو عدد أيام)</label>
+          <input id="decideExtraInput" type="text" placeholder="مثال: إداري أول أو 5" />
+
+          <label>ملاحظة / سبب القرار (اختياري)</label>
+          <textarea id="decideReasonInput" placeholder="سبب القبول أو الرفض..."></textarea>
+
+          <div class="row-actions">
+            <button class="btn btn-green" id="approveReqBtn" type="button">✅ قبول</button>
+            <button class="btn btn-red" id="rejectReqBtn" type="button">❌ رفض</button>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    // القيم التلقائية المدمجة (عدّلها هنا مرة واحدة فقط)
     const AUTO_CONFIG = {
       apiUrl: "https://qq833lncov.apps.bot-hosting.cloud",
       guildId: "1411690319912898722",
-      clientId: "1529941812473761872",
+      clientId: "1548786491650736128",
       hideSettingsByDefault: true
     };
 
     const STORAGE_KEY = "rick_town_admin_cfg_v1";
+    const SESSION_KEY = "rick_town_admin_user_v1";
+
+    const POINT_LABELS = {
+      take_ticket: "استلام تذاكر",
+      start_game: "بدء قيم",
+      join_game: "دخول قيم",
+      take_report: "استلام بلاغات",
+      id: "ID",
+      gmc: "GMC",
+      tf3el: "تفعيل",
+      others: "أخرى"
+    };
 
     function loadConfig() {
       try {
@@ -153,17 +305,24 @@
           clientId: saved.clientId || AUTO_CONFIG.clientId
         };
       } catch {
-        return { ...AUTO_CONFIG };
+        return {
+          apiUrl: AUTO_CONFIG.apiUrl.replace(/\/+$/, ""),
+          guildId: AUTO_CONFIG.guildId,
+          clientId: AUTO_CONFIG.clientId
+        };
       }
     }
 
     let cfg = loadConfig();
+    let currentUser = null;
 
     const errBox = document.getElementById("errBox");
     const okBox = document.getElementById("okBox");
+    const dashErrBox = document.getElementById("dashErrBox");
+    const dashOkBox = document.getElementById("dashOkBox");
     const configCard = document.getElementById("configCard");
     const loginCard = document.getElementById("loginCard");
-    const dashboardCard = document.getElementById("dashboardCard");
+    const dashboardWrapper = document.getElementById("dashboardWrapper");
 
     function showError(msg) {
       okBox.style.display = "none";
@@ -177,11 +336,22 @@
       okBox.style.display = "block";
     }
 
+    function showDashError(msg) {
+      dashOkBox.style.display = "none";
+      dashErrBox.textContent = msg;
+      dashErrBox.style.display = "block";
+    }
+
+    function showDashOk(msg) {
+      dashErrBox.style.display = "none";
+      dashOkBox.textContent = msg;
+      dashOkBox.style.display = "block";
+    }
+
     function getRedirectUri() {
       return `${window.location.origin}${window.location.pathname}`;
     }
 
-    // تعبئة الحقول المخفية بالقيم التلقائية
     document.getElementById("apiUrlInput").value = cfg.apiUrl;
     document.getElementById("guildIdInput").value = cfg.guildId;
     document.getElementById("clientIdInput").value = cfg.clientId;
@@ -212,62 +382,221 @@
         return;
       }
       const redirectUri = encodeURIComponent(getRedirectUri());
-      const scope = encodeURIComponent("identify guilds.members.read");
+      const scope = encodeURIComponent("identify");
       const authUrl = `https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(cfg.clientId)}&response_type=code&redirect_uri=${redirectUri}&scope=${scope}`;
       window.location.href = authUrl;
     });
 
-    async function handleOAuthCallback() {
-      const params = new URLSearchParams(window.location.search);
-      const code = params.get("code");
-      if (!code) return;
+    function renderBreakdown(breakdown = {}) {
+      const grid = document.getElementById("breakdownGrid");
+      grid.innerHTML = "";
+      Object.entries(POINT_LABELS).forEach(([key, label]) => {
+        const div = document.createElement("div");
+        div.className = "breakdown-item";
+        div.innerHTML = `<span>${label}</span><strong>${Number(breakdown[key] || 0)}</strong>`;
+        grid.appendChild(div);
+      });
+    }
 
-      // تنظيف الرابط من ?code= بعد التقاطه
-      window.history.replaceState({}, document.title, getRedirectUri());
-
+    async function loadUserPoints(userId) {
+      if (!userId) return;
       try {
-        const res = await fetch(`${cfg.apiUrl}/api/admin/auth/discord`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            code,
-            redirectUri: getRedirectUri(),
-            guildId: cfg.guildId
-          })
-        });
-
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.ok) {
-          showError(data.message || "أنت لست مخولاً لدخول لوحة الإدارة.");
-          return;
+        const ptsRes = await fetch(`${cfg.apiUrl}/api/admin/points/${encodeURIComponent(cfg.guildId)}/${encodeURIComponent(userId)}`);
+        const ptsData = await ptsRes.json().catch(() => ({}));
+        if (ptsRes.ok && ptsData.ok) {
+          document.getElementById("totalPointsStat").textContent = ptsData.totalPoints ?? 0;
+          renderBreakdown(ptsData.breakdown || {});
         }
-
-        loginCard.style.display = "none";
-        configCard.classList.add("hidden-config");
-        dashboardCard.style.display = "block";
-
-        const user = data.user || {};
-        document.getElementById("adminName").textContent = `مرحباً ${user.global_name || user.username || "إداري"}`;
-        document.getElementById("adminMeta").textContent = `ID: ${user.id || ""}`;
-
-        if (user.id) {
-          const ptsRes = await fetch(`${cfg.apiUrl}/api/admin/points/${encodeURIComponent(cfg.guildId)}/${encodeURIComponent(user.id)}`);
-          const ptsData = await ptsRes.json().catch(() => ({}));
-          if (ptsRes.ok && ptsData.ok) {
-            document.getElementById("totalPointsStat").textContent = ptsData.totalPoints ?? 0;
-          }
-        }
-      } catch (e) {
-        showError("تعذر الاتصال بخادم البوت.");
+      } catch {
+        // تجاهل خطأ التحديث اللحظي إذا لم يؤثر على الجلسة
       }
     }
 
+    async function openDashboard(user) {
+      currentUser = user;
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(user));
+
+      loginCard.style.display = "none";
+      configCard.classList.add("hidden-config");
+      dashboardWrapper.style.display = "block";
+
+      document.getElementById("adminName").textContent = `مرحباً ${user.displayName || user.username || "إداري"}`;
+      document.getElementById("adminMeta").textContent = `ID: ${user.id || ""}`;
+
+      const avatarEl = document.getElementById("adminAvatar");
+      if (user.avatar) {
+        avatarEl.src = user.avatar;
+        avatarEl.style.display = "block";
+      } else {
+        avatarEl.style.display = "none";
+      }
+
+      await loadUserPoints(user.id);
+    }
+
+    async function handleOAuthCallback() {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get("code");
+
+      if (code) {
+        window.history.replaceState({}, document.title, getRedirectUri());
+        try {
+          const res = await fetch(`${cfg.apiUrl}/api/admin/auth/discord`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              code,
+              redirectUri: getRedirectUri(),
+              guildId: cfg.guildId
+            })
+          });
+
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok || !data.user) {
+            showError("أنت لست مخولاً لدخول لوحة الإدارة.");
+            return;
+          }
+
+          await openDashboard(data.user);
+          return;
+        } catch {
+          showError("تعذر الاتصال بخادم البوت.");
+          return;
+        }
+      }
+
+      try {
+        const savedUser = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
+        if (savedUser && savedUser.id) {
+          await openDashboard(savedUser);
+        }
+      } catch {
+        // تجاهل جلسة غير صالحة
+      }
+    }
+
+    document.getElementById("refreshPointsBtn").addEventListener("click", async () => {
+      if (!currentUser?.id) return;
+      await loadUserPoints(currentUser.id);
+      showDashOk("تم تحديث النقاط.");
+    });
+
     document.getElementById("logoutBtn").addEventListener("click", () => {
-      dashboardCard.style.display = "none";
+      currentUser = null;
+      sessionStorage.removeItem(SESSION_KEY);
+      dashboardWrapper.style.display = "none";
       loginCard.style.display = "block";
       okBox.style.display = "none";
       errBox.style.display = "none";
+      dashOkBox.style.display = "none";
+      dashErrBox.style.display = "none";
     });
+
+    async function sendDuty(action) {
+      if (!currentUser?.id) return;
+      try {
+        const res = await fetch(`${cfg.apiUrl}/api/admin/duty`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            guildId: cfg.guildId,
+            userId: currentUser.id,
+            action
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          showDashError("تعذر تحديث حالة الخدمة الإدارية.");
+          return;
+        }
+        showDashOk(action === "login" ? "تم تسجيل دخول الخدمة بنجاح." : "تم تسجيل خروج الخدمة بنجاح.");
+      } catch {
+        showDashError("تعذر الاتصال بخادم البوت.");
+      }
+    }
+
+    document.getElementById("dutyLoginBtn").addEventListener("click", () => sendDuty("login"));
+    document.getElementById("dutyLogoutBtn").addEventListener("click", () => sendDuty("logout"));
+
+    const reqTypeSelect = document.getElementById("reqTypeSelect");
+    reqTypeSelect.addEventListener("change", () => {
+      const isPromo = reqTypeSelect.value === "promotion";
+      document.getElementById("promotionFields").style.display = isPromo ? "block" : "none";
+      document.getElementById("vacationFields").style.display = isPromo ? "none" : "block";
+    });
+
+    document.getElementById("submitRequestBtn").addEventListener("click", async () => {
+      if (!currentUser?.id) return;
+      const type = reqTypeSelect.value;
+      const targetRank = document.getElementById("targetRankInput").value.trim();
+      const days = document.getElementById("vacationDaysInput").value.trim();
+      const reason = document.getElementById("reqReasonInput").value.trim();
+
+      try {
+        const res = await fetch(`${cfg.apiUrl}/api/admin/requests`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            guildId: cfg.guildId,
+            userId: currentUser.id,
+            type,
+            targetRank,
+            days,
+            reason
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          showDashError("تعذر إرسال الطلب.");
+          return;
+        }
+        document.getElementById("reqReasonInput").value = "";
+        showDashOk("تم إرسال الطلب بنجاح.");
+      } catch {
+        showDashError("تعذر الاتصال بخادم البوت.");
+      }
+    });
+
+    async function decideRequest(decision) {
+      if (!currentUser?.id) return;
+      const targetUserId = document.getElementById("decideUserIdInput").value.trim();
+      const reqType = document.getElementById("decideReqTypeSelect").value;
+      const extra = document.getElementById("decideExtraInput").value.trim();
+      const reason = document.getElementById("decideReasonInput").value.trim();
+
+      if (!targetUserId) {
+        showDashError("أدخل آيدي العضو مقدم الطلب أولاً.");
+        return;
+      }
+
+      try {
+        const res = await fetch(`${cfg.apiUrl}/api/admin/requests/decide`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            guildId: cfg.guildId,
+            targetUserId,
+            reviewerId: currentUser.id,
+            reqType,
+            decision,
+            targetRank: reqType === "promotion" ? extra : undefined,
+            days: reqType === "vacation" ? extra : undefined,
+            reason
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          showDashError("تعذر تنفيذ القرار.");
+          return;
+        }
+        showDashOk(decision === "approve" ? "تم اعتماد الطلب وإرسال الإشعار." : "تم رفض الطلب وإرسال الإشعار.");
+      } catch {
+        showDashError("تعذر الاتصال بخادم البوت.");
+      }
+    }
+
+    document.getElementById("approveReqBtn").addEventListener("click", () => decideRequest("approve"));
+    document.getElementById("rejectReqBtn").addEventListener("click", () => decideRequest("reject"));
 
     handleOAuthCallback();
   </script>
