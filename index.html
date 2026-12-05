@@ -3,18 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rick Town | البوابة الرسمية للإدارة</title>
+    <title>Rick Town | البوابة الإدارية</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-main: #0f0a05;
-            --bg-card: #1a1108;
-            --primary: #ff7b00;
-            --primary-hover: #e06c00;
-            --primary-glow: rgba(255, 123, 0, 0.2);
+            --bg-main: #070506;
+            --bg-elevated: #110b0d;
+            --bg-card: rgba(20, 11, 14, 0.88);
+            --bg-input: #0a0608;
+            --primary: #ff1e38;
+            --primary-deep: #b91c1c;
+            --primary-hover: #ff384f;
+            --primary-glow: rgba(255, 30, 56, 0.28);
+            --primary-soft: rgba(255, 30, 56, 0.11);
             --text-light: #ffffff;
-            --text-muted: #a89f94;
-            --border-color: #332010;
+            --text-muted: #b3a3a7;
+            --border-color: rgba(255, 45, 70, 0.22);
+            --border-strong: rgba(255, 45, 70, 0.45);
             --success: #10b981;
             --warning: #f59e0b;
             --danger: #ef4444;
@@ -30,42 +35,56 @@
 
         body {
             background-color: var(--bg-main);
+            background-image:
+                radial-gradient(circle at 50% -10%, rgba(255, 25, 50, 0.22), transparent 55%),
+                radial-gradient(circle at 85% 20%, rgba(153, 27, 27, 0.14), transparent 45%),
+                linear-gradient(180deg, #070506 0%, #0b0608 55%, #060405 100%);
             color: var(--text-light);
-            padding-bottom: 80px;
+            min-height: 100vh;
+            padding-bottom: 84px;
         }
 
         .header {
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(15, 10, 5, 0.95);
-            backdrop-filter: blur(10px);
+            background: rgba(10, 6, 8, 0.86);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.65);
         }
 
         .nav-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 12px 20px;
-            gap: 10px;
+            padding: 13px 20px;
+            gap: 12px;
         }
 
         .logo {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 11px;
             font-size: 19px;
             font-weight: 900;
+            letter-spacing: 0.2px;
             color: var(--text-light);
         }
 
+        .logo span {
+            background: linear-gradient(90deg, #ffffff 0%, #ff6b7b 55%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
         .logo img {
-            width: 38px;
-            height: 38px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             border: 2px solid var(--primary);
-            box-shadow: 0 0 10px var(--primary-glow);
+            box-shadow: 0 0 16px var(--primary-glow);
             object-fit: cover;
         }
 
@@ -73,11 +92,12 @@
             display: none;
             align-items: center;
             gap: 10px;
-            background: rgba(255, 123, 0, 0.08);
-            border: 1px solid var(--border-color);
-            padding: 5px 12px;
-            border-radius: 25px;
-            max-width: 55%;
+            background: linear-gradient(135deg, rgba(255, 30, 56, 0.14), rgba(20, 10, 13, 0.9));
+            border: 1px solid var(--border-strong);
+            padding: 5px 13px;
+            border-radius: 26px;
+            max-width: 56%;
+            box-shadow: 0 0 15px rgba(255, 30, 56, 0.14);
         }
 
         .user-header-profile img {
@@ -91,7 +111,7 @@
 
         .user-header-name {
             font-size: 13px;
-            font-weight: 700;
+            font-weight: 800;
             color: var(--text-light);
             white-space: nowrap;
             overflow: hidden;
@@ -99,34 +119,42 @@
         }
 
         .btn-discord-login {
-            background-color: #5865f2;
+            background: linear-gradient(135deg, #5865f2, #434ee0);
             color: #fff;
             border: none;
-            padding: 8px 16px;
-            border-radius: 20px;
+            padding: 9px 17px;
+            border-radius: 22px;
             font-size: 13px;
             font-weight: 800;
             cursor: pointer;
-            transition: 0.2s;
+            box-shadow: 0 4px 16px rgba(88, 101, 242, 0.32);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
         }
 
         .btn-discord-login:hover {
-            background-color: #4752c4;
+            transform: translateY(-1px);
+            filter: brightness(1.07);
+            box-shadow: 0 6px 22px rgba(88, 101, 242, 0.45);
         }
 
         .logout-link {
-            color: var(--danger);
+            color: #ff6b7b;
             font-size: 12px;
             font-weight: 800;
             cursor: pointer;
             margin-right: 4px;
             flex-shrink: 0;
+            transition: color 0.2s ease;
+        }
+
+        .logout-link:hover {
+            color: #ffffff;
         }
 
         .nav-links {
             display: flex;
             gap: 8px;
-            padding: 0 20px 12px 20px;
+            padding: 2px 20px 13px 20px;
             overflow-x: auto;
             white-space: nowrap;
             scrollbar-width: none;
@@ -134,65 +162,85 @@
         .nav-links::-webkit-scrollbar { display: none; }
 
         .nav-links button {
-            background: transparent;
-            border: none;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid transparent;
             color: var(--text-muted);
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 700;
-            padding: 6px 14px;
+            padding: 7px 15px;
             border-radius: 20px;
             cursor: pointer;
-            transition: 0.3s ease;
+            transition: all 0.25s ease;
+        }
+
+        .nav-links button:hover {
+            color: #ffffff;
+            background: rgba(255, 30, 56, 0.08);
         }
 
         .nav-links button.active {
-            color: var(--primary);
-            background: rgba(255, 123, 0, 0.1);
+            color: #ffffff;
+            background: linear-gradient(135deg, rgba(255, 30, 56, 0.26), rgba(153, 27, 27, 0.22));
             border: 1px solid var(--primary);
+            box-shadow: 0 0 16px var(--primary-glow);
         }
 
         .container {
             max-width: 1000px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 22px 18px;
         }
 
         .tab-content {
             display: none;
-            animation: fadeIn 0.35s ease-out forwards;
+            animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         .tab-content.active {
             display: block;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         .hero-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 28px 20px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(160deg, rgba(28, 12, 16, 0.95) 0%, rgba(13, 8, 10, 0.96) 100%);
+            border: 1px solid var(--border-strong);
+            border-radius: 20px;
+            padding: 34px 22px;
             text-align: center;
-            margin-bottom: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-bottom: 22px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.72), 0 0 32px rgba(255, 30, 56, 0.14);
+        }
+
+        .hero-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 15%;
+            right: 15%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
         }
 
         .hero-card h1 {
-            color: var(--primary);
-            font-size: 28px;
+            font-size: 30px;
             font-weight: 900;
             margin-bottom: 12px;
-            text-shadow: 0 0 15px var(--primary-glow);
+            background: linear-gradient(90deg, #ffffff 10%, #ff4d61 55%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 14px rgba(255, 30, 56, 0.35));
         }
 
         .hero-card p {
             color: var(--text-muted);
             font-size: 15px;
-            line-height: 1.8;
-            margin-bottom: 18px;
+            line-height: 1.85;
+            margin-bottom: 20px;
             font-weight: 600;
         }
 
@@ -204,32 +252,40 @@
         }
 
         .tags span {
-            background: rgba(255, 123, 0, 0.06);
-            border: 1px solid var(--primary);
-            color: var(--primary);
-            padding: 5px 15px;
+            background: var(--primary-soft);
+            border: 1px solid var(--border-strong);
+            color: #ff8593;
+            padding: 6px 16px;
             border-radius: 20px;
-            font-size: 13px;
-            font-weight: 700;
+            font-size: 12.5px;
+            font-weight: 800;
+            box-shadow: inset 0 0 12px rgba(255, 30, 56, 0.12);
         }
 
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
             gap: 15px;
             margin-bottom: 22px;
         }
 
         .stat-box {
-            background: var(--bg-card);
+            background: linear-gradient(155deg, rgba(24, 11, 14, 0.92), rgba(12, 7, 9, 0.94));
             border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 18px;
+            border-radius: 15px;
+            padding: 20px 16px;
             text-align: center;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-strong);
+            box-shadow: 0 10px 26px rgba(255, 30, 56, 0.14);
         }
 
         .stat-box .number {
-            font-size: 26px;
+            font-size: 27px;
             font-weight: 900;
             color: var(--text-light);
             margin-bottom: 4px;
@@ -249,17 +305,22 @@
 
         .card {
             background: var(--bg-card);
+            backdrop-filter: blur(10px);
             border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 20px;
+            border-radius: 16px;
+            padding: 22px;
             margin-bottom: 20px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
         }
 
         .card-title {
             font-size: 17px;
             font-weight: 800;
             margin-bottom: 14px;
-            color: var(--primary);
+            color: #ff5c6f;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .form-group { margin-bottom: 14px; }
@@ -274,68 +335,92 @@
 
         .form-control {
             width: 100%;
-            background: #0f0a05;
+            background: var(--bg-input);
             border: 1px solid var(--border-color);
             color: #fff;
-            padding: 10px 12px;
-            border-radius: 8px;
+            padding: 11px 13px;
+            border-radius: 10px;
             font-size: 14px;
             outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .form-control:focus { border-color: var(--primary); }
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 30, 56, 0.16);
+        }
         .ltr { direction: ltr; }
 
         .btn-add {
             width: 100%;
-            background: var(--primary);
-            color: #000;
-            border: none;
-            padding: 11px 14px;
-            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
+            color: #ffffff;
+            border: 1px solid rgba(255, 110, 125, 0.35);
+            padding: 12px 16px;
+            border-radius: 10px;
             font-weight: 800;
             font-size: 14px;
             cursor: pointer;
-            transition: 0.2s;
+            box-shadow: 0 6px 20px var(--primary-glow);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
         }
 
-        .btn-add:hover { background: var(--primary-hover); }
+        .btn-add:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.08);
+            box-shadow: 0 8px 26px rgba(255, 30, 56, 0.42);
+        }
 
         .duty-box {
             text-align: center;
-            padding: 24px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
+            padding: 28px 20px;
+            background: linear-gradient(160deg, rgba(26, 11, 15, 0.95), rgba(13, 8, 10, 0.96));
+            border: 1px solid var(--border-strong);
+            border-radius: 18px;
             margin-bottom: 20px;
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.65);
         }
 
         .duty-btn-on {
-            background: var(--success);
+            background: linear-gradient(135deg, #10b981, #059669);
             color: #fff;
-            padding: 11px 22px;
+            padding: 11px 24px;
             border-radius: 25px;
             border: none;
             font-weight: 800;
             font-size: 14px;
             cursor: pointer;
-            margin: 5px;
+            margin: 6px;
+            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        .duty-btn-on:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.06);
         }
 
         .duty-btn-off {
-            background: var(--danger);
+            background: linear-gradient(135deg, #ff1e38, #991b1b);
             color: #fff;
-            padding: 11px 22px;
+            padding: 11px 24px;
             border-radius: 25px;
             border: none;
             font-weight: 800;
             font-size: 14px;
             cursor: pointer;
-            margin: 5px;
+            margin: 6px;
+            box-shadow: 0 6px 18px rgba(255, 30, 56, 0.32);
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        .duty-btn-off:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.06);
         }
 
         .table-container {
-            background: var(--bg-card);
+            background: rgba(12, 7, 9, 0.9);
             border-radius: 12px;
             border: 1px solid var(--border-color);
             overflow-x: auto;
@@ -348,17 +433,17 @@
         }
 
         th {
-            background: rgba(255, 123, 0, 0.06);
-            color: var(--primary);
-            padding: 12px 14px;
+            background: rgba(255, 30, 56, 0.1);
+            color: #ff6b7b;
+            padding: 13px 15px;
             font-size: 13px;
             font-weight: 800;
             border-bottom: 1px solid var(--border-color);
         }
 
         td {
-            padding: 12px 14px;
-            border-bottom: 1px solid var(--border-color);
+            padding: 13px 15px;
+            border-bottom: 1px solid rgba(255, 45, 70, 0.12);
             font-size: 14px;
             font-weight: 700;
         }
@@ -366,11 +451,13 @@
         tr:last-child td { border-bottom: none; }
 
         .section-title {
-            color: var(--primary);
-            font-size: 20px;
+            font-size: 21px;
             font-weight: 900;
             margin-bottom: 18px;
             text-align: center;
+            background: linear-gradient(90deg, #ffffff 10%, #ff5c6f 60%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .alert-box {
@@ -383,13 +470,13 @@
         }
 
         .alert-err {
-            background: rgba(239, 68, 68, 0.14);
-            border: 1px solid rgba(239, 68, 68, 0.45);
-            color: #fca5a5;
+            background: rgba(255, 30, 56, 0.15);
+            border: 1px solid rgba(255, 55, 80, 0.5);
+            color: #ffa3ae;
         }
 
         .alert-ok {
-            background: rgba(16, 185, 129, 0.14);
+            background: rgba(16, 185, 129, 0.15);
             border: 1px solid rgba(16, 185, 129, 0.45);
             color: #6ee7b7;
         }
@@ -452,7 +539,7 @@
                     <div class="label">حالة التخويل</div>
                 </div>
                 <div class="stat-box">
-                    <div class="number" style="color: var(--warning);" id="homeDutyState">خارج الخدمة</div>
+                    <div class="number" style="color: #ff6b7b;" id="homeDutyState">خارج الخدمة</div>
                     <div class="label">حالة الخدمة</div>
                 </div>
             </div>
@@ -498,9 +585,9 @@
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
                     <div>
                         <span style="color: var(--text-muted); font-size: 13px;">إجمالي النقاط الحالية:</span>
-                        <strong id="pointsTabTotal" style="color: var(--warning); font-size: 24px; margin-right: 8px;">0</strong>
+                        <strong id="pointsTabTotal" style="color: #ff6b7b; font-size: 24px; margin-right: 8px;">0</strong>
                     </div>
-                    <button class="btn-add" style="width:auto; padding: 8px 16px;" onclick="refreshPoints()">تحديث النقاط</button>
+                    <button class="btn-add" style="width:auto; padding: 8px 18px;" onclick="refreshPoints()">تحديث النقاط</button>
                 </div>
 
                 <div class="table-container">
@@ -523,7 +610,7 @@
         <div id="duty" class="tab-content">
             <h2 class="section-title">⏱️ تسجيل الدخول والخروج من الخدمة</h2>
             <div class="duty-box">
-                <h3 style="color: var(--primary); margin-bottom: 10px;">حالة الخدمة الإدارية</h3>
+                <h3 style="color: #ff5c6f; margin-bottom: 10px;">حالة الخدمة الإدارية</h3>
                 <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 16px;">
                     يتم إرسال إشعار الدخول أو الخروج من الخدمة مباشرة إلى قناة السجل المعتمدة في السيرفر.
                 </p>
@@ -716,7 +803,7 @@
             tbody.innerHTML = Object.entries(POINT_LABELS).map(([key, label]) => `
                 <tr>
                     <td>${label}</td>
-                    <td><strong style="color: var(--warning);">${Number(breakdown[key] || 0)}</strong></td>
+                    <td><strong style="color: #ff6b7b;">${Number(breakdown[key] || 0)}</strong></td>
                 </tr>
             `).join("");
         }
