@@ -173,12 +173,12 @@
 
         .tab-content {
             display: none;
-            animation: fadeUp 0.3s ease-out forwards;
+            animation: fadeUp 0.25s ease-out forwards;
         }
         .tab-content.active { display: block; }
 
         @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(8px); }
+            from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
@@ -484,12 +484,12 @@
         </div>
 
         <div class="nav-links">
-            <button class="active" onclick="openTab(event, 'home')">الرئيسية</button>
-            <button onclick="openTab(event, 'roster')">القائمة الإدارية</button>
-            <button onclick="openTab(event, 'duty')">الخدمة (Duty)</button>
-            <button onclick="openTab(event, 'vacations')">تقديم إجازة</button>
-            <button onclick="openTab(event, 'points')">النقاط</button>
-            <button id="supervisorsNavBtn" class="hidden-tab" onclick="openTab(event, 'supervisors')">🛡️ قائمة المسؤولين</button>
+            <button type="button" class="active" onclick="openTab(event, 'home')">الرئيسية</button>
+            <button type="button" onclick="openTab(event, 'roster')">القائمة الإدارية</button>
+            <button type="button" onclick="openTab(event, 'duty')">الخدمة (Duty)</button>
+            <button type="button" onclick="openTab(event, 'vacations')">تقديم إجازة</button>
+            <button type="button" onclick="openTab(event, 'points')">النقاط</button>
+            <button type="button" id="supervisorsNavBtn" class="hidden-tab" onclick="openTab(event, 'supervisors')">🛡️ قائمة المسؤولين</button>
         </div>
     </header>
 
@@ -527,7 +527,7 @@
                 <p id="authSummaryText" style="color: var(--text-muted); font-size: 14px; margin-bottom: 14px;">
                     سجّل دخولك عبر Discord لإضافتك تلقائياً في القائمة الإدارية والتحقق من صلاحيتك.
                 </p>
-                <button class="btn-add" onclick="loginWithDiscord()">🔐 تسجيل الدخول عبر Discord</button>
+                <button type="button" class="btn-add" onclick="loginWithDiscord()">🔐 تسجيل الدخول عبر Discord</button>
                 <div id="globalErrBox" class="alert-box alert-err"></div>
                 <div id="globalOkBox" class="alert-box alert-ok"></div>
             </div>
@@ -542,7 +542,7 @@
                         <span style="color: var(--text-muted); font-size: 13px;">إجمالي الإداريين في القائمة:</span>
                         <strong id="rosterCount" style="color: #ff6b7b; font-size: 22px; margin-right: 8px;">0</strong>
                     </div>
-                    <button class="btn-add" style="width:auto; padding: 8px 18px;" onclick="loadRoster()">تحديث القائمة</button>
+                    <button type="button" class="btn-add" style="width:auto; padding: 8px 18px;" onclick="loadRoster()">تحديث القائمة</button>
                 </div>
                 <div class="table-container">
                     <table>
@@ -570,9 +570,9 @@
                 <p id="dutyHintText" style="color: var(--text-muted); font-size: 14px; margin-bottom: 16px;">
                     يتم تحديث القائمة في الموقع وفي الشات الإداري المخصص في Discord فوراً.
                 </p>
-                <button id="btnStatusOnline" class="duty-btn-on" onclick="setStaffStatus('online')">🟢 متواجد / تسجيل دخول</button>
-                <button id="btnStatusBusy" class="duty-btn-on" style="background: linear-gradient(135deg, #f59e0b, #b45309);" onclick="setStaffStatus('busy')">🟡 مشغول</button>
-                <button id="btnStatusOffline" class="duty-btn-off" onclick="setStaffStatus('offline')">🔴 تسجيل خروج</button>
+                <button type="button" id="btnStatusOnline" class="duty-btn-on" onclick="setStaffStatus('online')">🟢 متواجد / تسجيل دخول</button>
+                <button type="button" id="btnStatusBusy" class="duty-btn-on" style="background: linear-gradient(135deg, #f59e0b, #b45309);" onclick="setStaffStatus('busy')">🟡 مشغول</button>
+                <button type="button" id="btnStatusOffline" class="duty-btn-off" onclick="setStaffStatus('offline')">🔴 تسجيل خروج</button>
                 <div id="dutyAlertBox" class="alert-box"></div>
             </div>
         </div>
@@ -590,7 +590,7 @@
                     <label>سبب الإجازة:</label>
                     <textarea id="vacReasonInput" class="form-control" rows="3" placeholder="اكتب سبب طلب الإجازة..."></textarea>
                 </div>
-                <button id="vacSubmitBtn" class="btn-add" onclick="submitVacationRequest()">تقديم طلب الإجازة (وتحويل الحالة إلى إجازة تلقائياً)</button>
+                <button type="button" id="vacSubmitBtn" class="btn-add" onclick="submitVacationRequest()">تقديم طلب الإجازة (وتحويل الحالة إلى إجازة تلقائياً)</button>
                 <div id="vacSubmitAlert" class="alert-box"></div>
             </div>
 
@@ -622,7 +622,7 @@
             <div class="card">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
                     <div>إجمالي النقاط: <strong id="pointsTotalVal" style="color: #ff6b7b; font-size: 22px;">0</strong></div>
-                    <button class="btn-add" style="width:auto; padding: 8px 16px;" onclick="loadPoints()">تحديث</button>
+                    <button type="button" class="btn-add" style="width:auto; padding: 8px 16px;" onclick="loadPoints()">تحديث</button>
                 </div>
                 <div class="table-container">
                     <table>
@@ -714,7 +714,7 @@
             clientId: "1529941812473761872"
         };
 
-        const SESSION_KEY = "rick_town_admin_user_v4";
+        const SESSION_KEY = "rick_town_admin_user_v6";
         const POINT_LABELS = {
             take_ticket: "استلام التذاكر",
             start_game: "بدء القيم",
@@ -738,6 +738,7 @@
         let latestRoster = [];
         let latestVacations = [];
         let latestActivityLog = [];
+        let isSubmittingAction = false;
 
         function getRedirectUri() {
             return `${window.location.origin}${window.location.pathname}`;
@@ -750,7 +751,67 @@
             el.style.display = "block";
         }
 
-        async function openTab(evt, tabName) {
+        function saveUserToStorage(user) {
+            try {
+                const raw = JSON.stringify(user);
+                localStorage.setItem(SESSION_KEY, raw);
+                sessionStorage.setItem(SESSION_KEY, raw);
+            } catch {}
+        }
+
+        function readUserFromStorage() {
+            try {
+                const fromLocal = localStorage.getItem(SESSION_KEY);
+                if (fromLocal) {
+                    const parsed = JSON.parse(fromLocal);
+                    if (parsed && parsed.id) return parsed;
+                }
+            } catch {}
+            try {
+                const fromSession = sessionStorage.getItem(SESSION_KEY);
+                if (fromSession) {
+                    const parsed = JSON.parse(fromSession);
+                    if (parsed && parsed.id) return parsed;
+                }
+            } catch {}
+            return null;
+        }
+
+        function clearUserFromStorage() {
+            try { localStorage.removeItem(SESSION_KEY); } catch {}
+            try { sessionStorage.removeItem(SESSION_KEY); } catch {}
+        }
+
+        function renderAuthHeaderAndHome() {
+            const userHeaderBox = document.getElementById("userHeaderBox");
+            const loginBtn = document.getElementById("mainDiscordLoginBtn");
+            const authStatusEl = document.getElementById("homeAuthStatus");
+            const summaryEl = document.getElementById("authSummaryText");
+
+            if (currentUser && currentUser.id) {
+                const displayName = currentUser.displayName || currentUser.username || "إداري";
+                document.getElementById("headerUserName").textContent = displayName;
+                if (currentUser.avatar) {
+                    document.getElementById("headerAvatar").src = currentUser.avatar;
+                    document.getElementById("mainBadgeLogo").src = currentUser.avatar;
+                }
+                userHeaderBox.style.display = "flex";
+                loginBtn.style.display = "none";
+                authStatusEl.textContent = "مخوّل";
+                authStatusEl.style.color = "#10b981";
+                summaryEl.textContent = isSupervisor
+                    ? `أهلاً ${displayName} — أنت مسجل ومخوّل ضمن قائمة المسؤولين.`
+                    : `أهلاً ${displayName} — أنت مسجل كإداري مخوّل.`;
+            } else {
+                userHeaderBox.style.display = "none";
+                loginBtn.style.display = "inline-block";
+                authStatusEl.textContent = "غير مسجل";
+                authStatusEl.style.color = "#b3a3a7";
+                summaryEl.textContent = "سجّل دخولك عبر Discord لإضافتك تلقائياً في القائمة الإدارية والتحقق من صلاحيتك.";
+            }
+        }
+
+        function openTab(evt, tabName) {
             if (tabName === "supervisors" && !isSupervisor) {
                 setBoxMessage(document.getElementById("globalErrBox"), false, "أنت لست من قائمة المسؤولين المخوّلين لهذا القسم.");
                 return;
@@ -764,13 +825,17 @@
             const target = document.getElementById(tabName);
             if (target) target.classList.add("active");
             if (evt && evt.currentTarget) evt.currentTarget.classList.add("active");
-            window.scrollTo({ top: 0, behavior: "smooth" });
 
-            if (tabName === "roster") await loadRoster();
-            if (tabName === "vacations") await loadVacations();
-            if (tabName === "points") await loadPoints();
+            renderAuthHeaderAndHome();
+            renderRosterTables();
+            renderVacationsTables();
+
+            if (tabName === "roster") loadRoster();
+            if (tabName === "vacations") loadVacations();
+            if (tabName === "points") loadPoints();
             if (tabName === "supervisors" && isSupervisor) {
-                await Promise.all([loadRoster(), loadVacations()]);
+                loadRoster();
+                loadVacations();
             }
         }
 
@@ -783,15 +848,13 @@
         function logoutAdmin() {
             currentUser = null;
             isSupervisor = false;
-            sessionStorage.removeItem(SESSION_KEY);
-            document.getElementById("userHeaderBox").style.display = "none";
-            document.getElementById("mainDiscordLoginBtn").style.display = "inline-block";
+            clearUserFromStorage();
             document.getElementById("supervisorsNavBtn").classList.add("hidden-tab");
             document.getElementById("supervisorLockedCard").style.display = "block";
             document.getElementById("supervisorPanelContent").style.display = "none";
-            document.getElementById("homeAuthStatus").textContent = "غير مسجل";
             document.getElementById("homeTotalPoints").textContent = "0";
-            document.getElementById("authSummaryText").textContent = "سجّل دخولك عبر Discord لإضافتك تلقائياً في القائمة الإدارية والتحقق من صلاحيتك.";
+            renderAuthHeaderAndHome();
+            updateDutyLockUI();
         }
 
         async function checkSupervisorRole(userId) {
@@ -808,28 +871,19 @@
                 navBtn.classList.remove("hidden-tab");
                 document.getElementById("supervisorLockedCard").style.display = "none";
                 document.getElementById("supervisorPanelContent").style.display = "block";
-                document.getElementById("authSummaryText").textContent = "أنت مسجل ومخوّل ضمن قائمة المسؤولين.";
             } else {
                 navBtn.classList.add("hidden-tab");
                 document.getElementById("supervisorLockedCard").style.display = "block";
                 document.getElementById("supervisorPanelContent").style.display = "none";
-                document.getElementById("authSummaryText").textContent = "أنت مسجل كإداري مخوّل.";
             }
+            renderAuthHeaderAndHome();
         }
 
         async function applyUserSession(user) {
+            if (!user || !user.id) return;
             currentUser = user;
-            sessionStorage.setItem(SESSION_KEY, JSON.stringify(user));
-
-            const displayName = user.displayName || user.username || "إداري";
-            document.getElementById("headerUserName").textContent = displayName;
-            if (user.avatar) {
-                document.getElementById("headerAvatar").src = user.avatar;
-                document.getElementById("mainBadgeLogo").src = user.avatar;
-            }
-            document.getElementById("userHeaderBox").style.display = "flex";
-            document.getElementById("mainDiscordLoginBtn").style.display = "none";
-            document.getElementById("homeAuthStatus").textContent = "مخوّل";
+            saveUserToStorage(user);
+            renderAuthHeaderAndHome();
 
             await checkSupervisorRole(user.id);
             await Promise.all([loadRoster(), loadVacations(), loadPoints()]);
@@ -854,9 +908,9 @@
             document.getElementById("homeDutyState").textContent = STATUS_AR[myStatus] || myStatus;
 
             const isOnVacation = myStatus === "vacation";
-            btnOn.disabled = isOnVacation;
-            btnBusy.disabled = isOnVacation;
-            btnOff.disabled = isOnVacation;
+            btnOn.disabled = isOnVacation || isSubmittingAction;
+            btnBusy.disabled = isOnVacation || isSubmittingAction;
+            btnOff.disabled = isOnVacation || isSubmittingAction;
 
             btnOn.style.outline = myStatus === "online" ? "2px solid #ffffff" : "none";
             btnBusy.style.outline = myStatus === "busy" ? "2px solid #ffffff" : "none";
@@ -925,8 +979,8 @@
                                 <option value="vacation" ${item.status === "vacation" ? "selected" : ""}>إجازة</option>
                                 <option value="offline" ${item.status === "offline" ? "selected" : ""}>خروج</option>
                             </select>
-                            <button class="btn-sm-green" onclick="updateOfficerStatusDirect('${item.userId}')">حفظ الحالة</button>
-                            <button class="btn-sm-red" onclick="removeOfficerFromRoster('${item.userId}')">🗑️ حذف</button>
+                            <button type="button" class="btn-sm-green" onclick="updateOfficerStatusDirect('${item.userId}')">حفظ الحالة</button>
+                            <button type="button" class="btn-sm-red" onclick="removeOfficerFromRoster('${item.userId}')">🗑️ حذف</button>
                         </td>
                     </tr>
                 `).join("");
@@ -947,13 +1001,14 @@
 
         async function updateOfficerStatusDirect(targetUserId) {
             const box = document.getElementById("supervisorAlertBox");
-            if (!currentUser || !isSupervisor) {
+            if (!currentUser || !isSupervisor || isSubmittingAction) {
                 return setBoxMessage(box, false, "غير مخول لتعديل حالة الإداري.");
             }
             const sel = document.getElementById(`status_sel_${targetUserId}`);
             const status = sel ? sel.value : "";
             if (!status) return;
 
+            isSubmittingAction = true;
             try {
                 const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/roster/status`, {
                     method: "POST",
@@ -976,14 +1031,18 @@
                 setBoxMessage(box, true, "تم تعديل حالة الإداري وتحديث القائمة والشات الإداري.");
             } catch {
                 setBoxMessage(box, false, "تعذر الاتصال بخادم البوت.");
+            } finally {
+                isSubmittingAction = false;
+                updateDutyLockUI();
             }
         }
 
         async function removeOfficerFromRoster(targetUserId) {
             const box = document.getElementById("supervisorAlertBox");
-            if (!currentUser || !isSupervisor) {
+            if (!currentUser || !isSupervisor || isSubmittingAction) {
                 return setBoxMessage(box, false, "غير مخول لحذف إداري من القائمة.");
             }
+            isSubmittingAction = true;
             try {
                 const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/roster/remove`, {
                     method: "POST",
@@ -998,12 +1057,15 @@
                 if (!res.ok || !data.ok) {
                     return setBoxMessage(box, false, "تعذر حذف الإداري من القائمة.");
                 }
-                latestRoster = Array.isArray(data.roster) ? data.roster : [];
+                latestRoster = Array.isArray(data.roster) ? data.roster : latestRoster;
                 if (Array.isArray(data.activityLog)) latestActivityLog = data.activityLog;
                 renderRosterTables();
                 setBoxMessage(box, true, "تم حذف الإداري من القائمة وتحديث الشات الإداري.");
             } catch {
                 setBoxMessage(box, false, "تعذر الاتصال بخادم البوت.");
+            } finally {
+                isSubmittingAction = false;
+                updateDutyLockUI();
             }
         }
 
@@ -1012,6 +1074,7 @@
             if (!currentUser || !currentUser.id) {
                 return setBoxMessage(box, false, "يرجى تسجيل الدخول عبر Discord أولاً.");
             }
+            if (isSubmittingAction) return;
 
             const me = latestRoster.find((item) => item.userId === currentUser.id);
             if (me && me.status === status) {
@@ -1021,6 +1084,8 @@
                 return setBoxMessage(box, false, `حالتك بالفعل ${STATUS_AR[status] || status}.`);
             }
 
+            isSubmittingAction = true;
+            updateDutyLockUI();
             try {
                 const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/duty`, {
                     method: "POST",
@@ -1041,6 +1106,9 @@
                 setBoxMessage(box, true, `تم تحديث حالتك إلى: ${STATUS_AR[status] || status}`);
             } catch {
                 setBoxMessage(box, false, "تعذر الاتصال بخادم البوت.");
+            } finally {
+                isSubmittingAction = false;
+                updateDutyLockUI();
             }
         }
 
@@ -1087,8 +1155,8 @@
                             <input type="text" id="reason_${v.id}" class="form-control" style="margin:0; padding:7px 10px; min-width:170px;" placeholder="اكتب السبب...">
                         </td>
                         <td style="white-space:nowrap;">
-                            <button class="btn-sm-green" onclick="decideVacation('${v.id}', 'approve')">قبول</button>
-                            <button class="btn-sm-red" onclick="decideVacation('${v.id}', 'reject')">رفض</button>
+                            <button type="button" class="btn-sm-green" onclick="decideVacation('${v.id}', 'approve')">قبول</button>
+                            <button type="button" class="btn-sm-red" onclick="decideVacation('${v.id}', 'reject')">رفض</button>
                         </td>
                     </tr>
                 `).join("");
@@ -1112,12 +1180,15 @@
             if (!currentUser || !currentUser.id) {
                 return setBoxMessage(box, false, "يرجى تسجيل الدخول عبر Discord أولاً.");
             }
+            if (isSubmittingAction) return;
+
             const days = document.getElementById("vacDaysInput").value.trim();
             const reason = document.getElementById("vacReasonInput").value.trim();
             if (!days) {
                 return setBoxMessage(box, false, "أدخل مدة الإجازة بالأيام.");
             }
 
+            isSubmittingAction = true;
             btn.disabled = true;
             try {
                 const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/vacations/submit`, {
@@ -1145,13 +1216,15 @@
             } catch {
                 setBoxMessage(box, false, "تعذر الاتصال بخادم البوت.");
             } finally {
+                isSubmittingAction = false;
                 btn.disabled = false;
+                updateDutyLockUI();
             }
         }
 
         async function decideVacation(requestId, decision) {
             const box = document.getElementById("supervisorAlertBox");
-            if (!currentUser || !isSupervisor) {
+            if (!currentUser || !isSupervisor || isSubmittingAction) {
                 return setBoxMessage(box, false, "غير مخول لاتخاذ قرار الإجازة.");
             }
             const reasonInput = document.getElementById(`reason_${requestId}`);
@@ -1160,6 +1233,7 @@
                 return setBoxMessage(box, false, "يرجى كتابة سبب القبول أو الرفض أولاً.");
             }
 
+            isSubmittingAction = true;
             try {
                 const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/vacations/decide`, {
                     method: "POST",
@@ -1184,6 +1258,9 @@
                 setBoxMessage(box, true, decision === "approve" ? "تم قبول الإجازة وإرسال السبب والإشعار الخاص." : "تم رفض الإجازة وإرسال السبب والإشعار الخاص.");
             } catch {
                 setBoxMessage(box, false, "تعذر الاتصال بخادم البوت.");
+            } finally {
+                isSubmittingAction = false;
+                updateDutyLockUI();
             }
         }
 
@@ -1205,6 +1282,12 @@
         }
 
         window.addEventListener("DOMContentLoaded", async () => {
+            const cached = readUserFromStorage();
+            if (cached && cached.id) {
+                currentUser = cached;
+                renderAuthHeaderAndHome();
+            }
+
             await Promise.all([loadRoster(), loadVacations()]);
 
             const params = new URLSearchParams(window.location.search);
@@ -1235,12 +1318,9 @@
                 }
             }
 
-            try {
-                const cached = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
-                if (cached && cached.id) {
-                    await applyUserSession(cached);
-                }
-            } catch {}
+            if (cached && cached.id) {
+                await applyUserSession(cached);
+            }
         });
     </script>
 </body>
