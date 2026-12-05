@@ -1,232 +1,113 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RICK TOWN — جهاز البيجر</title>
-    <style>
-        :root {
-            --bg: #050709;
-            --casing: #141920;
-            --screen: #07140c;
-            --lcd: #39ff88;
-            --danger: #ff4757;
-            --warn: #ffa502;
-            --border: #252f3d;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Courier New", monospace; }
-        body {
-            background: radial-gradient(circle at center, #0e141c 0%, var(--bg) 75%);
-            color: var(--lcd);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-        .device {
-            width: 100%;
-            max-width: 460px;
-            background: linear-gradient(180deg, #1b222c 0%, var(--casing) 100%);
-            border: 2px solid var(--border);
-            border-radius: 26px;
-            padding: 20px;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
-        }
-        .top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
-            color: #8b9bb0;
-            font-size: 0.85rem;
-        }
-        .led {
-            width: 11px; height: 11px; border-radius: 50%;
-            background: #475569; display: inline-block; margin-left: 6px;
-        }
-        .led.online { background: var(--lcd); box-shadow: 0 0 10px var(--lcd); }
-        .led.alert { background: var(--danger); box-shadow: 0 0 16px var(--danger); animation: blink 0.4s infinite alternate; }
-        @keyframes blink { from { opacity: 1; } to { opacity: 0.2; } }
-
-        .lcd {
-            background: var(--screen);
-            border: 2px solid #163322;
-            border-radius: 14px;
-            padding: 20px 16px;
-            margin-bottom: 16px;
-            text-align: center;
-            box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.9);
-        }
-        .lcd-meta {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.8rem;
-            color: rgba(57, 255, 136, 0.7);
-            border-bottom: 1px dashed rgba(57, 255, 136, 0.25);
-            padding-bottom: 8px;
-            margin-bottom: 16px;
-        }
-        .code-text {
-            font-size: 2.6rem;
-            font-weight: 900;
-            letter-spacing: 3px;
-            text-shadow: 0 0 15px rgba(57, 255, 136, 0.55);
-            margin-bottom: 8px;
-        }
-        .code-text.red { color: var(--danger); text-shadow: 0 0 15px rgba(255, 71, 87, 0.65); }
-        .code-text.amber { color: var(--warn); text-shadow: 0 0 15px rgba(255, 165, 2, 0.55); }
-        .unit-text { font-size: 1rem; color: #c7ffdd; }
-
-        .activate-btn {
-            width: 100%;
-            background: var(--lcd);
-            color: #041109;
-            border: none;
-            padding: 13px;
-            border-radius: 12px;
-            font-weight: 900;
-            font-size: 1rem;
-            cursor: pointer;
-            margin-bottom: 14px;
-        }
-        .activate-btn.active {
-            background: #13291d;
-            color: var(--lcd);
-            border: 1px solid #245238;
-        }
-        .history {
-            background: #0a0e13;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 10px 12px;
-            max-height: 160px;
-            overflow-y: auto;
-        }
-        .row {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.88rem;
-            padding: 6px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
-        .row:last-child { border-bottom: none; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RICK TOWN RP | البوابة الرسمية</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="device">
-        <div class="top">
-            <span><span id="led" class="led"></span>RICK TOWN PAGER</span>
-            <span id="clock">00:00:00</span>
-        </div>
 
-        <div class="lcd">
-            <div class="lcd-meta">
-                <span id="statusTxt">OFFLINE</span>
-                <span id="timeRecv">--:--:--</span>
-            </div>
-            <div id="codeDisplay" class="code-text">STANDBY</div>
-            <div id="unitDisplay" class="unit-text">-- بانتظار البث --</div>
-        </div>
-
-        <button id="startBtn" class="activate-btn" onclick="startReceiver()">🔊 تشغيل البيجر وتفعيل الصوت</button>
-
-        <div class="history" id="historyList">
-            <div class="row"><span>-- لا توجد شفرات --</span><span>--:--</span></div>
-        </div>
+  <!-- الشريط العلوي -->
+  <header class="navbar">
+    <div class="logo">
+      <span class="badge">ᴿᵀ — rp .</span>
+      <h1>RـIـCـK &nbsp; TـOـWـN</h1>
     </div>
+    <nav>
+      <a href="#home">الرئيسية</a>
+      <a href="#portals">البوابات</a>
+      <a href="#rules">القوانين</a>
+      <a href="#connect" class="btn-nav">دخول المدينة</a>
+    </nav>
+  </header>
 
-    <script>
-        // غيّر هذا الاسم إلى قناة سرية خاصة بسيرفرك (لازم يكون نفسه في لوحة المسؤولين)
-        const CHANNEL_ID = 'ricktown_pager_live_9988';
+  <!-- الواجهة الرئيسية -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <div class="symbol">⟨ • • • ⟩</div>
+      <h2>مـديـنـة الـقـرار والـهـيـبـة • <span>RـIـCـK TـOـWـN</span></h2>
+      <p>
+        بـوابـتـك الـرسـمـيـة لـعـالـم الـرول بـلاي الـواقـعـي؛ حـيـث الـنـظـام، الـتـخـطـيـط، والـصـمـلـة مـن أول يـوم.
+      </p>
+      <div class="hero-buttons">
+        <a href="https://discord.gg/YOUR_INVITE" target="_blank" class="btn-primary">انـضـم لـلـديـسـكـورد</a>
+        <button onclick="copyIP()" class="btn-secondary">نـسـخ رابـط الـسـيـرفـر (F8)</button>
+      </div>
+      <span id="copy-msg" class="copy-feedback"></span>
+    </div>
+  </section>
 
-        let audioCtx = null;
-        let isListening = false;
-        const logs = [];
+  <!-- البوابات الموحدة -->
+  <section id="portals" class="section">
+    <h3 class="section-title">الـبـوابـات الـمـوحـدة</h3>
+    <div class="grid">
+      <div class="card">
+        <div class="card-tag">المواطنون والتفعيل</div>
+        <h4>بـوابـة الـتـفـعـيـل</h4>
+        <p>تـقـديـم طـلـبـات الـتـفـعـيـل، قـراءة دسـتـور الـمـديـنـة، وبـدء مـسـيـرتـك الـرسـمـيـة فـي RـIـCـK TـOـWـN.</p>
+        <a href="https://discord.gg/YOUR_INVITE" target="_blank" class="card-link">الـتـوجـه لـلـتـفـعـيـل ←</a>
+      </div>
 
-        setInterval(() => {
-            document.getElementById('clock').textContent = new Date().toLocaleTimeString('en-GB');
-        }, 1000);
+      <div class="card">
+        <div class="card-tag">القطاعات الحكومية</div>
+        <h4>بـوابـة الـشـرطـة والـعـدل</h4>
+        <p>الـتـقـديـم عـلـى الأكـاديـمـيـة الـعـسـكـريـة، قـطـاع الـصـحـة، والـسـلـطـة الـقـضـائـيـة وفـق الأنـظـمـة.</p>
+        <a href="https://discord.gg/YOUR_INVITE" target="_blank" class="card-link">بـوابـة الـقـطـاعـات ←</a>
+      </div>
 
-        function playPagerAlert(level) {
-            if (!audioCtx) return;
-            if (audioCtx.state === 'suspended') audioCtx.resume();
+      <div class="card">
+        <div class="card-tag">العائلات والمنظمات</div>
+        <h4>بـوابـة الـعـصـابـات والـعـائـلات</h4>
+        <p>تـسـجـيـل الـكـيـانـات، قـوانـيـن الـمـنـاطـق والـسـيـنـاريـوهـات، والـتـنـسـيـق مـع الـفـريـق الاسـتـراتـيـجـي.</p>
+        <a href="https://discord.gg/YOUR_INVITE" target="_blank" class="card-link">بـوابـة الـعـائـلات ←</a>
+      </div>
 
-            const beep = (freq, start, dur) => {
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = 'square';
-                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + start);
-                gain.gain.setValueAtTime(0.12, audioCtx.currentTime + start);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start(audioCtx.currentTime + start);
-                osc.stop(audioCtx.currentTime + start + dur);
-            };
+      <div class="card">
+        <div class="card-tag">القيادة والإشراف</div>
+        <h4>بـوابـة الإدارة الـعـلـيـا</h4>
+        <p>مـتـابـعـة الـشـكـاوى، طـلـبـات الـمـعـدات، والـتـواصـل الـمـبـاشـر مـع مـجـلـس الإدارة.</p>
+        <a href="https://discord.gg/YOUR_INVITE" target="_blank" class="card-link">مـركـز الإدارة ←</a>
+      </div>
+    </div>
+  </section>
 
-            if (level === 'red') {
-                beep(1250, 0.00, 0.12);
-                beep(1550, 0.16, 0.12);
-                beep(1250, 0.32, 0.12);
-                beep(1550, 0.48, 0.20);
-            } else {
-                beep(1100, 0.00, 0.15);
-                beep(1100, 0.20, 0.15);
-            }
-        }
+  <!-- القوانين الأساسية -->
+  <section id="rules" class="section dark-box">
+    <h3 class="section-title">الـمـبـادئ والـقـوانـيـن الـعـامـة</h3>
+    <div class="rules-list">
+      <div class="rule-item">
+        <span>01</span>
+        <div>
+          <h5>الالـتـزام الـكـامـل بـالـرول بـلاي (RP)</h5>
+          <p>تـقـمّـص الـشـخـصـيـة بـواقـعـيـة تـامـة وعـدم الـخـروج عـن الـنـص تـحـت أي ظـرف داخـل الـمـديـنـة.</p>
+        </div>
+      </div>
+      <div class="rule-item">
+        <span>02</span>
+        <div>
+          <h5>تـقـديـر الـحـيـاة (NVL)</h5>
+          <p>الـتـعـامـل مـع الـتـهـديـدات والـمـواقـف الـخـطـرة بـجـديـة تـامـة كـمـا فـي الـحـيـاة الـواقـعـيـة.</p>
+        </div>
+      </div>
+      <div class="rule-item">
+        <span>03</span>
+        <div>
+          <h5>مـنـع الـمـيـتـا جـيـمـنـق والـبـاور جـيـمـنـق</h5>
+          <p>يُـمـنـع اسـتـخـدام أي مـعـلـومـات مـن خـارج الـلـعـبـة أو الـقـيـام بـأفـعـال غـيـر مـنـطـقـيـة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        function startReceiver() {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            }
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-            playPagerAlert('normal');
+  <!-- التذييل -->
+  <footer id="connect">
+    <div class="footer-symbol">⟨ • • • ⟩</div>
+    <p>RـIـCـK &nbsp; TـOـWـN &nbsp; RـP — ᴿᵀ — rp .</p>
+    <small>جـمـيـع الـحـقـوق مـحـفـوظـة لإدارة RICK TOWN</small>
+  </footer>
 
-            if (isListening) return;
-            isListening = true;
-
-            const btn = document.getElementById('startBtn');
-            btn.textContent = '📡 متصل — يستقبل الشفرات الآن';
-            btn.classList.add('active');
-            document.getElementById('led').classList.add('online');
-            document.getElementById('statusTxt').textContent = 'ONLINE // RX';
-
-            const eventSource = new EventSource(`https://ntfy.sh/${CHANNEL_ID}/sse`);
-
-            eventSource.onmessage = (event) => {
-                try {
-                    const packet = JSON.parse(event.data);
-                    if (packet.event !== 'message' || !packet.message) return;
-
-                    const payload = JSON.parse(packet.message);
-                    receiveCode(payload.code, payload.unit, payload.level);
-                } catch (e) {}
-            };
-        }
-
-        function receiveCode(code, unit, level) {
-            const now = new Date().toLocaleTimeString('en-GB');
-            const codeEl = document.getElementById('codeDisplay');
-            codeEl.textContent = code;
-            codeEl.className = 'code-text' + (level === 'red' ? ' red' : level === 'amber' ? ' amber' : '');
-
-            document.getElementById('unitDisplay').textContent = unit ? `UNIT: ${unit}` : 'ALL UNITS';
-            document.getElementById('timeRecv').textContent = now;
-
-            const led = document.getElementById('led');
-            led.classList.add('alert');
-            setTimeout(() => led.classList.remove('alert'), 2500);
-
-            logs.unshift({ code, unit, time: now });
-            document.getElementById('historyList').innerHTML = logs.slice(0, 20).map(item => `
-                <div class="row">
-                    <span>[${item.code}] ${item.unit ? '// ' + item.unit : ''}</span>
-                    <span>${item.time}</span>
-                </div>
-            `).join('');
-
-            playPagerAlert(level);
-        }
-    </script>
+  <script src="script.js"></script>
 </body>
 </html>
