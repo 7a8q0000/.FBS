@@ -1,6 +1,6 @@
 function copyDiscordLink() {
   // استبدل الرابط أدناه برابط سيرفر الديسكورد الخاص بك
-  const discordInvite = "https://discord.gg/YOUR_INVITE";
+  const discordInvite = "https://discord.gg/HHrJQe2dw";
 
   navigator.clipboard.writeText(discordInvite).then(() => {
     const msg = document.getElementById("copy-msg");
