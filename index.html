@@ -63,40 +63,43 @@
         .logo {
             display: flex;
             align-items: center;
-            gap: 11px;
-            font-size: 19px;
+            gap: 10px;
+            font-size: 17px;
             font-weight: 900;
+            flex-shrink: 0;
         }
 
         .logo span {
+            white-space: nowrap;
             background: linear-gradient(90deg, #ffffff 0%, #ff6b7b 55%, var(--primary) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .logo img {
-            width: 40px;
-            height: 40px;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
             border: 2px solid var(--primary);
             box-shadow: 0 0 16px var(--primary-glow);
             object-fit: cover;
+            flex-shrink: 0;
         }
 
         .user-header-profile {
             display: none;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             background: linear-gradient(135deg, rgba(255, 30, 56, 0.15), rgba(20, 10, 13, 0.92));
             border: 1px solid var(--border-strong);
-            padding: 5px 13px;
+            padding: 5px 11px;
             border-radius: 26px;
-            max-width: 56%;
+            max-width: 58%;
         }
 
         .user-header-profile img {
-            width: 32px;
-            height: 32px;
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
             border: 1.5px solid var(--primary);
             object-fit: cover;
@@ -104,7 +107,7 @@
         }
 
         .user-header-name {
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 800;
             white-space: nowrap;
             overflow: hidden;
@@ -121,6 +124,7 @@
             font-weight: 800;
             cursor: pointer;
             box-shadow: 0 4px 16px rgba(88, 101, 242, 0.32);
+            white-space: nowrap;
         }
 
         .logout-link {
@@ -478,7 +482,7 @@
                 <img id="headerAvatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar">
             </div>
 
-            <button id="mainDiscordLoginBtn" class="btn-discord-login" onclick="loginWithDiscord()">
+            <button type="button" id="mainDiscordLoginBtn" class="btn-discord-login" onclick="loginWithDiscord()">
                 دخول Discord
             </button>
         </div>
@@ -714,7 +718,7 @@
             clientId: "1529941812473761872"
         };
 
-        const SESSION_KEY = "rick_town_admin_user_v6";
+        const SESSION_KEY = "rick_town_admin_user_v7";
         const POINT_LABELS = {
             take_ticket: "استلام التذاكر",
             start_game: "بدء القيم",
@@ -739,6 +743,7 @@
         let latestVacations = [];
         let latestActivityLog = [];
         let isSubmittingAction = false;
+        let currentDutyStatusOverride = null;
 
         function getRedirectUri() {
             return `${window.location.origin}${window.location.pathname}`;
@@ -848,6 +853,7 @@
         function logoutAdmin() {
             currentUser = null;
             isSupervisor = false;
+            currentDutyStatusOverride = null;
             clearUserFromStorage();
             document.getElementById("supervisorsNavBtn").classList.add("hidden-tab");
             document.getElementById("supervisorLockedCard").style.display = "block";
@@ -903,8 +909,8 @@
                 return;
             }
 
-            const me = latestRoster.find((item) => item.userId === currentUser.id);
-            const myStatus = me ? me.status : "offline";
+            const me = latestRoster.find((item) => String(item.userId) === String(currentUser.id));
+            const myStatus = (me && me.status) || currentDutyStatusOverride || "offline";
             document.getElementById("homeDutyState").textContent = STATUS_AR[myStatus] || myStatus;
 
             const isOnVacation = myStatus === "vacation";
@@ -994,6 +1000,10 @@
                 if (res.ok && data.ok) {
                     latestRoster = Array.isArray(data.roster) ? data.roster : [];
                     latestActivityLog = Array.isArray(data.activityLog) ? data.activityLog : latestActivityLog;
+                    if (currentUser && currentUser.id) {
+                        const me = latestRoster.find((i) => String(i.userId) === String(currentUser.id));
+                        if (me && me.status) currentDutyStatusOverride = me.status;
+                    }
                     renderRosterTables();
                 }
             } catch {}
@@ -1026,6 +1036,9 @@
                 }
                 latestRoster = Array.isArray(data.roster) ? data.roster : latestRoster;
                 if (Array.isArray(data.activityLog)) latestActivityLog = data.activityLog;
+                if (String(targetUserId) === String(currentUser.id)) {
+                    currentDutyStatusOverride = status;
+                }
                 renderRosterTables();
                 await loadVacations();
                 setBoxMessage(box, true, "تم تعديل حالة الإداري وتحديث القائمة والشات الإداري.");
@@ -1059,6 +1072,9 @@
                 }
                 latestRoster = Array.isArray(data.roster) ? data.roster : latestRoster;
                 if (Array.isArray(data.activityLog)) latestActivityLog = data.activityLog;
+                if (String(targetUserId) === String(currentUser.id)) {
+                    currentDutyStatusOverride = "offline";
+                }
                 renderRosterTables();
                 setBoxMessage(box, true, "تم حذف الإداري من القائمة وتحديث الشات الإداري.");
             } catch {
@@ -1076,8 +1092,10 @@
             }
             if (isSubmittingAction) return;
 
-            const me = latestRoster.find((item) => item.userId === currentUser.id);
-            if (me && me.status === status) {
+            const me = latestRoster.find((item) => String(item.userId) === String(currentUser.id));
+            const activeStatus = (me && me.status) || currentDutyStatusOverride || "offline";
+
+            if (activeStatus === status) {
                 if (status === "online") {
                     return setBoxMessage(box, false, "أنت مسجل دخولك بالفعل.");
                 }
@@ -1101,9 +1119,27 @@
                 if (!res.ok || !data.ok) {
                     return setBoxMessage(box, false, data.error || "تعذر تحديث الحالة.");
                 }
-                latestRoster = Array.isArray(data.roster) ? data.roster : latestRoster;
+
+                const nextSt = data.status || status;
+                currentDutyStatusOverride = nextSt;
+
+                if (Array.isArray(data.roster) && data.roster.length > 0) {
+                    latestRoster = data.roster;
+                } else {
+                    const idx = latestRoster.findIndex((i) => String(i.userId) === String(currentUser.id));
+                    const entry = {
+                        userId: currentUser.id,
+                        displayName: currentUser.displayName || currentUser.username || currentUser.id,
+                        roleName: (idx !== -1 && latestRoster[idx].roleName) || "إداري",
+                        status: nextSt,
+                        statusLabel: STATUS_AR[nextSt] || nextSt
+                    };
+                    if (idx !== -1) latestRoster[idx] = { ...latestRoster[idx], ...entry };
+                    else latestRoster.push(entry);
+                }
+
                 renderRosterTables();
-                setBoxMessage(box, true, `تم تحديث حالتك إلى: ${STATUS_AR[status] || status}`);
+                setBoxMessage(box, true, `تم تحديث حالتك إلى: ${STATUS_AR[nextSt] || nextSt}`);
             } catch {
                 setBoxMessage(box, false, "تعذر الاتصال بخادم البوت.");
             } finally {
@@ -1208,6 +1244,7 @@
                 }
                 document.getElementById("vacDaysInput").value = "";
                 document.getElementById("vacReasonInput").value = "";
+                currentDutyStatusOverride = "vacation";
                 latestVacations = Array.isArray(data.vacations) ? data.vacations : latestVacations;
                 latestRoster = Array.isArray(data.roster) ? data.roster : latestRoster;
                 renderVacationsTables();
@@ -1253,6 +1290,8 @@
                 latestVacations = Array.isArray(data.vacations) ? data.vacations : latestVacations;
                 latestRoster = Array.isArray(data.roster) ? data.roster : latestRoster;
                 if (Array.isArray(data.activityLog)) latestActivityLog = data.activityLog;
+                const me = latestRoster.find((i) => String(i.userId) === String(currentUser.id));
+                if (me && me.status) currentDutyStatusOverride = me.status;
                 renderVacationsTables();
                 renderRosterTables();
                 setBoxMessage(box, true, decision === "approve" ? "تم قبول الإجازة وإرسال السبب والإشعار الخاص." : "تم رفض الإجازة وإرسال السبب والإشعار الخاص.");
