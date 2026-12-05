@@ -3,445 +3,273 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بوابة الإدارة — RـIـCـK TـOـWـN</title>
+  <title>بوابة الإدارة — Rick Town</title>
   <style>
-    :root {
-      --bg: #0c0d12; --card: #151722; --card-2: #1c1f2e; --accent: #8b3dff;
-      --text: #f3f4f8; --muted: #9aa0b8; --border: rgba(255,255,255,0.08);
-      --ok: #22c55e; --danger: #ef4444;
-    }
-    * { box-sizing: border-box; }
     body {
-      margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: radial-gradient(circle at top, #1d1433 0%, var(--bg) 55%);
-      color: var(--text); min-height: 100vh; padding: 24px 14px 52px;
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0d0f17;
+      color: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      padding: 24px 14px;
     }
-    .container { max-width: 960px; margin: 0 auto; }
-    .header, .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 20px; margin-bottom: 18px;
+    .wrap {
+      width: 100%;
+      max-width: 760px;
     }
-    .header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-    .brand h1 { margin: 0; font-size: 20px; }
-    .brand p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
-    .user-chip { display: flex; align-items: center; gap: 10px; background: var(--card-2); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; }
-    .user-chip img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
-    .card h2 { margin: 0 0 14px; font-size: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-    .grid-points { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; margin-top: 14px; }
-    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-    input, select, textarea {
-      width: 100%; background: var(--card-2); border: 1px solid var(--border);
-      color: var(--text); border-radius: 10px; padding: 10px 12px; font-size: 14px; outline: none;
+    .card {
+      background: #161926;
+      border: 1px solid #262b40;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
     }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-    button {
-      border: none; border-radius: 10px; padding: 10px 16px; font-size: 14px;
-      font-weight: 600; cursor: pointer; color: #fff; background: var(--accent);
+    .btn {
+      background: #5865f2;
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
     }
-    button.login { background: var(--ok); color: #06180d; }
-    button.logout { background: var(--danger); }
-    button.secondary { background: var(--card-2); border: 1px solid var(--border); color: var(--text); }
-    .stat { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
-    .stat .k { font-size: 12px; color: var(--muted); }
-    .stat .v { font-size: 22px; font-weight: 700; margin-top: 6px; }
-    .total-box {
-      background: linear-gradient(135deg, rgba(139,61,255,0.25), rgba(139,61,255,0.06));
-      border: 1px solid rgba(139,61,255,0.45); border-radius: 14px; padding: 16px;
-      display: flex; align-items: center; justify-content: space-between;
+    .btn:hover { background: #4752c4; }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid #2e3550;
+      color: #9ca3af;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      margin-top: 10px;
     }
-    .total-box .num { font-size: 28px; font-weight: 800; color: #d3b5ff; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .tab-btn.active { background: var(--accent); color: #fff; }
-    .req-item {
-      background: var(--card-2); border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px; margin-bottom: 10px; display: flex; flex-wrap: wrap;
-      align-items: center; justify-content: space-between; gap: 10px;
+    .status-err {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      display: none;
     }
-    .toast { margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-size: 13px; display: none; background: var(--card-2); border: 1px solid var(--border); }
-    .toast.show { display: block; }
-    .hidden { display: none !important; }
+    .status-ok {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #86efac;
+      display: none;
+    }
+    .hidden-config {
+      display: none;
+    }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      margin: 6px 0 12px;
+      border-radius: 8px;
+      border: 1px solid #2d344e;
+      background: #0e111b;
+      color: #fff;
+      direction: ltr;
+    }
+    label { font-size: 13px; color: #cbd5e1; display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .stat { background: #10131e; border: 1px solid #23283d; border-radius: 10px; padding: 14px; }
+    .stat small { color: #9ca3af; display: block; }
+    .stat strong { font-size: 20px; margin-top: 6px; display: block; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <div class="brand">
-        <h1>بوابة الإدارة — RـIـCـK TـOـWـN</h1>
-        <p>دخول عبر ديسكورد • فحص الرتب الإدارية • النقاط والدوام والطلبات</p>
-      </div>
-      <div id="userArea">
-        <button onclick="loginWithDiscord()">🔐 تسجيل الدخول عبر ديسكورد</button>
-      </div>
+  <div class="wrap">
+    <div class="card" id="loginCard">
+      <h2 style="margin:0 0 6px;">بوابة الإدارة — Rick Town</h2>
+      <p style="margin:0 0 16px;color:#9ca3af;font-size:14px;">
+        تسجيل الدخول عبر ديسكورد للتحقق من الرتبة الإدارية وعرض النقاط والطلبات.
+      </p>
+      <button class="btn" id="discordLoginBtn" type="button">🔐 تسجيل الدخول عبر ديسكورد</button>
+      <div class="status-err" id="errBox"></div>
+      <div class="status-ok" id="okBox"></div>
+      <button class="btn-ghost" id="toggleConfigBtn" type="button" title="إظهار إعدادات الربط">إعدادات الربط (مخفية)</button>
     </div>
 
-    <div class="card" id="configCard">
-      <h2>إعدادات الربط</h2>
-      <div class="grid-3">
-        <div>
-          <label>رابط الـ API (استضافة البوت)</label>
-          <input id="apiUrl" type="text" placeholder="https://your-bot-api.com" />
-        </div>
-        <div>
-          <label>معرف السيرفر (Guild ID)</label>
-          <input id="guildId" type="text" value="1411690319912898722" />
-        </div>
-        <div>
-          <label>Discord Client ID</label>
-          <input id="clientId" type="text" placeholder="أدخل Client ID للتطبيق" />
-        </div>
-      </div>
-      <div class="btn-row">
-        <button class="secondary" onclick="saveConfig()">💾 حفظ الإعدادات</button>
-      </div>
-      <div id="authToast" class="toast"></div>
+    <!-- قسم الإعدادات مخفي افتراضياً ومضبوط تلقائياً -->
+    <div class="card hidden-config" id="configCard">
+      <h3 style="margin:0 0 10px;">إعدادات الربط التلقائية</h3>
+      <label>رابط الـ API (HTTPS)</label>
+      <input id="apiUrlInput" type="text" />
+      <label>معرف السيرفر (Guild ID)</label>
+      <input id="guildIdInput" type="text" />
+      <label>Discord Client ID</label>
+      <input id="clientIdInput" type="text" />
+      <button class="btn" id="saveConfigBtn" type="button">حفظ وتطبيق</button>
     </div>
 
-    <div id="portalDashboard" class="hidden">
-      <div class="tabs">
-        <button class="tab-btn active" id="tab-overview" onclick="switchTab('overview')">📊 النقاط والدوام</button>
-        <button class="tab-btn secondary" id="tab-requests" onclick="switchTab('requests')">📝 طلب ترقية / إجازة</button>
-        <button class="tab-btn secondary" id="tab-supervisors" onclick="switchTab('supervisors')">🛡️ لوحة المسؤولين</button>
+    <div class="card" id="dashboardCard" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div>
+          <h3 style="margin:0;" id="adminName">مرحباً بك</h3>
+          <small style="color:#9ca3af;" id="adminMeta"></small>
+        </div>
+        <button class="btn-ghost" id="logoutBtn" type="button" style="width:auto;margin:0;">تسجيل خروج</button>
       </div>
 
-      <div id="panel-overview">
-        <div class="card">
-          <h2>النقاط الإدارية الحية</h2>
-          <div class="total-box">
-            <div>
-              <div style="font-size:13px;color:var(--muted);">إجمالي النقاط</div>
-              <div style="font-size:12px;color:var(--muted);margin-top:2px;">مزامنة مباشرة مع قاعدة البيانات</div>
-            </div>
-            <div class="num" id="totalPoints">0</div>
-          </div>
-          <div class="grid-points">
-            <div class="stat"><div class="k">استلام التذاكر</div><div class="v" id="p_take_ticket">0</div></div>
-            <div class="stat"><div class="k">فتح القيم</div><div class="v" id="p_start_game">0</div></div>
-            <div class="stat"><div class="k">دخول القيم</div><div class="v" id="p_join_game">0</div></div>
-            <div class="stat"><div class="k">استلام البلاغات</div><div class="v" id="p_take_report">0</div></div>
-            <div class="stat"><div class="k">الهويات (ID)</div><div class="v" id="p_id">0</div></div>
-            <div class="stat"><div class="k">GMC</div><div class="v" id="p_gmc">0</div></div>
-            <div class="stat"><div class="k">التفعيل</div><div class="v" id="p_tf3el">0</div></div>
-            <div class="stat"><div class="k">أخرى</div><div class="v" id="p_others">0</div></div>
-          </div>
-          <div class="btn-row">
-            <button onclick="loadPoints()">🔄 تحديث النقاط</button>
-          </div>
+      <div class="grid" style="margin-top:16px;">
+        <div class="stat">
+          <small>إجمالي النقاط</small>
+          <strong id="totalPointsStat">0</strong>
         </div>
-
-        <div class="card">
-          <h2>تسجيل الدخول والخروج (الخدمة الإدارية)</h2>
-          <div class="grid-3">
-            <div>
-              <label>روم اللوق في الديسكورد (اختياري)</label>
-              <input id="dutyChannelId" type="text" placeholder="يأخذ make_log تلقائياً" />
-            </div>
-          </div>
-          <div class="btn-row">
-            <button class="login" onclick="sendDuty('login')">🟢 تسجيل دخول</button>
-            <button class="logout" onclick="sendDuty('logout')">🔴 تسجيل خروج</button>
-          </div>
+        <div class="stat">
+          <small>حالة الصلاحية</small>
+          <strong id="roleStatusStat">مخوّل</strong>
         </div>
       </div>
-
-      <div id="panel-requests" class="hidden">
-        <div class="card">
-          <h2>رفع طلب ترقية أو إجازة</h2>
-          <div class="grid-3">
-            <div>
-              <label>نوع الطلب</label>
-              <select id="reqType" onchange="toggleReqFields()">
-                <option value="promotion">طلب ترقية</option>
-                <option value="vacation">طلب إجازة</option>
-              </select>
-            </div>
-            <div id="promoField">
-              <label>الرتبة المطلوبة</label>
-              <input id="targetRank" type="text" placeholder="مثال: إداري متقدم" />
-            </div>
-            <div id="vacField" class="hidden">
-              <label>مدة الإجازة (بالأيام)</label>
-              <input id="days" type="number" min="1" placeholder="مثال: 3" />
-            </div>
-            <div>
-              <label>روم إرسال الطلب (اختياري)</label>
-              <input id="reqChannelId" type="text" placeholder="يأخذ make_log تلقائياً" />
-            </div>
-          </div>
-          <div style="margin-top:12px;">
-            <label>السبب / ملاحظات</label>
-            <textarea id="reason" rows="2" placeholder="اكتب سبب الطلب هنا..."></textarea>
-          </div>
-          <div class="btn-row">
-            <button onclick="submitRequest()">📨 إرسال الطلب</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="panel-supervisors" class="hidden">
-        <div class="card">
-          <h2>لوحة المسؤولين — متابعة واعتماد الطلبات</h2>
-          <div id="requestsList"></div>
-        </div>
-      </div>
-
-      <div id="portalToast" class="toast"></div>
     </div>
   </div>
 
   <script>
-    const CONFIG_KEY = 'ricktown_portal_cfg_v2';
-    const SESSION_KEY = 'ricktown_portal_session_v2';
-    const REQUESTS_KEY = 'ricktown_portal_reqs_v2';
-    let currentUser = null;
+    // القيم التلقائية المدمجة (عدّلها هنا مرة واحدة فقط)
+    const AUTO_CONFIG = {
+      apiUrl: "https://qq833lncov.apps.bot-hosting.cloud",
+      guildId: "1411690319912898722",
+      clientId: "1529941812473761872",
+      hideSettingsByDefault: true
+    };
 
-    function showToast(msg, isError = false, targetId = 'portalToast') {
-      const el = document.getElementById(targetId);
-      el.textContent = msg;
-      el.style.borderColor = isError ? 'rgba(239,68,68,0.55)' : 'rgba(34,197,94,0.55)';
-      el.classList.add('show');
+    const STORAGE_KEY = "rick_town_admin_cfg_v1";
+
+    function loadConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        return {
+          apiUrl: (saved.apiUrl || AUTO_CONFIG.apiUrl).replace(/\/+$/, ""),
+          guildId: saved.guildId || AUTO_CONFIG.guildId,
+          clientId: saved.clientId || AUTO_CONFIG.clientId
+        };
+      } catch {
+        return { ...AUTO_CONFIG };
+      }
     }
 
-    function getCfg() {
-      const saved = JSON.parse(localStorage.getItem(CONFIG_KEY) || '{}');
-      return {
-        apiUrl: (document.getElementById('apiUrl').value.trim() || saved.apiUrl || '').replace(/\/+$/, ''),
-        guildId: (document.getElementById('guildId').value.trim() || saved.guildId || '1411690319912898722'),
-        clientId: (document.getElementById('clientId').value.trim() || saved.clientId || '')
-      };
+    let cfg = loadConfig();
+
+    const errBox = document.getElementById("errBox");
+    const okBox = document.getElementById("okBox");
+    const configCard = document.getElementById("configCard");
+    const loginCard = document.getElementById("loginCard");
+    const dashboardCard = document.getElementById("dashboardCard");
+
+    function showError(msg) {
+      okBox.style.display = "none";
+      errBox.textContent = msg;
+      errBox.style.display = "block";
     }
 
-    function saveConfig() {
-      localStorage.setItem(CONFIG_KEY, JSON.stringify(getCfg()));
-      showToast('✅ تم حفظ إعدادات الربط.', false, 'authToast');
-    }
-
-    function loadConfigInputs() {
-      const saved = JSON.parse(localStorage.getItem(CONFIG_KEY) || '{}');
-      document.getElementById('apiUrl').value = saved.apiUrl || '';
-      document.getElementById('guildId').value = saved.guildId || '1411690319912898722';
-      document.getElementById('clientId').value = saved.clientId || '';
+    function showOk(msg) {
+      errBox.style.display = "none";
+      okBox.textContent = msg;
+      okBox.style.display = "block";
     }
 
     function getRedirectUri() {
       return `${window.location.origin}${window.location.pathname}`;
     }
 
-    function loginWithDiscord() {
-      const { clientId } = getCfg();
-      if (!clientId) return showToast('⚠️ أدخل Discord Client ID أولاً ثم احفظ الإعدادات.', true, 'authToast');
-      saveConfig();
-      window.location.href = `https://discord.com/api/oauth2/authorize?client_id=${encodeURIComponent(clientId)}&redirect_uri=${encodeURIComponent(getRedirectUri())}&response_type=code&scope=identify`;
+    // تعبئة الحقول المخفية بالقيم التلقائية
+    document.getElementById("apiUrlInput").value = cfg.apiUrl;
+    document.getElementById("guildIdInput").value = cfg.guildId;
+    document.getElementById("clientIdInput").value = cfg.clientId;
+
+    if (!AUTO_CONFIG.hideSettingsByDefault) {
+      configCard.classList.remove("hidden-config");
     }
 
-    function logoutSession() {
-      currentUser = null;
-      localStorage.removeItem(SESSION_KEY);
-      document.getElementById('portalDashboard').classList.add('hidden');
-      document.getElementById('configCard').classList.remove('hidden');
-      document.getElementById('userArea').innerHTML = `<button onclick="loginWithDiscord()">🔐 تسجيل الدخول عبر ديسكورد</button>`;
-    }
+    document.getElementById("toggleConfigBtn").addEventListener("click", () => {
+      configCard.classList.toggle("hidden-config");
+    });
 
-    function renderAuthorizedUI(user) {
-      currentUser = user;
-      localStorage.setItem(SESSION_KEY, JSON.stringify(user));
-      document.getElementById('configCard').classList.add('hidden');
-      document.getElementById('portalDashboard').classList.remove('hidden');
-      document.getElementById('userArea').innerHTML = `
-        <div class="user-chip">
-          <img src="${user.avatar || ''}" alt="avatar" />
-          <span style="font-size:13px;font-weight:600;">${user.displayName || user.username}</span>
-          <button class="secondary" style="padding:6px 10px;font-size:12px;" onclick="logoutSession()">خروج</button>
-        </div>`;
-      loadPoints();
-      renderRequestsList();
-    }
+    document.getElementById("saveConfigBtn").addEventListener("click", () => {
+      cfg = {
+        apiUrl: document.getElementById("apiUrlInput").value.trim().replace(/\/+$/, ""),
+        guildId: document.getElementById("guildIdInput").value.trim(),
+        clientId: document.getElementById("clientIdInput").value.trim()
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+      configCard.classList.add("hidden-config");
+      showOk("تم حفظ الإعدادات التلقائية.");
+    });
 
-    async function handleOAuthCallbackIfPresent() {
-      const params = new URLSearchParams(window.location.search);
-      const code = params.get('code');
-      if (!code) {
-        const cached = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
-        if (cached && cached.id) renderAuthorizedUI(cached);
+    document.getElementById("discordLoginBtn").addEventListener("click", () => {
+      errBox.style.display = "none";
+      if (!cfg.clientId || !cfg.guildId || !cfg.apiUrl) {
+        showError("إعدادات الربط التلقائية غير مكتملة.");
         return;
       }
+      const redirectUri = encodeURIComponent(getRedirectUri());
+      const scope = encodeURIComponent("identify guilds.members.read");
+      const authUrl = `https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(cfg.clientId)}&response_type=code&redirect_uri=${redirectUri}&scope=${scope}`;
+      window.location.href = authUrl;
+    });
+
+    async function handleOAuthCallback() {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get("code");
+      if (!code) return;
+
+      // تنظيف الرابط من ?code= بعد التقاطه
       window.history.replaceState({}, document.title, getRedirectUri());
-      const { apiUrl, guildId } = getCfg();
-      if (!apiUrl) return showToast('⚠️ أدخل رابط الـ API أولاً.', true, 'authToast');
 
       try {
-        showToast('⏳ جاري التحقق من رتبتك الإدارية...', false, 'authToast');
-        const res = await fetch(`${apiUrl}/api/admin/auth/discord`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ code, redirectUri: getRedirectUri(), guildId })
-        });
-        const data = await res.json();
-        if (!res.ok || !data.ok || !data.authorized) {
-          return showToast('🚫 تم رفض الدخول: لا تملك رتبة إدارية مخوّلة.', true, 'authToast');
-        }
-        renderAuthorizedUI(data.user);
-      } catch {
-        showToast('❌ تعذر الاتصال بخادم البوت.', true, 'authToast');
-      }
-    }
-
-    function switchTab(tabName) {
-      ['overview', 'requests', 'supervisors'].forEach((t) => {
-        document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tabName);
-        const btn = document.getElementById(`tab-${t}`);
-        btn.classList.toggle('active', t === tabName);
-        btn.classList.toggle('secondary', t !== tabName);
-      });
-      if (tabName === 'supervisors') renderRequestsList();
-    }
-
-    function toggleReqFields() {
-      const type = document.getElementById('reqType').value;
-      document.getElementById('promoField').classList.toggle('hidden', type !== 'promotion');
-      document.getElementById('vacField').classList.toggle('hidden', type !== 'vacation');
-    }
-
-    async function loadPoints() {
-      if (!currentUser) return;
-      const { apiUrl, guildId } = getCfg();
-      try {
-        const res = await fetch(`${apiUrl}/api/admin/points/${encodeURIComponent(guildId)}/${encodeURIComponent(currentUser.id)}`);
-        const data = await res.json();
-        if (!res.ok || !data.ok) return showToast('❌ تعذر جلب النقاط.', true);
-        document.getElementById('totalPoints').textContent = data.totalPoints ?? 0;
-        const b = data.breakdown || {};
-        ['take_ticket', 'start_game', 'join_game', 'take_report', 'id', 'gmc', 'tf3el', 'others'].forEach((k) => {
-          const el = document.getElementById(`p_${k}`);
-          if (el) el.textContent = b[k] ?? 0;
-        });
-      } catch {
-        showToast('❌ فشل الاتصال بالخادم.', true);
-      }
-    }
-
-    async function sendDuty(action) {
-      if (!currentUser) return;
-      const { apiUrl, guildId } = getCfg();
-      const logChannelId = document.getElementById('dutyChannelId').value.trim() || undefined;
-      try {
-        const res = await fetch(`${apiUrl}/api/admin/duty`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ guildId, userId: currentUser.id, action, logChannelId })
-        });
-        const data = await res.json();
-        if (!res.ok || !data.ok) return showToast('❌ فشل تسجيل الدوام.', true);
-        showToast(action === 'login' ? '🟢 تم تسجيل دخولك.' : '🔴 تم تسجيل خروجك.');
-      } catch {
-        showToast('❌ خطأ أثناء الاتصال بالخادم.', true);
-      }
-    }
-
-    function getStoredRequests() { return JSON.parse(localStorage.getItem(REQUESTS_KEY) || '[]'); }
-    function saveStoredRequests(list) { localStorage.setItem(REQUESTS_KEY, JSON.stringify(list)); }
-
-    async function submitRequest() {
-      if (!currentUser) return;
-      const { apiUrl, guildId } = getCfg();
-      const type = document.getElementById('reqType').value;
-      const targetRank = document.getElementById('targetRank').value.trim();
-      const days = document.getElementById('days').value.trim();
-      const reason = document.getElementById('reason').value.trim();
-      const logChannelId = document.getElementById('reqChannelId').value.trim() || undefined;
-
-      try {
-        const res = await fetch(`${apiUrl}/api/admin/requests`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ guildId, userId: currentUser.id, type, targetRank, days, reason, logChannelId })
-        });
-        const data = await res.json();
-        if (!res.ok || !data.ok) return showToast('❌ تعذر إرسال الطلب.', true);
-
-        const list = getStoredRequests();
-        list.unshift({
-          id: Date.now().toString(),
-          userId: currentUser.id,
-          username: currentUser.displayName || currentUser.username,
-          type, targetRank, days, reason,
-          points: data.totalPoints ?? 0,
-          status: 'قيد المراجعة'
-        });
-        saveStoredRequests(list);
-        document.getElementById('reason').value = '';
-        showToast('✅ تم إرسال الطلب بنجاح.');
-      } catch {
-        showToast('❌ خطأ أثناء إرسال الطلب.', true);
-      }
-    }
-
-    async function decideRequest(reqId, decision) {
-      const list = getStoredRequests();
-      const item = list.find((r) => r.id === reqId);
-      if (!item) return;
-
-      const { apiUrl, guildId } = getCfg();
-      const logChannelId = document.getElementById('reqChannelId')?.value.trim() || undefined;
-
-      item.status = decision === 'approve' ? 'مقبول' : 'مرفوض';
-      saveStoredRequests(list);
-      renderRequestsList();
-
-      if (!apiUrl) return showToast('✅ تم التحديث في الموقع.');
-
-      try {
-        const res = await fetch(`${apiUrl}/api/admin/requests/decide`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+        const res = await fetch(`${cfg.apiUrl}/api/admin/auth/discord`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            guildId,
-            targetUserId: item.userId,
-            reviewerId: currentUser?.id,
-            reqType: item.type,
-            decision,
-            targetRank: item.targetRank,
-            days: item.days,
-            reason: item.reason,
-            logChannelId
+            code,
+            redirectUri: getRedirectUri(),
+            guildId: cfg.guildId
           })
         });
-        const data = await res.json();
-        if (!res.ok || !data.ok) return showToast('⚠️ تم التحديث في الموقع لكن تعذر إرسال إشعار الديسكورد.', true);
-        showToast(decision === 'approve' ? '✅ تم القبول وإرسال الإشعار مع المنشن في الديسكورد.' : '❌ تم الرفض وإرسال الإشعار مع المنشن في الديسكورد.');
-      } catch {
-        showToast('⚠️ فشل الاتصال بالخادم لإرسال إشعار الديسكورد.', true);
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          showError(data.message || "أنت لست مخولاً لدخول لوحة الإدارة.");
+          return;
+        }
+
+        loginCard.style.display = "none";
+        configCard.classList.add("hidden-config");
+        dashboardCard.style.display = "block";
+
+        const user = data.user || {};
+        document.getElementById("adminName").textContent = `مرحباً ${user.global_name || user.username || "إداري"}`;
+        document.getElementById("adminMeta").textContent = `ID: ${user.id || ""}`;
+
+        if (user.id) {
+          const ptsRes = await fetch(`${cfg.apiUrl}/api/admin/points/${encodeURIComponent(cfg.guildId)}/${encodeURIComponent(user.id)}`);
+          const ptsData = await ptsRes.json().catch(() => ({}));
+          if (ptsRes.ok && ptsData.ok) {
+            document.getElementById("totalPointsStat").textContent = ptsData.totalPoints ?? 0;
+          }
+        }
+      } catch (e) {
+        showError("تعذر الاتصال بخادم البوت.");
       }
     }
 
-    function renderRequestsList() {
-      const box = document.getElementById('requestsList');
-      const list = getStoredRequests();
-      if (!list.length) {
-        box.innerHTML = `<p style="color:var(--muted);font-size:13px;">لا توجد طلبات مسجلة حالياً.</p>`;
-        return;
-      }
-      box.innerHTML = list.map((r) => `
-        <div class="req-item">
-          <div>
-            <div style="font-weight:700;">${r.type === 'promotion' ? '📈 طلب ترقية' : '🏖️ طلب إجازة'} — ${r.username}</div>
-            <div style="font-size:12px;color:var(--muted);margin-top:4px;">
-              النقاط: <b>${r.points}</b> | الحالة: <b>${r.status}</b>
-              ${r.type === 'promotion' && r.targetRank ? ` | الرتبة: <b>${r.targetRank}</b>` : ''}
-              ${r.type === 'vacation' && r.days ? ` | المدة: <b>${r.days} أيام</b>` : ''}
-            </div>
-            ${r.reason ? `<div style="font-size:13px;margin-top:6px;">السبب: ${r.reason}</div>` : ''}
-          </div>
-          <div class="btn-row" style="margin-top:0;">
-            <button class="login" onclick="decideRequest('${r.id}', 'approve')">قبول</button>
-            <button class="logout" onclick="decideRequest('${r.id}', 'reject')">رفض</button>
-          </div>
-        </div>
-      `).join('');
-    }
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      dashboardCard.style.display = "none";
+      loginCard.style.display = "block";
+      okBox.style.display = "none";
+      errBox.style.display = "none";
+    });
 
-    loadConfigInputs();
-    handleOAuthCallbackIfPresent();
+    handleOAuthCallback();
   </script>
 </body>
 </html>
