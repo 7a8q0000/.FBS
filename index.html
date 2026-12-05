@@ -444,6 +444,22 @@
             color: #6ee7b7;
         }
 
+        .activity-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .activity-item {
+            background: rgba(10, 6, 8, 0.9);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
         .hidden-tab { display: none !important; }
     </style>
 </head>
@@ -652,7 +668,16 @@
                 </div>
 
                 <div class="card">
-                    <h3 class="card-title">🗂️ التحكم بالقائمة الإدارية (تعديل الحالة وحذف إداري)</h3>
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+                        <h3 class="card-title" style="margin:0;">🗂️ التحكم بالقائمة الإدارية (تعديل الحالة وحذف إداري)</h3>
+                        <select id="rosterFilterSel" class="form-control" style="width:auto; padding:6px 10px; font-size:13px;" onchange="renderRosterTables()">
+                            <option value="all">كل الحالات</option>
+                            <option value="online">متواجد</option>
+                            <option value="busy">مشغول</option>
+                            <option value="vacation">إجازة</option>
+                            <option value="offline">خروج</option>
+                        </select>
+                    </div>
                     <div class="table-container">
                         <table>
                             <thead>
@@ -670,6 +695,13 @@
                         </table>
                     </div>
                 </div>
+
+                <div class="card">
+                    <h3 class="card-title">🔔 سجل إشعارات وتحكم المسؤولين</h3>
+                    <ul id="supervisorActivityList" class="activity-list">
+                        <li class="activity-item" style="color: var(--text-muted);">لا توجد إشعارات مسجلة بعد.</li>
+                    </ul>
+                </div>
             </div>
         </div>
 
@@ -682,7 +714,7 @@
             clientId: "1529941812473761872"
         };
 
-        const SESSION_KEY = "rick_town_admin_user_v3";
+        const SESSION_KEY = "rick_town_admin_user_v4";
         const POINT_LABELS = {
             take_ticket: "استلام التذاكر",
             start_game: "بدء القيم",
@@ -705,6 +737,7 @@
         let isSupervisor = false;
         let latestRoster = [];
         let latestVacations = [];
+        let latestActivityLog = [];
 
         function getRedirectUri() {
             return `${window.location.origin}${window.location.pathname}`;
@@ -825,18 +858,36 @@
             btnBusy.disabled = isOnVacation;
             btnOff.disabled = isOnVacation;
 
+            btnOn.style.outline = myStatus === "online" ? "2px solid #ffffff" : "none";
+            btnBusy.style.outline = myStatus === "busy" ? "2px solid #ffffff" : "none";
+            btnOff.style.outline = myStatus === "offline" ? "2px solid #ffffff" : "none";
+
             if (isOnVacation) {
                 hint.textContent = "أنت في إجازة حالياً؛ لا يمكنك تسجيل الدخول أو تغيير الحالة حتى تنتهي الإجازة أو يعدلها مسؤول.";
                 hint.style.color = "#ff8593";
             } else {
-                hint.textContent = "يتم تحديث القائمة في الموقع وفي الشات الإداري المخصص في Discord فوراً.";
+                hint.textContent = `حالتك الحالية: ${STATUS_AR[myStatus] || myStatus}`;
                 hint.style.color = "#b3a3a7";
             }
+        }
+
+        function renderActivityLog() {
+            const listEl = document.getElementById("supervisorActivityList");
+            if (!listEl) return;
+            if (!latestActivityLog.length) {
+                listEl.innerHTML = `<li class="activity-item" style="color: var(--text-muted);">لا توجد إشعارات مسجلة بعد.</li>`;
+                return;
+            }
+            listEl.innerHTML = latestActivityLog.slice(0, 10).map((act) => {
+                const timeText = act.createdAt ? new Date(act.createdAt).toLocaleTimeString("ar-SA") : "";
+                return `<li class="activity-item">• ${act.text} <span style="color: var(--text-muted); font-size: 11px;">(${timeText})</span></li>`;
+            }).join("");
         }
 
         function renderRosterTables() {
             document.getElementById("rosterCount").textContent = latestRoster.length;
             updateDutyLockUI();
+            renderActivityLog();
 
             const body = document.getElementById("rosterBody");
             if (!latestRoster.length) {
@@ -852,11 +903,16 @@
                 `).join("");
             }
 
+            const filterVal = (document.getElementById("rosterFilterSel") && document.getElementById("rosterFilterSel").value) || "all";
+            const filteredRoster = filterVal === "all"
+                ? latestRoster
+                : latestRoster.filter((item) => item.status === filterVal);
+
             const supBody = document.getElementById("supervisorRosterBody");
-            if (!latestRoster.length) {
-                supBody.innerHTML = `<tr><td colspan="5" style="text-align:center;">القائمة فارغة.</td></tr>`;
+            if (!filteredRoster.length) {
+                supBody.innerHTML = `<tr><td colspan="5" style="text-align:center;">لا يوجد إداريون مطابقون للفلتر.</td></tr>`;
             } else {
-                supBody.innerHTML = latestRoster.map((item) => `
+                supBody.innerHTML = filteredRoster.map((item) => `
                     <tr>
                         <td>${item.displayName || item.username || "إداري"}</td>
                         <td>${item.roleName || "إداري"}</td>
@@ -883,6 +939,7 @@
                 const data = await res.json().catch(() => ({}));
                 if (res.ok && data.ok) {
                     latestRoster = Array.isArray(data.roster) ? data.roster : [];
+                    latestActivityLog = Array.isArray(data.activityLog) ? data.activityLog : latestActivityLog;
                     renderRosterTables();
                 }
             } catch {}
@@ -913,6 +970,7 @@
                     return setBoxMessage(box, false, "تعذر تحديث حالة الإداري.");
                 }
                 latestRoster = Array.isArray(data.roster) ? data.roster : latestRoster;
+                if (Array.isArray(data.activityLog)) latestActivityLog = data.activityLog;
                 renderRosterTables();
                 await loadVacations();
                 setBoxMessage(box, true, "تم تعديل حالة الإداري وتحديث القائمة والشات الإداري.");
@@ -941,6 +999,7 @@
                     return setBoxMessage(box, false, "تعذر حذف الإداري من القائمة.");
                 }
                 latestRoster = Array.isArray(data.roster) ? data.roster : [];
+                if (Array.isArray(data.activityLog)) latestActivityLog = data.activityLog;
                 renderRosterTables();
                 setBoxMessage(box, true, "تم حذف الإداري من القائمة وتحديث الشات الإداري.");
             } catch {
@@ -953,6 +1012,15 @@
             if (!currentUser || !currentUser.id) {
                 return setBoxMessage(box, false, "يرجى تسجيل الدخول عبر Discord أولاً.");
             }
+
+            const me = latestRoster.find((item) => item.userId === currentUser.id);
+            if (me && me.status === status) {
+                if (status === "online") {
+                    return setBoxMessage(box, false, "أنت مسجل دخولك بالفعل.");
+                }
+                return setBoxMessage(box, false, `حالتك بالفعل ${STATUS_AR[status] || status}.`);
+            }
+
             try {
                 const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/duty`, {
                     method: "POST",
@@ -1110,6 +1178,7 @@
                 }
                 latestVacations = Array.isArray(data.vacations) ? data.vacations : latestVacations;
                 latestRoster = Array.isArray(data.roster) ? data.roster : latestRoster;
+                if (Array.isArray(data.activityLog)) latestActivityLog = data.activityLog;
                 renderVacationsTables();
                 renderRosterTables();
                 setBoxMessage(box, true, decision === "approve" ? "تم قبول الإجازة وإرسال السبب والإشعار الخاص." : "تم رفض الإجازة وإرسال السبب والإشعار الخاص.");
