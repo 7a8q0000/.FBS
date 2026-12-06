@@ -3,426 +3,937 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بوابة Rick Town الإدارية</title>
+    <title>بوابة الإدارة | Rick Town</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #07090e;
-            --bg-card: #101522;
-            --bg-card-soft: #151c2d;
+            --bg-main: #06080d;
+            --bg-secondary: #0b0f19;
+            --card-bg: rgba(16, 22, 36, 0.78);
+            --card-solid: #111726;
+            --card-hover: rgba(22, 30, 48, 0.92);
             --accent: #ff1e38;
-            --accent-hover: #d91229;
-            --text-main: #f3f6fc;
-            --text-muted: #98a2b3;
-            --border-color: rgba(255, 255, 255, 0.08);
+            --accent-glow: rgba(255, 30, 56, 0.35);
+            --accent-soft: rgba(255, 30, 56, 0.14);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.14);
             --success: #10b981;
             --warning: #f59e0b;
             --danger: #ef4444;
+            --info: #3b82f6;
+            --discord: #5865F2;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
         body {
-            background: radial-gradient(circle at top, #18101c 0%, var(--bg-dark) 62%);
+            background-color: var(--bg-main);
+            background-image:
+                radial-gradient(circle at 85% 8%, rgba(255, 30, 56, 0.14), transparent 36%),
+                radial-gradient(circle at 12% 28%, rgba(88, 101, 242, 0.10), transparent 38%),
+                linear-gradient(180deg, #070a11 0%, #05070b 100%);
             color: var(--text-main);
             min-height: 100vh;
+            line-height: 1.65;
         }
+
         .ltr { direction: ltr; unicode-bidi: isolate; }
-        header {
-            background: rgba(10, 14, 24, 0.92);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-color);
-            padding: 14px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
+
+        /* Top Navbar */
+        .navbar {
             position: sticky;
             top: 0;
-            z-index: 100;
+            z-index: 1000;
+            background: rgba(8, 11, 19, 0.86);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
         }
-        .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; color: #ff475e; }
-        .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
-        .nav-links button {
-            background: transparent;
+
+        .navbar-inner {
+            max-width: 1220px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #ff1e38, #990d1e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 18px;
+            color: #fff;
+            box-shadow: 0 6px 20px var(--accent-glow);
+        }
+
+        .brand-text h1 {
+            font-size: 17px;
+            font-weight: 900;
+            letter-spacing: 0.3px;
+            line-height: 1.2;
+        }
+
+        .brand-text span {
+            font-size: 11.5px;
             color: var(--text-muted);
-            border: 1px solid transparent;
-            padding: 8px 13px;
-            border-radius: 9px;
-            cursor: pointer;
+            display: block;
+        }
+
+        .nav-tabs {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 5px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+        }
+
+        .nav-tabs button {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 8px 14px;
+            border-radius: 10px;
             font-size: 13.5px;
             font-weight: 700;
-            transition: 0.2s;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            white-space: nowrap;
         }
-        .nav-links button:hover, .nav-links button.active {
-            background: rgba(255, 30, 56, 0.14);
+
+        .nav-tabs button:hover {
             color: #fff;
-            border-color: rgba(255, 30, 56, 0.35);
+            background: rgba(255, 255, 255, 0.06);
         }
-        .container { max-width: 1120px; margin: 26px auto; padding: 0 18px 48px; }
-        .section-title { font-size: 22px; font-weight: 800; margin-bottom: 16px; }
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 20px;
-            margin-bottom: 18px;
+
+        .nav-tabs button.active {
+            background: linear-gradient(135deg, var(--accent), #c81026);
+            color: #fff;
+            box-shadow: 0 4px 14px var(--accent-glow);
         }
-        .card-title { font-size: 16px; font-weight: 800; margin-bottom: 14px; }
-        .toolbar-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px; }
-        .stat-box { background: var(--bg-card-soft); border: 1px solid var(--border-color); border-radius: 12px; padding: 14px; text-align: center; }
-        .stat-box .number { font-size: 24px; font-weight: 900; }
-        .stat-box .label { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
-        .duty-buttons { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 14px 0; }
-        .btn-duty { border: none; padding: 11px 18px; border-radius: 10px; font-weight: 800; cursor: pointer; color: #fff; }
-        .btn-online { background: var(--success); }
-        .btn-busy { background: var(--warning); color: #111; }
-        .btn-offline { background: var(--danger); }
-        .btn-add { background: var(--accent); color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 800; cursor: pointer; width: 100%; }
-        .btn-add:hover { background: var(--accent-hover); }
-        .btn-sm-green { background: var(--success); color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12px; }
-        .btn-sm-red { background: var(--danger); color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12px; }
-        .form-group { margin-bottom: 13px; }
-        .form-group label { display: block; margin-bottom: 6px; font-size: 13.5px; font-weight: 700; color: #d0d7e5; }
-        .form-control {
-            width: 100%;
-            background: var(--bg-card-soft);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            padding: 10px 12px;
-            border-radius: 10px;
+
+        .auth-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-discord {
+            background: var(--discord);
+            color: #fff;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 11px;
+            font-size: 13.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+            box-shadow: 0 4px 16px rgba(88, 101, 242, 0.35);
+            text-decoration: none;
+        }
+
+        .btn-discord:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        .user-pill {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-strong);
+            padding: 6px 12px;
+            border-radius: 12px;
+        }
+
+        .user-pill img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid var(--accent);
+        }
+
+        .user-pill .u-name {
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .user-pill .u-role {
+            font-size: 11px;
+            color: #ff6b7b;
+            display: block;
+            line-height: 1.1;
+        }
+
+        .btn-logout {
+            background: rgba(239, 68, 68, 0.16);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 4px 9px;
+            border-radius: 8px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Main Container & Hero */
+        .container {
+            max-width: 1220px;
+            margin: 26px auto;
+            padding: 0 20px 60px;
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, rgba(255, 30, 56, 0.16) 0%, rgba(16, 22, 36, 0.92) 55%, rgba(88, 101, 242, 0.14) 100%);
+            border: 1px solid var(--border-strong);
+            border-radius: 20px;
+            padding: 24px 28px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        }
+
+        .hero-banner h2 {
+            font-size: 22px;
+            font-weight: 900;
+            margin-bottom: 4px;
+        }
+
+        .hero-banner p {
+            color: var(--text-muted);
             font-size: 14px;
         }
-        .table-container { overflow-x: auto; }
+
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #6ee7b7;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .pulse-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--success);
+            box-shadow: 0 0 10px var(--success);
+            animation: pulse 1.6s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(1.25); }
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px 16px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.22s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-strong);
+        }
+
+        .stat-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--stat-color, var(--accent));
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        /* Cards & Layout */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-title {
+            font-size: 17px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Forms & Buttons */
+        .form-group { margin-bottom: 14px; }
+        .form-group label {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            background: rgba(9, 13, 22, 0.85);
+            border: 1px solid var(--border-strong);
+            color: var(--text-main);
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #c81026);
+            color: #fff;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 6px 18px var(--accent-glow);
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.07);
+            color: #fff;
+            border: 1px solid var(--border-strong);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-secondary:hover { background: rgba(255, 255, 255, 0.13); }
+
+        .duty-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .btn-duty {
+            border: none;
+            padding: 14px 16px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-duty:hover { transform: translateY(-2px); filter: brightness(1.06); }
+        .btn-online { background: linear-gradient(135deg, #10b981, #059669); color: #fff; box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28); }
+        .btn-busy { background: linear-gradient(135deg, #f59e0b, #d97706); color: #111827; box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28); }
+        .btn-offline { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; box-shadow: 0 6px 18px rgba(239, 68, 68, 0.28); }
+
+        .btn-sm-green { background: var(--success); color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+        .btn-sm-red { background: var(--danger); color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+
+        /* Tables & Badges */
+        .table-wrap { overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-        th, td { padding: 11px 12px; border-bottom: 1px solid var(--border-color); text-align: right; }
-        th { color: var(--text-muted); font-weight: 800; }
-        .activity-item { background: var(--bg-card-soft); border: 1px solid var(--border-color); border-radius: 10px; padding: 11px 14px; margin-bottom: 8px; font-size: 13.5px; }
-        .alert-box { display: none; margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 700; }
-        .alert-ok { display: block; background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
-        .alert-err { display: block; background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
-        .tab-content { display: none; }
-        .tab-content.active { display: block; }
-        .auth-banner { background: rgba(255, 30, 56, 0.12); border: 1px solid rgba(255, 30, 56, 0.3); padding: 12px 16px; border-radius: 12px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13.5px; }
+        th {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-muted);
+            font-weight: 800;
+            padding: 12px 14px;
+            text-align: right;
+            border-bottom: 1px solid var(--border-strong);
+            white-space: nowrap;
+        }
+        td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+        tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+        .badge-online { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+        .badge-busy { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+        .badge-offline { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+        .badge-pending { background: rgba(59, 130, 246, 0.16); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35); }
+
+        .feed-item {
+            background: rgba(9, 13, 22, 0.72);
+            border: 1px solid var(--border);
+            border-right: 3px solid var(--accent);
+            border-radius: 12px;
+            padding: 11px 14px;
+            margin-bottom: 9px;
+            font-size: 13.5px;
+        }
+
+        .alert-box {
+            display: none;
+            margin-top: 14px;
+            padding: 12px 15px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            font-weight: 700;
+        }
+        .alert-ok { display: block; background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+        .alert-err { display: block; background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+
+        .tab-panel { display: none; animation: fadeIn 0.22s ease; }
+        .tab-panel.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 680px) {
+            .navbar { padding: 10px 14px; }
+            .hero-banner { padding: 18px; }
+            .hero-banner h2 { font-size: 18px; }
+            .card { padding: 16px; }
+        }
     </style>
 </head>
 <body>
-<header>
-    <div class="brand">🛡️ Rick Town Admin</div>
-    <nav class="nav-links">
-        <button type="button" class="active" onclick="openTab(event, 'roster')">القائمة</button>
-        <button type="button" onclick="openTab(event, 'duty')">الخدمة</button>
-        <button type="button" onclick="openTab(event, 'shifts')">الشفتات</button>
-        <button type="button" onclick="openTab(event, 'vacations')">الإجازات</button>
-        <button type="button" onclick="openTab(event, 'reports')">التقارير</button>
-        <button type="button" onclick="openTab(event, 'tasksPerformance')">المهام والأداء</button>
-        <button type="button" onclick="openTab(event, 'supervisors')">المسؤولون</button>
-    </nav>
+
+<header class="navbar">
+    <div class="navbar-inner">
+        <div class="brand">
+            <div class="brand-logo">RT</div>
+            <div class="brand-text">
+                <h1>Rick Town</h1>
+                <span>البوابة الإدارية الذكية</span>
+            </div>
+        </div>
+
+        <nav class="nav-tabs">
+            <button type="button" class="active" onclick="switchTab(event, 'tab-roster')">القائمة الحية</button>
+            <button type="button" onclick="switchTab(event, 'tab-duty')">تسجيل الخدمة</button>
+            <button type="button" onclick="switchTab(event, 'tab-shifts')">الشفتات</button>
+            <button type="button" onclick="switchTab(event, 'tab-vacations')">الإجازات</button>
+            <button type="button" onclick="switchTab(event, 'tab-reports')">التقارير</button>
+            <button type="button" onclick="switchTab(event, 'tab-tasks')">المهام والأداء</button>
+            <button type="button" onclick="switchTab(event, 'tab-supervisors')">لوحة المسؤولين</button>
+        </nav>
+
+        <div class="auth-box">
+            <button type="button" id="loginBtn" class="btn-discord" onclick="loginWithDiscord()">
+                تسجيل الدخول عبر Discord
+            </button>
+            <div id="userProfilePill" class="user-pill">
+                <img id="userAvatarImg" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar">
+                <div>
+                    <span class="u-name" id="userDisplayName">إداري</span>
+                    <span class="u-role" id="userRoleBadge">Rick Town Staff</span>
+                </div>
+                <button type="button" class="btn-logout" onclick="logoutDiscord()">خروج</button>
+            </div>
+        </div>
+    </div>
 </header>
 
 <main class="container">
-    <div class="auth-banner">
-        <div id="userSessionInfo">وضع المعاينة / يرجى تسجيل الدخول بحساب Discord لتنفيذ الإجراءات.</div>
-        <div style="display:flex; gap:8px; align-items:center;">
-            <input type="text" id="manualUserIdInput" class="form-control ltr" style="width:190px; padding:6px 10px; font-size:12.5px;" placeholder="Discord User ID (اختبار)">
-            <button type="button" class="btn-sm-green" onclick="setManualUser()">تفعيل المعرف</button>
+    <section class="hero-banner">
+        <div>
+            <h2>لوحة قيادة وإدارة الكادر — Rick Town</h2>
+            <p>مزامنة فورية مع Discord، تتبع ساعات الخدمة الحية، إدارة الشفتات، الإجازات، والتقارير الإدارية.</p>
         </div>
-    </div>
+        <div class="live-badge">
+            <span class="pulse-dot"></span>
+            متصل بالمزامنة الحية
+        </div>
+    </section>
 
-    <div id="roster" class="tab-content active">
-        <h2 class="section-title">📋 قائمة الخدمة الإدارية الحية</h2>
+    <!-- 1. القائمة الحية -->
+    <div id="tab-roster" class="tab-panel active">
         <div class="stats-grid">
-            <div class="stat-box"><div class="number" style="color:var(--success);" id="statOnline">0</div><div class="label">متواجد</div></div>
-            <div class="stat-box"><div class="number" style="color:var(--warning);" id="statBusy">0</div><div class="label">مشغول</div></div>
-            <div class="stat-box"><div class="number" style="color:var(--danger);" id="statOffline">0</div><div class="label">خروج</div></div>
+            <div class="stat-card" style="--stat-color: var(--success);">
+                <div class="stat-value" style="color: var(--success);" id="statOnline">0</div>
+                <div class="stat-label">🟢 متواجد في الخدمة</div>
+            </div>
+            <div class="stat-card" style="--stat-color: var(--warning);">
+                <div class="stat-value" style="color: var(--warning);" id="statBusy">0</div>
+                <div class="stat-label">🟡 مشغول حالياً</div>
+            </div>
+            <div class="stat-card" style="--stat-color: var(--danger);">
+                <div class="stat-value" style="color: var(--danger);" id="statOffline">0</div>
+                <div class="stat-label">🔴 خارج الخدمة</div>
+            </div>
+            <div class="stat-card" style="--stat-color: var(--info);">
+                <div class="stat-value" style="color: #60a5fa;" id="statActiveShifts">0</div>
+                <div class="stat-label">🗓️ شفتات نشطة الآن</div>
+            </div>
         </div>
+
         <div class="card">
-            <div class="table-container">
+            <div class="card-header">
+                <h3 class="card-title">📋 قائمة الكادر الإداري المباشرة</h3>
+                <button type="button" class="btn-secondary" onclick="loadOverview()">تحديث البيانات</button>
+            </div>
+            <div class="table-wrap">
                 <table>
-                    <thead><tr><th>الإداري</th><th>الرتبة</th><th>الحالة</th><th>وقت الخدمة</th></tr></thead>
-                    <tbody id="rosterTableBody"><tr><td colspan="4" style="text-align:center;">جاري التحميل...</td></tr></tbody>
+                    <thead>
+                        <tr>
+                            <th>الإداري</th>
+                            <th>الرتبة</th>
+                            <th>الحالة الحالية</th>
+                            <th>مدة الخدمة المسجلة</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rosterTableBody">
+                        <tr><td colspan="4" style="text-align:center; color:var(--text-muted);">جاري تحميل القائمة...</td></tr>
+                    </tbody>
                 </table>
             </div>
         </div>
+
         <div class="card">
-            <h3 class="card-title">🕒 سجل النشاط الأخير</h3>
+            <div class="card-header">
+                <h3 class="card-title">🕒 سجل الحركة والنشاط الإداري</h3>
+            </div>
             <div id="activityLogList"></div>
         </div>
     </div>
 
-    <div id="duty" class="tab-content">
-        <h2 class="section-title">⏱️ تسجيل حالة الخدمة</h2>
-        <div class="card" style="text-align:center;">
-            <p style="color:var(--text-muted); margin-bottom:10px;">اختر حالتك الحالية في المناوبة:</p>
-            <div class="form-group" style="max-width:420px; margin:0 auto 14px; text-align:right;">
-                <label>ملاحظة المناوبة (اختياري):</label>
-                <input type="text" id="dutyShiftNoteInput" class="form-control" placeholder="مثال: استلام تذاكر / متابعة شات / مراقبة">
+    <!-- 2. تسجيل الخدمة -->
+    <div id="tab-duty" class="tab-panel">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">⏱️ تحديث حالة المناوبة والخدمة</h3>
             </div>
-            <div class="duty-buttons">
-                <button type="button" class="btn-duty btn-online" onclick="setDutyStatus('online')">🟢 متواجد</button>
+            <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 14px;">
+                عند اختيار <strong>متواجد</strong> يبدأ احتساب ساعات الخدمة وتُحدّث القائمة الثابتة في Discord تلقائياً.
+            </p>
+            <div class="form-group">
+                <label>ملاحظة المناوبة (اختياري):</label>
+                <input type="text" id="dutyShiftNoteInput" class="form-control" placeholder="مثال: استلام تذاكر الدعم الفني / متابعة الشات العام">
+            </div>
+            <div class="duty-actions">
+                <button type="button" class="btn-duty btn-online" onclick="setDutyStatus('online')">🟢 تسجيل دخول (متواجد)</button>
                 <button type="button" class="btn-duty btn-busy" onclick="setDutyStatus('busy')">🟡 مشغول</button>
-                <button type="button" class="btn-duty btn-offline" onclick="setDutyStatus('offline')">🔴 خروج</button>
+                <button type="button" class="btn-duty btn-offline" onclick="setDutyStatus('offline')">🔴 تسجيل خروج</button>
             </div>
             <div id="dutyAlertBox" class="alert-box"></div>
         </div>
     </div>
 
-    <div id="shifts" class="tab-content">
-        <h2 class="section-title">🗓️ نظام الشفتات الإدارية</h2>
+    <!-- 3. الشفتات -->
+    <div id="tab-shifts" class="tab-panel">
         <div class="card">
-            <div class="toolbar-row">
-                <h3 class="card-title" style="margin:0;">الشفتات المجدولة والالتزام</h3>
-                <button type="button" class="btn-add" style="width:auto; padding:8px 14px;" onclick="loadOverview()">تحديث</button>
+            <div class="card-header">
+                <h3 class="card-title">🗓️ جدول الشفتات الإدارية ومؤشر الالتزام</h3>
+                <button type="button" class="btn-secondary" onclick="loadOverview()">تحديث</button>
             </div>
-            <div class="table-container">
+            <div class="table-wrap">
                 <table>
-                    <thead><tr><th>الشفت</th><th>اليوم والوقت</th><th>الإداريون والالتزام</th><th>الحالة الآن</th></tr></thead>
-                    <tbody id="shiftsPublicBody"><tr><td colspan="4" style="text-align:center;">لا توجد شفتات مجدولة حالياً.</td></tr></tbody>
+                    <thead>
+                        <tr>
+                            <th>اسم الشفت</th>
+                            <th>اليوم والفترة الزمنية</th>
+                            <th>الإداريون المعيّنون والالتزام</th>
+                            <th>حالة الشفت</th>
+                        </tr>
+                    </thead>
+                    <tbody id="shiftsPublicBody">
+                        <tr><td colspan="4" style="text-align:center; color:var(--text-muted);">لا توجد شفتات مجدولة حالياً.</td></tr>
+                    </tbody>
                 </table>
             </div>
         </div>
 
         <div class="card" id="shiftsSupervisorCard" style="display:none;">
-            <h3 class="card-title">⚙️ إضافة وتثبيت جدول الشفتات في Discord</h3>
-            <div class="form-group">
-                <label>اسم الشفت:</label>
-                <input type="text" id="shiftNameInput" class="form-control" placeholder="مثال: شفت الاثنين المسائي">
+            <div class="card-header">
+                <h3 class="card-title">⚙️ إدارة الشفتات والتثبيت في Discord</h3>
+            </div>
+            <div class="grid-2">
+                <div>
+                    <div class="form-group">
+                        <label>اسم الشفت:</label>
+                        <input type="text" id="shiftNameInput" class="form-control" placeholder="مثال: شفت المساء الأول">
+                    </div>
+                    <div class="form-group">
+                        <label>اليوم:</label>
+                        <select id="shiftDaySel" class="form-control">
+                            <option value="all">كل يوم</option>
+                            <option value="sun">الأحد</option>
+                            <option value="mon">الاثنين</option>
+                            <option value="tue">الثلاثاء</option>
+                            <option value="wed">الأربعاء</option>
+                            <option value="thu">الخميس</option>
+                            <option value="fri">الجمعة</option>
+                            <option value="sat">السبت</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <div class="form-group">
+                        <label>وقت البداية (HH:MM):</label>
+                        <input type="text" id="shiftStartInput" class="form-control ltr" placeholder="16:00">
+                    </div>
+                    <div class="form-group">
+                        <label>وقت النهاية (HH:MM):</label>
+                        <input type="text" id="shiftEndInput" class="form-control ltr" placeholder="22:00">
+                    </div>
+                </div>
             </div>
             <div class="form-group">
-                <label>اليوم:</label>
-                <select id="shiftDaySel" class="form-control">
-                    <option value="all">كل يوم</option>
-                    <option value="sun">الأحد</option>
-                    <option value="mon">الاثنين</option>
-                    <option value="tue">الثلاثاء</option>
-                    <option value="wed">الأربعاء</option>
-                    <option value="thu">الخميس</option>
-                    <option value="fri">الجمعة</option>
-                    <option value="sat">السبت</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>وقت البداية (HH:MM):</label>
-                <input type="text" id="shiftStartInput" class="form-control ltr" placeholder="16:00">
-            </div>
-            <div class="form-group">
-                <label>وقت النهاية (HH:MM):</label>
-                <input type="text" id="shiftEndInput" class="form-control ltr" placeholder="22:00">
-            </div>
-            <div class="form-group">
-                <label>آيديات الإداريين المعيّنين:</label>
+                <label>آيديات الإداريين المعيّنين (مفصولة بفاصلة):</label>
                 <input type="text" id="shiftMembersInput" class="form-control ltr" placeholder="123456789012345678, 987654321098765432">
             </div>
-            <button type="button" class="btn-add" onclick="addShiftSchedule()">إضافة الشفت وتحديث الجدول</button>
-            <hr style="border:none; border-top:1px solid var(--border-color); margin:18px 0;">
+            <button type="button" class="btn-primary" onclick="addShiftSchedule()">إضافة الشفت وتحديث الجدول</button>
+
+            <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;">
+
             <div class="form-group">
-                <label>معرف شات الشفتات في Discord:</label>
+                <label>معرف شات الشفتات في Discord (للتثبيت والتحديث كل ثانيتين):</label>
                 <input type="text" id="shiftChannelInput" class="form-control ltr" placeholder="Channel ID">
             </div>
-            <button type="button" class="btn-sm-green" style="padding:9px 16px;" onclick="pinShiftsChannel()">📌 تثبيت/إرسال الجدول في الشات</button>
+            <button type="button" class="btn-secondary" onclick="pinShiftsChannel()">📌 تثبيت/إرسال جدول الشفتات في الشات</button>
             <div id="shiftAlertBox" class="alert-box"></div>
         </div>
 
         <div class="card" id="shiftsManageTableCard" style="display:none;">
-            <h3 class="card-title">إدارة وحذف الشفتات</h3>
-            <div class="table-container">
+            <div class="card-header">
+                <h3 class="card-title">حذف أو تعديل الشفتات المجدولة</h3>
+            </div>
+            <div class="table-wrap">
                 <table>
-                    <thead><tr><th>الشفت</th><th>الفترة</th><th>الأعضاء</th><th>حذف</th></tr></thead>
-                    <tbody id="shiftsManageBody"><tr><td colspan="4" style="text-align:center;">لا توجد شفتات.</td></tr></tbody>
+                    <thead><tr><th>الشفت</th><th>الفترة</th><th>الأعضاء</th><th>إجراء</th></tr></thead>
+                    <tbody id="shiftsManageBody"></tbody>
                 </table>
             </div>
         </div>
     </div>
 
-    <div id="vacations" class="tab-content">
-        <h2 class="section-title">🏖️ طلبات الإجازات</h2>
-        <div class="card">
-            <h3 class="card-title">تقديم طلب إجازة</h3>
-            <div class="form-group">
-                <label>عدد الأيام:</label>
-                <input type="number" id="vacDaysInput" class="form-control" min="1" max="60" value="3">
+    <!-- 4. الإجازات -->
+    <div id="tab-vacations" class="tab-panel">
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">🏖️ تقديم طلب إجازة</h3>
+                </div>
+                <div class="form-group">
+                    <label>مدة الإجازة (بالأيام):</label>
+                    <input type="number" id="vacDaysInput" class="form-control" min="1" max="60" value="3">
+                </div>
+                <div class="form-group">
+                    <label>سبب الإجازة:</label>
+                    <textarea id="vacReasonInput" class="form-control" rows="4" placeholder="اكتب سبب الإجازة بوضوح..."></textarea>
+                </div>
+                <button type="button" class="btn-primary" onclick="submitVacation()">إرسال طلب الإجازة</button>
+                <div id="vacAlertBox" class="alert-box"></div>
             </div>
-            <div class="form-group">
-                <label>السبب:</label>
-                <textarea id="vacReasonInput" class="form-control" rows="3" placeholder="اكتب سبب الإجازة..."></textarea>
-            </div>
-            <button type="button" class="btn-add" onclick="submitVacation()">إرسال طلب الإجازة</button>
-            <div id="vacAlertBox" class="alert-box"></div>
-        </div>
-        <div class="card">
-            <h3 class="card-title">سجل الإجازات</h3>
-            <div class="table-container">
-                <table>
-                    <thead><tr><th>الطلب والعضو</th><th>المدة والسبب</th><th>الحالة</th></tr></thead>
-                    <tbody id="vacationsPublicBody"><tr><td colspan="3" style="text-align:center;">لا توجد إجازات.</td></tr></tbody>
-                </table>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">📑 سجل الإجازات</h3>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>العضو والطلب</th><th>المدة والسبب</th><th>الحالة</th></tr></thead>
+                        <tbody id="vacationsPublicBody"></tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
 
-    <div id="reports" class="tab-content">
-        <h2 class="section-title">📄 التقارير الإدارية</h2>
+    <!-- 5. التقارير -->
+    <div id="tab-reports" class="tab-panel">
         <div class="card">
-            <h3 class="card-title">رفع تقرير جديد</h3>
-            <div class="form-group">
-                <label>مستوى المراجعة:</label>
-                <select id="reportTierSel" class="form-control">
-                    <option value="الإدارة العامة">الإدارة العامة</option>
-                    <option value="الإدارة الوسطى">الإدارة الوسطى</option>
-                    <option value="الإدارة العليا">الإدارة العليا</option>
-                </select>
+            <div class="card-header">
+                <h3 class="card-title">📄 رفع تقرير إداري جديد</h3>
             </div>
-            <div class="form-group">
-                <label>عنوان التقرير:</label>
-                <input type="text" id="reportTitleInput" class="form-control" placeholder="عنوان مختصر للتقرير">
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>مستوى المراجعة:</label>
+                    <select id="reportTierSel" class="form-control">
+                        <option value="الإدارة العامة">الإدارة العامة</option>
+                        <option value="الإدارة الوسطى">الإدارة الوسطى</option>
+                        <option value="الإدارة العليا">الإدارة العليا</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>عنوان التقرير:</label>
+                    <input type="text" id="reportTitleInput" class="form-control" placeholder="عنوان مختصر وواضح">
+                </div>
             </div>
             <div class="form-group">
                 <label>تفاصيل التقرير:</label>
-                <textarea id="reportDetailsInput" class="form-control" rows="4" placeholder="اكتب تفاصيل ما تم إنجازه..."></textarea>
+                <textarea id="reportDetailsInput" class="form-control" rows="4" placeholder="اكتب تفاصيل التقرير والإنجازات..."></textarea>
             </div>
-            <button type="button" class="btn-add" onclick="submitReport()">إرسال التقرير</button>
+            <button type="button" class="btn-primary" onclick="submitReport()">إرسال التقرير للاعتماد</button>
             <div id="reportAlertBox" class="alert-box"></div>
         </div>
+
         <div class="card">
-            <div class="toolbar-row">
-                <h3 class="card-title" style="margin:0;">سجل التقارير</h3>
-                <input type="text" id="reportsSearchInput" class="form-control" style="width:220px; padding:7px 11px; font-size:13px;" placeholder="بحث بالرقم أو الاسم أو المستوى..." oninput="renderVacationsAndReports()">
+            <div class="card-header">
+                <h3 class="card-title">📚 سجل التقارير الإدارية</h3>
+                <input type="text" id="reportsSearchInput" class="form-control" style="width:240px; padding:8px 12px;" placeholder="بحث بالرقم أو الاسم أو المستوى..." oninput="renderVacationsAndReports()">
             </div>
-            <div class="table-container">
+            <div class="table-wrap">
                 <table>
-                    <thead><tr><th>التقرير والمعد</th><th>المستوى والملخص</th><th>الحالة</th></tr></thead>
-                    <tbody id="reportsPublicBody"><tr><td colspan="3" style="text-align:center;">لا توجد تقارير.</td></tr></tbody>
+                    <thead><tr><th>التقرير والمعد</th><th>المستوى والتفاصيل</th><th>الحالة</th></tr></thead>
+                    <tbody id="reportsPublicBody"></tbody>
                 </table>
             </div>
         </div>
     </div>
 
-    <div id="tasksPerformance" class="tab-content">
-        <h2 class="section-title">📌 المهام الإدارية اليومية وتقارير الأداء</h2>
+    <!-- 6. المهام والأداء -->
+    <div id="tab-tasks" class="tab-panel">
         <div class="card" id="addDailyTaskCard" style="display:none;">
-            <h3 class="card-title">إضافة مهمة يومية للكادر</h3>
-            <div class="form-group">
-                <label>عنوان المهمة:</label>
-                <input type="text" id="taskTitleInput" class="form-control" placeholder="مثال: متابعة التذاكر المفتوحة أو تدقيق التقارير">
+            <div class="card-header">
+                <h3 class="card-title">➕ إضافة مهمة يومية للكادر</h3>
             </div>
-            <div class="form-group">
-                <label>التصنيف:</label>
-                <input type="text" id="taskCategoryInput" class="form-control" placeholder="مناوبة يومية">
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>عنوان المهمة:</label>
+                    <input type="text" id="taskTitleInput" class="form-control" placeholder="مثال: متابعة التذاكر المفتوحة">
+                </div>
+                <div class="form-group">
+                    <label>التصنيف:</label>
+                    <input type="text" id="taskCategoryInput" class="form-control" placeholder="مناوبة يومية">
+                </div>
             </div>
-            <button type="button" class="btn-add" onclick="addDailyTask()">إضافة المهمة</button>
+            <button type="button" class="btn-primary" onclick="addDailyTask()">إضافة المهمة اليومية</button>
             <div id="taskAlertBox" class="alert-box"></div>
         </div>
 
         <div class="card">
-            <h3 class="card-title">قائمة المهام اليومية</h3>
-            <div class="table-container">
+            <div class="card-header">
+                <h3 class="card-title">📌 قائمة المهام الإدارية اليومية</h3>
+            </div>
+            <div class="table-wrap">
                 <table>
                     <thead><tr><th>المهمة</th><th>التصنيف</th><th>الحالة والمنفّذ</th><th>إجراء</th></tr></thead>
-                    <tbody id="dailyTasksBody"><tr><td colspan="4" style="text-align:center;">لا توجد مهام يومية.</td></tr></tbody>
+                    <tbody id="dailyTasksBody"></tbody>
                 </table>
             </div>
         </div>
 
         <div class="card">
-            <div class="toolbar-row">
-                <h3 class="card-title" style="margin:0;">📊 تقرير الأداء الإداري</h3>
-                <button type="button" class="btn-add" style="width:auto; padding:8px 14px;" onclick="loadPoints()">تحديث النقاط والأداء</button>
+            <div class="card-header">
+                <h3 class="card-title">📊 تقرير الأداء وساعات الخدمة</h3>
+                <button type="button" class="btn-secondary" onclick="loadPoints()">تحديث النقاط</button>
             </div>
-            <div class="table-container">
+            <div class="table-wrap">
                 <table>
                     <thead><tr><th>الإداري</th><th>الرتبة</th><th>وقت الخدمة</th><th>تقارير معتمدة</th><th>نقاطي المسجلة</th></tr></thead>
-                    <tbody id="performanceReportBody"><tr><td colspan="5" style="text-align:center;">لا توجد بيانات أداء.</td></tr></tbody>
+                    <tbody id="performanceReportBody"></tbody>
                 </table>
             </div>
         </div>
 
-        <div class="card">
-            <h3 class="card-title">📈 مقارنة الأداء مع آخر دورة مؤرشفة</h3>
-            <div id="weeklyComparisonBox" class="activity-item" style="color:var(--text-muted);">لا توجد بيانات مقارنة متاحة حالياً.</div>
-        </div>
-
-        <div class="card">
-            <h3 class="card-title">📜 مرجع القوانين والجزاءات الإدارية</h3>
-            <div class="table-container">
-                <table>
-                    <thead><tr><th>الدرجة</th><th>المخالفة</th><th>الإجراء المرجعي</th></tr></thead>
-                    <tbody>
-                        <tr><td>الدرجة الأولى</td><td>تأخر بسيط أو عدم تحديث الحالة</td><td>تنبيه إداري وتوثيق في السجل</td></tr>
-                        <tr><td>الدرجة الثانية</td><td>تكرار الغياب دون إجازة أو ضعف التغطية في الشفت</td><td>تحذير رسمي ومتابعة إشرافية</td></tr>
-                        <tr><td>الدرجة الثالثة</td><td>تجاوز حد التحذيرات أو مخالفة جسيمة</td><td>تنزيل رتبة أو إحالة للرئاسة</td></tr>
-                    </tbody>
-                </table>
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header"><h3 class="card-title">📈 مقارنة الأداء الأسبوعي</h3></div>
+                <div id="weeklyComparisonBox" class="feed-item" style="color:var(--text-muted);">سجّل دخولك لعرض مقارنة الأداء.</div>
+            </div>
+            <div class="card">
+                <div class="card-header"><h3 class="card-title">📜 مرجع القوانين والجزاءات</h3></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>الدرجة</th><th>المخالفة</th><th>الإجراء</th></tr></thead>
+                        <tbody>
+                            <tr><td>الأولى</td><td>تأخر بسيط أو عدم تحديث الحالة</td><td>تنبيه إداري</td></tr>
+                            <tr><td>الثانية</td><td>تكرار الغياب دون إجازة</td><td>تحذير رسمي</td></tr>
+                            <tr><td>الثالثة</td><td>مخالفة جسيمة أو تجاوز التحذيرات</td><td>تنزيل رتبة</td></tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
 
-    <div id="supervisors" class="tab-content">
-        <h2 class="section-title">⚖️ لوحة المسؤولين</h2>
-        <div class="card" id="workloadPulseCard">
-            <div class="toolbar-row">
-                <h3 class="card-title" style="margin:0;">📡 مؤشر ضغط العمل الإداري</h3>
-                <span id="workloadPulseBadge" style="font-weight:900; color:var(--success);">ضغط منخفض</span>
+    <!-- 7. لوحة المسؤولين -->
+    <div id="tab-supervisors" class="tab-panel">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">📡 مؤشر ضغط العمل الإداري</h3>
+                <span id="workloadPulseBadge" class="badge badge-online">ضغط منخفض</span>
             </div>
-            <p id="workloadPulseText" style="color:var(--text-muted); font-size:13.5px;">جاري احتساب الطلبات المفتوحة...</p>
+            <p id="workloadPulseText" style="color:var(--text-muted); font-size:14px;">جاري احتساب حجم الطلبات المفتوحة...</p>
         </div>
 
         <div class="stats-grid">
-            <div class="stat-box"><div class="number" style="color:var(--warning);" id="pendingVacCount">0</div><div class="label">إجازات معلقة</div></div>
-            <div class="stat-box"><div class="number" style="color:#ff6b7b;" id="pendingRptCount">0</div><div class="label">تقارير بانتظار الاعتماد</div></div>
-            <div class="stat-box"><div class="number" style="color:#60a5fa;" id="pendingAplCount">0</div><div class="label">تظلمات معلقة</div></div>
-        </div>
-
-        <div class="card">
-            <div class="toolbar-row">
-                <h3 class="card-title" style="margin:0;">🩺 فحص جاهزية الشاتات والصلاحيات</h3>
-                <button type="button" class="btn-add" style="width:auto; padding:8px 14px;" onclick="loadSystemHealth()">فحص الآن</button>
+            <div class="stat-card" style="--stat-color: var(--warning);">
+                <div class="stat-value" style="color: var(--warning);" id="pendingVacCount">0</div>
+                <div class="stat-label">إجازات بانتظار القرار</div>
             </div>
-            <div id="systemHealthBox" class="activity-item" style="color:var(--text-muted);">اضغط "فحص الآن" لعرض حالة الشاتات وصلاحية إدارة الرتب.</div>
+            <div class="stat-card" style="--stat-color: var(--accent);">
+                <div class="stat-value" style="color: #ff6b7b;" id="pendingRptCount">0</div>
+                <div class="stat-label">تقارير بانتظار الاعتماد</div>
+            </div>
+            <div class="stat-card" style="--stat-color: var(--info);">
+                <div class="stat-value" style="color: #60a5fa;" id="pendingAplCount">0</div>
+                <div class="stat-label">تظلمات معلقة</div>
+            </div>
         </div>
 
         <div class="card">
-            <h3 class="card-title">مراجعة طلبات الإجازة</h3>
-            <div class="table-container">
+            <div class="card-header">
+                <h3 class="card-title">🩺 فحص جاهزية الشاتات وصلاحيات البوت</h3>
+                <button type="button" class="btn-secondary" onclick="loadSystemHealth()">فحص الاتصال الآن</button>
+            </div>
+            <div id="systemHealthBox" class="feed-item" style="color:var(--text-muted);">اضغط "فحص الاتصال الآن" للتحقق من الشاتات وصلاحية إدارة الرتب.</div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><h3 class="card-title">🏖️ مراجعة طلبات الإجازة</h3></div>
+            <div class="table-wrap">
                 <table>
-                    <thead><tr><th>الطلب والعضو</th><th>المدة والسبب</th><th>ملاحظة</th><th>الإجراء</th></tr></thead>
-                    <tbody id="supervisorVacationsBody"><tr><td colspan="4" style="text-align:center;">لا توجد طلبات إجازة معلقة.</td></tr></tbody>
+                    <thead><tr><th>الطلب والعضو</th><th>المدة والسبب</th><th>ملاحظة القرار</th><th>الإجراء</th></tr></thead>
+                    <tbody id="supervisorVacationsBody"></tbody>
                 </table>
             </div>
         </div>
 
         <div class="card">
-            <h3 class="card-title">⏰ إجازات منتهية المدة (بحاجة لإغلاق)</h3>
-            <div class="table-container">
+            <div class="card-header"><h3 class="card-title">⏰ إجازات منتهية المدة (بحاجة لإغلاق)</h3></div>
+            <div class="table-wrap">
                 <table>
                     <thead><tr><th>الطلب والعضو</th><th>المدة وتاريخ البداية</th><th>الحالة</th><th>إجراء</th></tr></thead>
-                    <tbody id="expiredVacationsBody"><tr><td colspan="4" style="text-align:center;">لا توجد إجازات منتهية المدة حالياً.</td></tr></tbody>
+                    <tbody id="expiredVacationsBody"></tbody>
                 </table>
             </div>
         </div>
 
         <div class="card">
-            <div class="toolbar-row">
-                <h3 class="card-title" style="margin:0;">اعتماد التقارير</h3>
-                <select id="supReportTierFilter" class="form-control" style="width:200px; padding:7px 11px; font-size:13px;" onchange="renderVacationsAndReports()">
+            <div class="card-header">
+                <h3 class="card-title">📄 اعتماد التقارير الإدارية</h3>
+                <select id="supReportTierFilter" class="form-control" style="width:200px; padding:7px 11px;" onchange="renderVacationsAndReports()">
                     <option value="all">كل المستويات</option>
                     <option value="الإدارة العامة">الإدارة العامة</option>
                     <option value="الإدارة الوسطى">الإدارة الوسطى</option>
                     <option value="الإدارة العليا">الإدارة العليا</option>
                 </select>
             </div>
-            <div class="table-container">
+            <div class="table-wrap">
                 <table>
-                    <thead><tr><th>التقرير والمعد</th><th>المستوى والملخص</th><th>ملاحظة</th><th>الإجراء</th></tr></thead>
-                    <tbody id="supervisorReportsBody"><tr><td colspan="4" style="text-align:center;">لا توجد تقارير بانتظار الاعتماد.</td></tr></tbody>
+                    <thead><tr><th>التقرير والمعد</th><th>المستوى والعنوان</th><th>ملاحظة القرار</th><th>الإجراء</th></tr></thead>
+                    <tbody id="supervisorReportsBody"></tbody>
                 </table>
             </div>
         </div>
 
         <div class="card">
-            <h3 class="card-title">⚖️ معالجة التظلمات على التحذيرات</h3>
-            <div class="table-container">
+            <div class="card-header"><h3 class="card-title">⚖️ معالجة التظلمات</h3></div>
+            <div class="table-wrap">
                 <table>
-                    <thead><tr><th>الطلب والعضو</th><th>رقم التحذير والسبب</th><th>ملاحظة القرار</th><th>الإجراء</th></tr></thead>
-                    <tbody id="supervisorAppealsBody"><tr><td colspan="4" style="text-align:center;">لا توجد تظلمات معلقة.</td></tr></tbody>
+                    <thead><tr><th>الطلب والعضو</th><th>تفاصيل التظلم</th><th>ملاحظة القرار</th><th>الإجراء</th></tr></thead>
+                    <tbody id="supervisorAppealsBody"></tbody>
                 </table>
             </div>
         </div>
@@ -433,12 +944,14 @@
 
 <script>
 const AUTO_CONFIG = {
-    apiUrl: window.location.origin,
-    guildId: "1411690319912898722"
+    apiUrl: window.location.origin, // أو ضع رابط استضافة البوت مثل https://your-bot-host.com
+    guildId: "1411690319912898722",
+    clientId: "1529941812473761872",
+    redirectUri: window.location.origin + window.location.pathname
 };
 
 let currentUser = null;
-let userPerms = { isSupervisor: false, canReviewVacations: false, canReviewReports: false, canWarn: false, isPresidency: false };
+let userPerms = { isSupervisor: false, canReviewVacations: false, canReviewReports: false, canWarn: false, isPresidency: false, roleName: "إداري" };
 let currentTotalPoints = 0;
 
 let latestRoster = [];
@@ -451,11 +964,62 @@ let latestAppeals = [];
 let latestActivityLog = [];
 let latestArchives = [];
 
-const SHIFT_DAY_AR = {
-    all: "كل يوم", sun: "الأحد", mon: "الاثنين", tue: "الثلاثاء",
-    wed: "الأربعاء", thu: "الخميس", fri: "الجمعة", sat: "السبت"
-};
+const SHIFT_DAY_AR = { all: "كل يوم", sun: "الأحد", mon: "الاثنين", tue: "الثلاثاء", wed: "الأربعاء", thu: "الخميس", fri: "الجمعة", sat: "السبت" };
 const JS_DAY_KEYS_UI = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+
+function loginWithDiscord() {
+    const scope = encodeURIComponent("identify");
+    const redirect = encodeURIComponent(AUTO_CONFIG.redirectUri);
+    window.location.href = `https://discord.com/api/oauth2/authorize?client_id=${AUTO_CONFIG.clientId}&redirect_uri=${redirect}&response_type=token&scope=${scope}`;
+}
+
+function logoutDiscord() {
+    localStorage.removeItem("rt_discord_token");
+    currentUser = null;
+    document.getElementById("loginBtn").style.display = "inline-flex";
+    document.getElementById("userProfilePill").style.display = "none";
+    renderAllViews();
+}
+
+async function initDiscordAuth() {
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    let token = hashParams.get("access_token");
+    if (token) {
+        localStorage.setItem("rt_discord_token", token);
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+    } else {
+        token = localStorage.getItem("rt_discord_token");
+    }
+    if (!token) return;
+
+    try {
+        const res = await fetch("https://discord.com/api/users/@me", {
+            headers: { Authorization: `Bearer ${token}` }
+        });
+        if (!res.ok) {
+            localStorage.removeItem("rt_discord_token");
+            return;
+        }
+        const u = await res.json();
+        const avatarUrl = u.avatar
+            ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=128`
+            : `https://cdn.discordapp.com/embed/avatars/${Number(u.id) % 5}.png`;
+        currentUser = {
+            id: u.id,
+            username: u.username,
+            displayName: u.global_name || u.username,
+            avatar: avatarUrl
+        };
+        document.getElementById("loginBtn").style.display = "none";
+        document.getElementById("userProfilePill").style.display = "flex";
+        document.getElementById("userAvatarImg").src = avatarUrl;
+        document.getElementById("userDisplayName").textContent = currentUser.displayName;
+
+        await loadPermissions();
+        await loadPoints();
+        renderAllViews();
+    } catch {}
+}
 
 function setBoxMessage(el, ok, msg) {
     if (!el) return;
@@ -463,10 +1027,10 @@ function setBoxMessage(el, ok, msg) {
     el.textContent = msg;
 }
 
-function openTab(evt, tabId) {
-    document.querySelectorAll(".tab-content").forEach((el) => el.classList.remove("active"));
-    document.querySelectorAll(".nav-links button").forEach((btn) => btn.classList.remove("active"));
-    const target = document.getElementById(tabId);
+function switchTab(evt, panelId) {
+    document.querySelectorAll(".tab-panel").forEach((el) => el.classList.remove("active"));
+    document.querySelectorAll(".nav-tabs button").forEach((btn) => btn.classList.remove("active"));
+    const target = document.getElementById(panelId);
     if (target) target.classList.add("active");
     if (evt && evt.currentTarget) evt.currentTarget.classList.add("active");
 }
@@ -487,16 +1051,6 @@ function getLiveSecondsForItem(item) {
     return base;
 }
 
-function setManualUser() {
-    const uid = document.getElementById("manualUserIdInput").value.trim();
-    if (!uid) return;
-    currentUser = { id: uid, username: uid, displayName: uid };
-    document.getElementById("userSessionInfo").innerHTML = `المستخدم النشط: <strong>${uid}</strong>`;
-    loadPermissions();
-    loadPoints();
-    renderAllViews();
-}
-
 async function loadPermissions() {
     if (!currentUser || !currentUser.id) return;
     try {
@@ -504,6 +1058,7 @@ async function loadPermissions() {
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.ok && data.permissions) {
             userPerms = data.permissions;
+            document.getElementById("userRoleBadge").textContent = userPerms.roleName || "Rick Town Staff";
             renderAllViews();
         }
     } catch {}
@@ -542,33 +1097,6 @@ async function loadOverview() {
     } catch {}
 }
 
-function renderRosterAndActivity() {
-    const online = latestRoster.filter((r) => r.status === "online").length;
-    const busy = latestRoster.filter((r) => r.status === "busy").length;
-    const offline = latestRoster.filter((r) => r.status === "offline").length;
-    document.getElementById("statOnline").textContent = String(online);
-    document.getElementById("statBusy").textContent = String(busy);
-    document.getElementById("statOffline").textContent = String(offline);
-
-    const tbody = document.getElementById("rosterTableBody");
-    tbody.innerHTML = latestRoster.length
-        ? latestRoster.map((r) => {
-            const st = r.status === "online" ? "🟢 متواجد" : (r.status === "busy" ? "🟡 مشغول" : "🔴 خروج");
-            return `<tr>
-                <td><strong>${r.displayName || r.userId}</strong></td>
-                <td>${r.roleName || "إداري"}</td>
-                <td>${st}</td>
-                <td><code class="ltr">${formatDurationLive(getLiveSecondsForItem(r))}</code></td>
-            </tr>`;
-        }).join("")
-        : `<tr><td colspan="4" style="text-align:center;">لا توجد بيانات في القائمة حالياً.</td></tr>`;
-
-    const logEl = document.getElementById("activityLogList");
-    logEl.innerHTML = latestActivityLog.length
-        ? latestActivityLog.slice(0, 15).map((item) => `<div class="activity-item">${item.text}</div>`).join("")
-        : `<div class="activity-item" style="color:var(--text-muted);">لا توجد أنشطة مسجلة بعد.</div>`;
-}
-
 function parseHHMMUI(val) {
     const m = String(val || "").trim().match(/^(\d{1,2}):(\d{2})$/);
     if (!m) return null;
@@ -589,13 +1117,37 @@ function isShiftActiveUI(shift) {
     return start <= end ? (nowMin >= start && nowMin < end) : (nowMin >= start || nowMin < end);
 }
 
+function renderRosterAndActivity() {
+    document.getElementById("statOnline").textContent = String(latestRoster.filter((r) => r.status === "online").length);
+    document.getElementById("statBusy").textContent = String(latestRoster.filter((r) => r.status === "busy").length);
+    document.getElementById("statOffline").textContent = String(latestRoster.filter((r) => r.status === "offline").length);
+    document.getElementById("statActiveShifts").textContent = String(latestShifts.filter((s) => isShiftActiveUI(s)).length);
+
+    document.getElementById("rosterTableBody").innerHTML = latestRoster.length
+        ? latestRoster.map((r) => {
+            const badge = r.status === "online"
+                ? `<span class="badge badge-online">🟢 متواجد</span>`
+                : (r.status === "busy" ? `<span class="badge badge-busy">🟡 مشغول</span>` : `<span class="badge badge-offline">🔴 خروج</span>`);
+            return `<tr>
+                <td><strong>${r.displayName || r.userId}</strong></td>
+                <td>${r.roleName || "إداري"}</td>
+                <td>${badge}</td>
+                <td><code class="ltr" style="font-size:13.5px; font-weight:800;">${formatDurationLive(getLiveSecondsForItem(r))}</code></td>
+            </tr>`;
+        }).join("")
+        : `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">لا توجد بيانات مسجلة في القائمة حالياً.</td></tr>`;
+
+    document.getElementById("activityLogList").innerHTML = latestActivityLog.length
+        ? latestActivityLog.slice(0, 15).map((item) => `<div class="feed-item">${item.text}</div>`).join("")
+        : `<div class="feed-item" style="color:var(--text-muted);">لا توجد أنشطة مسجلة بعد.</div>`;
+}
+
 function renderShiftsView() {
     const isSup = Boolean(userPerms.isSupervisor);
     document.getElementById("shiftsSupervisorCard").style.display = isSup ? "block" : "none";
     document.getElementById("shiftsManageTableCard").style.display = isSup ? "block" : "none";
 
-    const pubBody = document.getElementById("shiftsPublicBody");
-    pubBody.innerHTML = latestShifts.length
+    document.getElementById("shiftsPublicBody").innerHTML = latestShifts.length
         ? latestShifts.map((s) => {
             const active = isShiftActiveUI(s);
             const membersArr = Array.isArray(s.members) ? s.members : [];
@@ -608,20 +1160,19 @@ function renderShiftsView() {
                 <td><strong>${s.name}</strong></td>
                 <td>${SHIFT_DAY_AR[s.dayKey] || "كل يوم"} • <code class="ltr">${s.startTime} - ${s.endTime}</code></td>
                 <td>${membersText}<br><small style="color:var(--text-muted);">الالتزام: ${onlineAssigned}/${membersArr.length} متواجد</small></td>
-                <td>${active ? '<strong style="color:var(--success);">🟢 نشط الآن</strong>' : '<span style="color:var(--text-muted);">⚪ مجدول</span>'}</td>
+                <td>${active ? '<span class="badge badge-online">🟢 نشط الآن</span>' : '<span class="badge badge-pending">⚪ مجدول</span>'}</td>
             </tr>`;
         }).join("")
-        : `<tr><td colspan="4" style="text-align:center;">لا توجد شفتات مجدولة حالياً.</td></tr>`;
+        : `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">لا توجد شفتات مجدولة حالياً.</td></tr>`;
 
-    const mgBody = document.getElementById("shiftsManageBody");
-    mgBody.innerHTML = latestShifts.length
+    document.getElementById("shiftsManageBody").innerHTML = latestShifts.length
         ? latestShifts.map((s) => `<tr>
             <td>${s.name}</td>
             <td class="ltr">${s.startTime} - ${s.endTime}</td>
             <td>${(s.members || []).map((m) => m.name || m.id).join("، ") || "-"}</td>
             <td><button type="button" class="btn-sm-red" onclick="removeShiftSchedule('${s.id}')">حذف</button></td>
         </tr>`).join("")
-        : `<tr><td colspan="4" style="text-align:center;">لا توجد شفتات.</td></tr>`;
+        : `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">لا توجد شفتات.</td></tr>`;
 }
 
 function isVacationExpired(vac) {
@@ -645,14 +1196,13 @@ function getVacationOverlapText(vac) {
 }
 
 function renderVacationsAndReports() {
-    const vPub = document.getElementById("vacationsPublicBody");
-    vPub.innerHTML = latestVacations.length
+    document.getElementById("vacationsPublicBody").innerHTML = latestVacations.length
         ? latestVacations.map((v) => `<tr>
-            <td><strong>${v.userName || v.userId}</strong><br><small class="ltr">${v.id}</small></td>
+            <td><strong>${v.userName || v.userId}</strong><br><small class="ltr" style="color:var(--text-muted);">${v.id}</small></td>
             <td>${v.days} أيام — ${v.reason}</td>
-            <td>${v.status}</td>
+            <td><span class="badge ${v.status === 'approved' ? 'badge-online' : (v.status === 'rejected' ? 'badge-offline' : 'badge-pending')}">${v.status}</span></td>
         </tr>`).join("")
-        : `<tr><td colspan="3" style="text-align:center;">لا توجد إجازات.</td></tr>`;
+        : `<tr><td colspan="3" style="text-align:center; color:var(--text-muted);">لا توجد إجازات مسجلة.</td></tr>`;
 
     const rSearch = String(document.getElementById("reportsSearchInput")?.value || "").trim().toLowerCase();
     const filteredReports = rSearch
@@ -664,14 +1214,13 @@ function renderVacationsAndReports() {
         )
         : latestReports;
 
-    const rPub = document.getElementById("reportsPublicBody");
-    rPub.innerHTML = filteredReports.length
+    document.getElementById("reportsPublicBody").innerHTML = filteredReports.length
         ? filteredReports.map((r) => `<tr>
-            <td><strong>${r.authorName || r.authorId}</strong><br><small class="ltr">${r.id}</small></td>
-            <td>${r.tier || "الإدارة العامة"} — <strong>${r.title}</strong><br><small style="color:var(--text-muted);">${r.details}</small></td>
-            <td>${r.status}</td>
+            <td><strong>${r.authorName || r.authorId}</strong><br><small class="ltr" style="color:var(--text-muted);">${r.id}</small></td>
+            <td><strong>${r.title}</strong> (${r.tier || "الإدارة العامة"})<br><small style="color:var(--text-muted);">${r.details}</small></td>
+            <td><span class="badge ${r.status === 'approved' ? 'badge-online' : (r.status === 'rejected' ? 'badge-offline' : 'badge-pending')}">${r.status}</span></td>
         </tr>`).join("")
-        : `<tr><td colspan="3" style="text-align:center;">لا توجد تقارير مطابقة.</td></tr>`;
+        : `<tr><td colspan="3" style="text-align:center; color:var(--text-muted);">لا توجد تقارير مطابقة.</td></tr>`;
 
     const pendingVac = latestVacations.filter((v) => v.status === "pending");
     document.getElementById("pendingVacCount").textContent = String(pendingVac.length);
@@ -685,17 +1234,17 @@ function renderVacationsAndReports() {
                 <button type="button" class="btn-sm-red" onclick="decideVacation('${v.id}', 'reject')">رفض</button>
             </td>
         </tr>`).join("")
-        : `<tr><td colspan="4" style="text-align:center;">لا توجد طلبات إجازة معلقة.</td></tr>`;
+        : `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">لا توجد طلبات إجازة معلقة.</td></tr>`;
 
     const expiredList = latestVacations.filter((v) => isVacationExpired(v));
     document.getElementById("expiredVacationsBody").innerHTML = expiredList.length
         ? expiredList.map((v) => `<tr>
             <td><strong>${v.userName || v.userId}</strong><br><small class="ltr">${v.id}</small></td>
             <td>${v.days} أيام • ${v.createdAt ? new Date(v.createdAt).toLocaleDateString("ar-SA") : "-"}</td>
-            <td>⏰ منتهية المدة</td>
+            <td><span class="badge badge-busy">⏰ منتهية المدة</span></td>
             <td><button type="button" class="btn-sm-green" onclick="completeExpiredVacation('${v.id}')">إنهاء وإرجاع لخروج</button></td>
         </tr>`).join("")
-        : `<tr><td colspan="4" style="text-align:center;">لا توجد إجازات منتهية المدة حالياً.</td></tr>`;
+        : `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">لا توجد إجازات منتهية المدة حالياً.</td></tr>`;
 
     const tierFilter = document.getElementById("supReportTierFilter")?.value || "all";
     const pendingRpt = latestReports.filter((r) => r.status === "pending" && (tierFilter === "all" || r.tier === tierFilter));
@@ -710,7 +1259,7 @@ function renderVacationsAndReports() {
                 <button type="button" class="btn-sm-red" onclick="decideReport('${r.id}', 'reject')">رفض</button>
             </td>
         </tr>`).join("")
-        : `<tr><td colspan="4" style="text-align:center;">لا توجد تقارير بانتظار الاعتماد.</td></tr>`;
+        : `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">لا توجد تقارير بانتظار الاعتماد.</td></tr>`;
 
     const pendingApl = latestAppeals.filter((a) => a.status === "pending");
     document.getElementById("pendingAplCount").textContent = String(pendingApl.length);
@@ -724,7 +1273,7 @@ function renderVacationsAndReports() {
                 <button type="button" class="btn-sm-red" onclick="decideAppeal('${a.id}', 'reject')">رفض</button>
             </td>
         </tr>`).join("")
-        : `<tr><td colspan="4" style="text-align:center;">لا توجد تظلمات معلقة.</td></tr>`;
+        : `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">لا توجد تظلمات معلقة.</td></tr>`;
 }
 
 function renderTasksPerformanceAndPulse() {
@@ -734,24 +1283,24 @@ function renderTasksPerformanceAndPulse() {
         ? latestTasks.map((t) => `<tr>
             <td><strong>${t.title}</strong></td>
             <td>${t.category || "مناوبة يومية"}</td>
-            <td>${t.completed ? `✅ مكتملة (${t.completedBy || ""})` : "⏳ قيد التنفيذ"}</td>
+            <td>${t.completed ? `<span class="badge badge-online">✅ مكتملة (${t.completedBy || ""})</span>` : `<span class="badge badge-pending">⏳ قيد التنفيذ</span>`}</td>
             <td><button type="button" class="${t.completed ? "btn-sm-red" : "btn-sm-green"}" onclick="toggleDailyTask('${t.id}')">${t.completed ? "إلغاء الإتمام" : "إتمام"}</button></td>
         </tr>`).join("")
-        : `<tr><td colspan="4" style="text-align:center;">لا توجد مهام يومية.</td></tr>`;
+        : `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">لا توجد مهام يومية.</td></tr>`;
 
     document.getElementById("performanceReportBody").innerHTML = latestRoster.length
         ? latestRoster.map((u) => {
             const approvedCnt = latestReports.filter((r) => String(r.authorId) === String(u.userId) && r.status === "approved").length;
             const isMe = currentUser && String(u.userId) === String(currentUser.id);
             return `<tr>
-                <td>${u.displayName || u.userId}</td>
+                <td><strong>${u.displayName || u.userId}</strong></td>
                 <td>${u.roleName || "إداري"}</td>
                 <td><code class="ltr">${formatDurationLive(getLiveSecondsForItem(u))}</code></td>
                 <td><strong style="color:var(--success);">${approvedCnt}</strong></td>
                 <td><strong style="color:#ff6b7b;">${isMe ? currentTotalPoints : "-"}</strong></td>
             </tr>`;
         }).join("")
-        : `<tr><td colspan="5" style="text-align:center;">لا توجد بيانات أداء.</td></tr>`;
+        : `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">لا توجد بيانات أداء.</td></tr>`;
 
     const openComplaints = latestComplaints.filter((c) => c.status !== "closed").length;
     const totalOpen = latestVacations.filter((v) => v.status === "pending").length
@@ -763,13 +1312,13 @@ function renderTasksPerformanceAndPulse() {
     const pulseText = document.getElementById("workloadPulseText");
     if (totalOpen >= 8) {
         pulseBadge.textContent = "ضغط مرتفع";
-        pulseBadge.style.color = "var(--danger)";
+        pulseBadge.className = "badge badge-offline";
     } else if (totalOpen >= 3) {
         pulseBadge.textContent = "ضغط متوسط";
-        pulseBadge.style.color = "var(--warning)";
+        pulseBadge.className = "badge badge-busy";
     } else {
         pulseBadge.textContent = "ضغط منخفض";
-        pulseBadge.style.color = "var(--success)";
+        pulseBadge.className = "badge badge-online";
     }
     pulseText.textContent = `إجمالي الطلبات المفتوحة حالياً: ${totalOpen}.`;
 
@@ -797,9 +1346,17 @@ function renderAllViews() {
     renderTasksPerformanceAndPulse();
 }
 
+function requireAuth(box) {
+    if (!currentUser || !currentUser.id) {
+        setBoxMessage(box, false, "يرجى تسجيل الدخول بحساب Discord أولاً من الزر أعلى الصفحة.");
+        return false;
+    }
+    return true;
+}
+
 async function setDutyStatus(status) {
     const box = document.getElementById("dutyAlertBox");
-    if (!currentUser || !currentUser.id) return setBoxMessage(box, false, "يرجى تفعيل معرف المستخدم أولاً.");
+    if (!requireAuth(box)) return;
     const shiftNote = document.getElementById("dutyShiftNoteInput").value.trim();
     const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/duty`, {
         method: "POST",
@@ -811,12 +1368,12 @@ async function setDutyStatus(status) {
     latestRoster = data.roster || latestRoster;
     latestActivityLog = data.activityLog || latestActivityLog;
     renderAllViews();
-    setBoxMessage(box, true, "تم تحديث حالة الخدمة.");
+    setBoxMessage(box, true, "تم تحديث حالة الخدمة ومزامنة Discord بنجاح.");
 }
 
 async function submitVacation() {
     const box = document.getElementById("vacAlertBox");
-    if (!currentUser || !currentUser.id) return setBoxMessage(box, false, "يرجى تفعيل معرف المستخدم أولاً.");
+    if (!requireAuth(box)) return;
     const days = Number(document.getElementById("vacDaysInput").value || 1);
     const reason = document.getElementById("vacReasonInput").value.trim();
     const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/vacations`, {
@@ -830,11 +1387,12 @@ async function submitVacation() {
     latestVacations = data.vacations || latestVacations;
     latestActivityLog = data.activityLog || latestActivityLog;
     renderAllViews();
-    setBoxMessage(box, true, "تم إرسال طلب الإجازة.");
+    setBoxMessage(box, true, "تم إرسال طلب الإجازة بنجاح.");
 }
 
 async function decideVacation(requestId, decision) {
     const box = document.getElementById("supervisorAlertBox");
+    if (!requireAuth(box)) return;
     const reviewNote = (document.getElementById(`vac_note_${requestId}`)?.value || "").trim();
     const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/vacations/decide`, {
         method: "POST",
@@ -851,6 +1409,7 @@ async function decideVacation(requestId, decision) {
 
 async function completeExpiredVacation(requestId) {
     const box = document.getElementById("supervisorAlertBox");
+    if (!requireAuth(box)) return;
     const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/vacations/complete`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -867,7 +1426,7 @@ async function completeExpiredVacation(requestId) {
 
 async function submitReport() {
     const box = document.getElementById("reportAlertBox");
-    if (!currentUser || !currentUser.id) return setBoxMessage(box, false, "يرجى تفعيل معرف المستخدم أولاً.");
+    if (!requireAuth(box)) return;
     const tier = document.getElementById("reportTierSel").value;
     const title = document.getElementById("reportTitleInput").value.trim();
     const details = document.getElementById("reportDetailsInput").value.trim();
@@ -883,11 +1442,12 @@ async function submitReport() {
     latestReports = data.reports || latestReports;
     latestActivityLog = data.activityLog || latestActivityLog;
     renderAllViews();
-    setBoxMessage(box, true, "تم إرسال التقرير.");
+    setBoxMessage(box, true, "تم رفع التقرير الإداري بنجاح.");
 }
 
 async function decideReport(reportId, decision) {
     const box = document.getElementById("supervisorAlertBox");
+    if (!requireAuth(box)) return;
     const reviewNote = (document.getElementById(`rpt_note_${reportId}`)?.value || "").trim();
     const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/reports/decide`, {
         method: "POST",
@@ -904,6 +1464,7 @@ async function decideReport(reportId, decision) {
 
 async function decideAppeal(appealId, decision) {
     const box = document.getElementById("supervisorAlertBox");
+    if (!requireAuth(box)) return;
     const reviewNote = (document.getElementById(`apl_note_${appealId}`)?.value || "").trim();
     const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/appeals/decide`, {
         method: "POST",
@@ -920,6 +1481,7 @@ async function decideAppeal(appealId, decision) {
 
 async function addDailyTask() {
     const box = document.getElementById("taskAlertBox");
+    if (!requireAuth(box)) return;
     const title = document.getElementById("taskTitleInput").value.trim();
     const category = document.getElementById("taskCategoryInput").value.trim();
     const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/tasks/add`, {
@@ -933,7 +1495,7 @@ async function addDailyTask() {
     latestTasks = data.tasks || latestTasks;
     latestActivityLog = data.activityLog || latestActivityLog;
     renderAllViews();
-    setBoxMessage(box, true, "تمت إضافة المهمة.");
+    setBoxMessage(box, true, "تمت إضافة المهمة اليومية.");
 }
 
 async function toggleDailyTask(taskId) {
@@ -953,6 +1515,7 @@ async function toggleDailyTask(taskId) {
 
 async function addShiftSchedule() {
     const box = document.getElementById("shiftAlertBox");
+    if (!requireAuth(box)) return;
     const name = document.getElementById("shiftNameInput").value.trim();
     const dayKey = document.getElementById("shiftDaySel").value;
     const startTime = document.getElementById("shiftStartInput").value.trim();
@@ -977,6 +1540,7 @@ async function addShiftSchedule() {
 
 async function removeShiftSchedule(shiftId) {
     const box = document.getElementById("shiftAlertBox");
+    if (!requireAuth(box)) return;
     const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/shifts/remove`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -992,6 +1556,7 @@ async function removeShiftSchedule(shiftId) {
 
 async function pinShiftsChannel() {
     const box = document.getElementById("shiftAlertBox");
+    if (!requireAuth(box)) return;
     const channelId = document.getElementById("shiftChannelInput").value.trim();
     const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/shifts/pin`, {
         method: "POST",
@@ -1012,14 +1577,10 @@ async function loadSystemHealth() {
     box.innerHTML = `<div>السيرفر: <strong>${data.guildConnected ? "✅ متصل" : "❌ غير متصل"}</strong> • إدارة الرتب: <strong>${data.canManageRoles ? "✅ متاحة" : "⚠️ غير متاحة"}</strong></div><div style="margin-top:6px; color:var(--text-muted);">${chTxt}</div>`;
 }
 
-setInterval(() => {
-    renderRosterAndActivity();
-}, 1000);
+setInterval(() => renderRosterAndActivity(), 1000);
+setInterval(() => loadOverview(), 8000);
 
-setInterval(() => {
-    loadOverview();
-}, 8000);
-
+initDiscordAuth();
 loadOverview();
 </script>
 </body>
