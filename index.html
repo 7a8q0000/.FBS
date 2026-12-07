@@ -1,1587 +1,442 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بوابة الإدارة | Rick Town</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-main: #06080d;
-            --bg-secondary: #0b0f19;
-            --card-bg: rgba(16, 22, 36, 0.78);
-            --card-solid: #111726;
-            --card-hover: rgba(22, 30, 48, 0.92);
-            --accent: #ff1e38;
-            --accent-glow: rgba(255, 30, 56, 0.35);
-            --accent-soft: rgba(255, 30, 56, 0.14);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border: rgba(255, 255, 255, 0.08);
-            --border-strong: rgba(255, 255, 255, 0.14);
-            --success: #10b981;
-            --warning: #f59e0b;
-            --danger: #ef4444;
-            --info: #3b82f6;
-            --discord: #5865F2;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rick Town — البوابة الإدارية الذكية</title>
+  <style>
+    :root {
+      --bg: #090b10;
+      --panel: #111520;
+      --panel-2: #171c2b;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f5fa;
+      --muted: #9aa3b8;
+      --accent: #ff1e38;
+      --accent-soft: rgba(255, 30, 56, 0.16);
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Cairo', sans-serif;
-        }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #1a1020 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
 
-        body {
-            background-color: var(--bg-main);
-            background-image:
-                radial-gradient(circle at 85% 8%, rgba(255, 30, 56, 0.14), transparent 36%),
-                radial-gradient(circle at 12% 28%, rgba(88, 101, 242, 0.10), transparent 38%),
-                linear-gradient(180deg, #070a11 0%, #05070b 100%);
-            color: var(--text-main);
-            min-height: 100vh;
-            line-height: 1.65;
-        }
+    .container { max-width: 1020px; margin: 0 auto; }
 
-        .ltr { direction: ltr; unicode-bidi: isolate; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+    }
 
-        /* Top Navbar */
-        .navbar {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: rgba(8, 11, 19, 0.86);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border);
-            padding: 12px 24px;
-        }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: var(--accent); color: #fff; font-weight: 800;
+      display: grid; place-items: center; font-size: 18px;
+    }
+    .brand h1 { margin: 0; font-size: 18px; }
+    .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
 
-        .navbar-inner {
-            max-width: 1220px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
+    .user-box {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      background: var(--panel-2); padding: 8px 12px; border-radius: 12px; border: 1px solid var(--border);
+    }
+    .user-box input {
+      background: #0c0f17; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 10px; font-size: 13px; width: 150px;
+    }
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            color: var(--text-main);
-        }
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 10px; margin-bottom: 14px;
+    }
+    .tab-btn {
+      background: transparent; color: var(--muted); border: 1px solid transparent;
+      padding: 10px 14px; border-radius: 11px; cursor: pointer; font-weight: 600; font-size: 13px;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; }
 
-        .brand-logo {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #ff1e38, #990d1e);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 900;
-            font-size: 18px;
-            color: #fff;
-            box-shadow: 0 6px 20px var(--accent-glow);
-        }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px; margin-bottom: 14px;
+    }
+    .hero {
+      background: linear-gradient(135deg, rgba(255, 30, 56, 0.16), rgba(17, 21, 32, 0.95));
+      border: 1px solid rgba(255, 30, 56, 0.3);
+    }
+    .sync-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(16, 185, 129, 0.14); color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-top: 10px;
+    }
+    .sync-badge.err { background: rgba(239, 68, 68, 0.15); color: #f87171; border-color: rgba(239, 68, 68, 0.35); }
 
-        .brand-text h1 {
-            font-size: 17px;
-            font-weight: 900;
-            letter-spacing: 0.3px;
-            line-height: 1.2;
-        }
+    .section { display: none; }
+    .section.active { display: block; }
 
-        .brand-text span {
-            font-size: 11.5px;
-            color: var(--text-muted);
-            display: block;
-        }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .stat { background: var(--panel-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .stat span { color: var(--muted); font-size: 12px; }
+    .stat strong { display: block; font-size: 20px; margin-top: 6px; }
 
-        .nav-tabs {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-            background: rgba(255, 255, 255, 0.03);
-            padding: 5px;
-            border-radius: 14px;
-            border: 1px solid var(--border);
-        }
+    .duty-actions { display: grid; gap: 10px; margin-top: 12px; }
+    .btn {
+      border: 0; border-radius: 12px; padding: 12px 16px; font-weight: 700;
+      font-size: 14px; cursor: pointer; color: #fff; transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-on { background: var(--ok); }
+    .btn-busy { background: var(--warn); color: #111; }
+    .btn-off { background: var(--err); }
+    .btn-primary { background: var(--accent); }
 
-        .nav-tabs button {
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            padding: 8px 14px;
-            border-radius: 10px;
-            font-size: 13.5px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.22s ease;
-            white-space: nowrap;
-        }
+    input, textarea, select {
+      width: 100%; background: var(--panel-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px;
+      font-size: 14px; margin-bottom: 10px;
+    }
 
-        .nav-tabs button:hover {
-            color: #fff;
-            background: rgba(255, 255, 255, 0.06);
-        }
+    .feedback {
+      margin-top: 12px; padding: 11px 14px; border-radius: 11px;
+      font-size: 13px; display: none; border: 1px solid transparent;
+    }
+    .feedback.ok { display: block; background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+    .feedback.err { display: block; background: rgba(239, 68, 68, 0.14); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
 
-        .nav-tabs button.active {
-            background: linear-gradient(135deg, var(--accent), #c81026);
-            color: #fff;
-            box-shadow: 0 4px 14px var(--accent-glow);
-        }
-
-        .auth-box {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .btn-discord {
-            background: var(--discord);
-            color: #fff;
-            border: none;
-            padding: 9px 16px;
-            border-radius: 11px;
-            font-size: 13.5px;
-            font-weight: 800;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: 0.2s;
-            box-shadow: 0 4px 16px rgba(88, 101, 242, 0.35);
-            text-decoration: none;
-        }
-
-        .btn-discord:hover {
-            filter: brightness(1.08);
-            transform: translateY(-1px);
-        }
-
-        .user-pill {
-            display: none;
-            align-items: center;
-            gap: 10px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border-strong);
-            padding: 6px 12px;
-            border-radius: 12px;
-        }
-
-        .user-pill img {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            border: 2px solid var(--accent);
-        }
-
-        .user-pill .u-name {
-            font-size: 13px;
-            font-weight: 800;
-        }
-
-        .user-pill .u-role {
-            font-size: 11px;
-            color: #ff6b7b;
-            display: block;
-            line-height: 1.1;
-        }
-
-        .btn-logout {
-            background: rgba(239, 68, 68, 0.16);
-            color: #fca5a5;
-            border: 1px solid rgba(239, 68, 68, 0.3);
-            padding: 4px 9px;
-            border-radius: 8px;
-            font-size: 11.5px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        /* Main Container & Hero */
-        .container {
-            max-width: 1220px;
-            margin: 26px auto;
-            padding: 0 20px 60px;
-        }
-
-        .hero-banner {
-            background: linear-gradient(135deg, rgba(255, 30, 56, 0.16) 0%, rgba(16, 22, 36, 0.92) 55%, rgba(88, 101, 242, 0.14) 100%);
-            border: 1px solid var(--border-strong);
-            border-radius: 20px;
-            padding: 24px 28px;
-            margin-bottom: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 16px;
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-        }
-
-        .hero-banner h2 {
-            font-size: 22px;
-            font-weight: 900;
-            margin-bottom: 4px;
-        }
-
-        .hero-banner p {
-            color: var(--text-muted);
-            font-size: 14px;
-        }
-
-        .live-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(16, 185, 129, 0.14);
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            color: #6ee7b7;
-            padding: 8px 14px;
-            border-radius: 999px;
-            font-size: 13px;
-            font-weight: 800;
-        }
-
-        .pulse-dot {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: var(--success);
-            box-shadow: 0 0 10px var(--success);
-            animation: pulse 1.6s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.45; transform: scale(1.25); }
-        }
-
-        /* Stats Grid */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-            gap: 14px;
-            margin-bottom: 22px;
-        }
-
-        .stat-card {
-            background: var(--card-bg);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 18px 16px;
-            position: relative;
-            overflow: hidden;
-            transition: 0.22s ease;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--border-strong);
-        }
-
-        .stat-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 100%;
-            height: 3px;
-            background: var(--stat-color, var(--accent));
-        }
-
-        .stat-value {
-            font-size: 28px;
-            font-weight: 900;
-            line-height: 1.2;
-            margin-bottom: 4px;
-        }
-
-        .stat-label {
-            font-size: 13px;
-            color: var(--text-muted);
-            font-weight: 700;
-        }
-
-        /* Cards & Layout */
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-            gap: 18px;
-        }
-
-        .card {
-            background: var(--card-bg);
-            backdrop-filter: blur(14px);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 22px;
-            margin-bottom: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        }
-
-        .card-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 16px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .card-title {
-            font-size: 17px;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        /* Forms & Buttons */
-        .form-group { margin-bottom: 14px; }
-        .form-group label {
-            display: block;
-            font-size: 13.5px;
-            font-weight: 700;
-            color: #cbd5e1;
-            margin-bottom: 6px;
-        }
-
-        .form-control {
-            width: 100%;
-            background: rgba(9, 13, 22, 0.85);
-            border: 1px solid var(--border-strong);
-            color: var(--text-main);
-            padding: 11px 14px;
-            border-radius: 12px;
-            font-size: 14px;
-            transition: 0.2s;
-        }
-
-        .form-control:focus {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px var(--accent-soft);
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--accent), #c81026);
-            color: #fff;
-            border: none;
-            padding: 11px 20px;
-            border-radius: 12px;
-            font-size: 14px;
-            font-weight: 800;
-            cursor: pointer;
-            transition: 0.2s;
-            box-shadow: 0 6px 18px var(--accent-glow);
-            width: 100%;
-        }
-
-        .btn-primary:hover {
-            filter: brightness(1.08);
-            transform: translateY(-1px);
-        }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.07);
-            color: #fff;
-            border: 1px solid var(--border-strong);
-            padding: 8px 14px;
-            border-radius: 10px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .btn-secondary:hover { background: rgba(255, 255, 255, 0.13); }
-
-        .duty-actions {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 12px;
-            margin-top: 14px;
-        }
-
-        .btn-duty {
-            border: none;
-            padding: 14px 16px;
-            border-radius: 14px;
-            font-size: 15px;
-            font-weight: 800;
-            cursor: pointer;
-            transition: 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .btn-duty:hover { transform: translateY(-2px); filter: brightness(1.06); }
-        .btn-online { background: linear-gradient(135deg, #10b981, #059669); color: #fff; box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28); }
-        .btn-busy { background: linear-gradient(135deg, #f59e0b, #d97706); color: #111827; box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28); }
-        .btn-offline { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; box-shadow: 0 6px 18px rgba(239, 68, 68, 0.28); }
-
-        .btn-sm-green { background: var(--success); color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
-        .btn-sm-red { background: var(--danger); color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
-
-        /* Tables & Badges */
-        .table-wrap { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-        th {
-            background: rgba(255, 255, 255, 0.03);
-            color: var(--text-muted);
-            font-weight: 800;
-            padding: 12px 14px;
-            text-align: right;
-            border-bottom: 1px solid var(--border-strong);
-            white-space: nowrap;
-        }
-        td {
-            padding: 12px 14px;
-            border-bottom: 1px solid var(--border);
-            vertical-align: middle;
-        }
-        tr:hover td { background: rgba(255, 255, 255, 0.02); }
-
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 4px 10px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 800;
-        }
-        .badge-online { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
-        .badge-busy { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
-        .badge-offline { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
-        .badge-pending { background: rgba(59, 130, 246, 0.16); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35); }
-
-        .feed-item {
-            background: rgba(9, 13, 22, 0.72);
-            border: 1px solid var(--border);
-            border-right: 3px solid var(--accent);
-            border-radius: 12px;
-            padding: 11px 14px;
-            margin-bottom: 9px;
-            font-size: 13.5px;
-        }
-
-        .alert-box {
-            display: none;
-            margin-top: 14px;
-            padding: 12px 15px;
-            border-radius: 12px;
-            font-size: 13.5px;
-            font-weight: 700;
-        }
-        .alert-ok { display: block; background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
-        .alert-err { display: block; background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
-
-        .tab-panel { display: none; animation: fadeIn 0.22s ease; }
-        .tab-panel.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-        @media (max-width: 680px) {
-            .navbar { padding: 10px 14px; }
-            .hero-banner { padding: 18px; }
-            .hero-banner h2 { font-size: 18px; }
-            .card { padding: 16px; }
-        }
-    </style>
+    .list-item {
+      background: var(--panel-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; margin-top: 10px; font-size: 13px;
+    }
+    .muted { color: var(--muted); font-size: 12px; }
+  </style>
 </head>
 <body>
-
-<header class="navbar">
-    <div class="navbar-inner">
-        <div class="brand">
-            <div class="brand-logo">RT</div>
-            <div class="brand-text">
-                <h1>Rick Town</h1>
-                <span>البوابة الإدارية الذكية</span>
-            </div>
-        </div>
-
-        <nav class="nav-tabs">
-            <button type="button" class="active" onclick="switchTab(event, 'tab-roster')">القائمة الحية</button>
-            <button type="button" onclick="switchTab(event, 'tab-duty')">تسجيل الخدمة</button>
-            <button type="button" onclick="switchTab(event, 'tab-shifts')">الشفتات</button>
-            <button type="button" onclick="switchTab(event, 'tab-vacations')">الإجازات</button>
-            <button type="button" onclick="switchTab(event, 'tab-reports')">التقارير</button>
-            <button type="button" onclick="switchTab(event, 'tab-tasks')">المهام والأداء</button>
-            <button type="button" onclick="switchTab(event, 'tab-supervisors')">لوحة المسؤولين</button>
-        </nav>
-
-        <div class="auth-box">
-            <button type="button" id="loginBtn" class="btn-discord" onclick="loginWithDiscord()">
-                تسجيل الدخول عبر Discord
-            </button>
-            <div id="userProfilePill" class="user-pill">
-                <img id="userAvatarImg" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar">
-                <div>
-                    <span class="u-name" id="userDisplayName">إداري</span>
-                    <span class="u-role" id="userRoleBadge">Rick Town Staff</span>
-                </div>
-                <button type="button" class="btn-logout" onclick="logoutDiscord()">خروج</button>
-            </div>
-        </div>
-    </div>
-</header>
-
-<main class="container">
-    <section class="hero-banner">
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">RT</div>
         <div>
-            <h2>لوحة قيادة وإدارة الكادر — Rick Town</h2>
-            <p>مزامنة فورية مع Discord، تتبع ساعات الخدمة الحية، إدارة الشفتات، الإجازات، والتقارير الإدارية.</p>
+          <h1>Rick Town</h1>
+          <p>البوابة الإدارية الذكية</p>
         </div>
-        <div class="live-badge">
-            <span class="pulse-dot"></span>
-            متصل بالمزامنة الحية
+      </div>
+
+      <div class="user-box">
+        <input id="cfgApiUrl" type="text" placeholder="رابط API" value="https://qq833lncov.apps.bot-hosting.cloud" />
+        <input id="cfgGuildId" type="text" placeholder="Guild ID" value="1411690319912898722" />
+        <input id="cfgUserName" type="text" placeholder="اسم الإداري" value="Mr Red" />
+        <input id="cfgUserId" type="text" placeholder="معرف المستخدم (اختياري)" value="" />
+        <button class="btn btn-primary" style="padding:8px 12px;font-size:12px" onclick="saveConfigAndSync()">حفظ ومزامنة</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="roster" onclick="switchTab('roster', this)">القائمة الحية</button>
+      <button class="tab-btn" data-tab="duty" onclick="switchTab('duty', this)">تسجيل الخدمة</button>
+      <button class="tab-btn" data-tab="shifts" onclick="switchTab('shifts', this)">الشفتات</button>
+      <button class="tab-btn" data-tab="vacations" onclick="switchTab('vacations', this)">الإجازات</button>
+      <button class="tab-btn" data-tab="reports" onclick="switchTab('reports', this)">التقارير</button>
+      <button class="tab-btn" data-tab="tasks" onclick="switchTab('tasks', this)">المهام والأداء</button>
+    </div>
+
+    <div class="card hero">
+      <h2 style="margin:0 0 6px">لوحة قيادة وإدارة الكادر — Rick Town</h2>
+      <div class="muted">مزامنة فورية مع Discord، تتبع ساعات الخدمة الحية، إدارة الشفتات، الإجازات، والتقارير الإدارية.</div>
+      <div id="syncBadge" class="sync-badge">● متصل بالمزامنة الحية</div>
+    </div>
+
+    <!-- القائمة الحية -->
+    <section id="sec-roster" class="section active">
+      <div class="card">
+        <h3 style="margin-top:0">القائمة الحية للخدمة الإدارية</h3>
+        <div class="grid-3">
+          <div class="stat"><span>متواجدون الآن</span><strong id="stOnline">0</strong></div>
+          <div class="stat"><span>مشغولون الآن</span><strong id="stBusy">0</strong></div>
+          <div class="stat"><span>خارج الخدمة</span><strong id="stOffline">0</strong></div>
         </div>
+        <div id="rosterList"></div>
+      </div>
     </section>
 
-    <!-- 1. القائمة الحية -->
-    <div id="tab-roster" class="tab-panel active">
-        <div class="stats-grid">
-            <div class="stat-card" style="--stat-color: var(--success);">
-                <div class="stat-value" style="color: var(--success);" id="statOnline">0</div>
-                <div class="stat-label">🟢 متواجد في الخدمة</div>
-            </div>
-            <div class="stat-card" style="--stat-color: var(--warning);">
-                <div class="stat-value" style="color: var(--warning);" id="statBusy">0</div>
-                <div class="stat-label">🟡 مشغول حالياً</div>
-            </div>
-            <div class="stat-card" style="--stat-color: var(--danger);">
-                <div class="stat-value" style="color: var(--danger);" id="statOffline">0</div>
-                <div class="stat-label">🔴 خارج الخدمة</div>
-            </div>
-            <div class="stat-card" style="--stat-color: var(--info);">
-                <div class="stat-value" style="color: #60a5fa;" id="statActiveShifts">0</div>
-                <div class="stat-label">🗓️ شفتات نشطة الآن</div>
-            </div>
+    <!-- تسجيل الخدمة -->
+    <section id="sec-duty" class="section">
+      <div class="card">
+        <h3 style="margin-top:0">تسجيل وتحديث حالة الخدمة</h3>
+        <label class="muted">ملاحظة المناوبة (اختياري)</label>
+        <input id="dutyNote" type="text" placeholder="مثال: استلام تذاكر الدعم الفني / متابعة الشاتات" />
+        <div class="duty-actions">
+          <button class="btn btn-on" onclick="updateDuty('online')">🟢 تسجيل دخول (متواجد)</button>
+          <button class="btn btn-busy" onclick="updateDuty('busy')">🟡 مشغول</button>
+          <button class="btn btn-off" onclick="updateDuty('offline')">🔴 تسجيل خروج</button>
         </div>
+        <div id="dutyFeedback" class="feedback"></div>
+      </div>
+    </section>
 
-        <div class="card">
-            <div class="card-header">
-                <h3 class="card-title">📋 قائمة الكادر الإداري المباشرة</h3>
-                <button type="button" class="btn-secondary" onclick="loadOverview()">تحديث البيانات</button>
-            </div>
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>الإداري</th>
-                            <th>الرتبة</th>
-                            <th>الحالة الحالية</th>
-                            <th>مدة الخدمة المسجلة</th>
-                        </tr>
-                    </thead>
-                    <tbody id="rosterTableBody">
-                        <tr><td colspan="4" style="text-align:center; color:var(--text-muted);">جاري تحميل القائمة...</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
+    <!-- الشفتات -->
+    <section id="sec-shifts" class="section">
+      <div class="card">
+        <h3 style="margin-top:0">جدول الشفتات الإدارية</h3>
+        <div id="shiftsList"></div>
+      </div>
+    </section>
 
-        <div class="card">
-            <div class="card-header">
-                <h3 class="card-title">🕒 سجل الحركة والنشاط الإداري</h3>
-            </div>
-            <div id="activityLogList"></div>
-        </div>
-    </div>
+    <!-- الإجازات -->
+    <section id="sec-vacations" class="section">
+      <div class="card">
+        <h3 style="margin-top:0">تقديم طلب إجازة</h3>
+        <input id="vacDays" type="number" min="1" placeholder="مدة الإجازة بالأيام (مثال: 3)" />
+        <textarea id="vacReason" rows="3" placeholder="سبب الإجازة..."></textarea>
+        <button class="btn btn-primary" onclick="submitVacation()">إرسال طلب الإجازة</button>
+        <div id="vacFeedback" class="feedback"></div>
+        <div id="vacList"></div>
+      </div>
+    </section>
 
-    <!-- 2. تسجيل الخدمة -->
-    <div id="tab-duty" class="tab-panel">
-        <div class="card">
-            <div class="card-header">
-                <h3 class="card-title">⏱️ تحديث حالة المناوبة والخدمة</h3>
-            </div>
-            <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 14px;">
-                عند اختيار <strong>متواجد</strong> يبدأ احتساب ساعات الخدمة وتُحدّث القائمة الثابتة في Discord تلقائياً.
-            </p>
-            <div class="form-group">
-                <label>ملاحظة المناوبة (اختياري):</label>
-                <input type="text" id="dutyShiftNoteInput" class="form-control" placeholder="مثال: استلام تذاكر الدعم الفني / متابعة الشات العام">
-            </div>
-            <div class="duty-actions">
-                <button type="button" class="btn-duty btn-online" onclick="setDutyStatus('online')">🟢 تسجيل دخول (متواجد)</button>
-                <button type="button" class="btn-duty btn-busy" onclick="setDutyStatus('busy')">🟡 مشغول</button>
-                <button type="button" class="btn-duty btn-offline" onclick="setDutyStatus('offline')">🔴 تسجيل خروج</button>
-            </div>
-            <div id="dutyAlertBox" class="alert-box"></div>
-        </div>
-    </div>
+    <!-- التقارير -->
+    <section id="sec-reports" class="section">
+      <div class="card">
+        <h3 style="margin-top:0">رفع تقرير إداري</h3>
+        <input id="repTitle" type="text" placeholder="عنوان التقرير" />
+        <textarea id="repDetails" rows="4" placeholder="تفاصيل التقرير..."></textarea>
+        <button class="btn btn-primary" onclick="submitReport()">إرسال التقرير</button>
+        <div id="repFeedback" class="feedback"></div>
+        <div id="repList"></div>
+      </div>
+    </section>
 
-    <!-- 3. الشفتات -->
-    <div id="tab-shifts" class="tab-panel">
-        <div class="card">
-            <div class="card-header">
-                <h3 class="card-title">🗓️ جدول الشفتات الإدارية ومؤشر الالتزام</h3>
-                <button type="button" class="btn-secondary" onclick="loadOverview()">تحديث</button>
-            </div>
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>اسم الشفت</th>
-                            <th>اليوم والفترة الزمنية</th>
-                            <th>الإداريون المعيّنون والالتزام</th>
-                            <th>حالة الشفت</th>
-                        </tr>
-                    </thead>
-                    <tbody id="shiftsPublicBody">
-                        <tr><td colspan="4" style="text-align:center; color:var(--text-muted);">لا توجد شفتات مجدولة حالياً.</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
+    <!-- المهام والأداء -->
+    <section id="sec-tasks" class="section">
+      <div class="card">
+        <h3 style="margin-top:0">المهام وسجل النشاط</h3>
+        <div id="tasksList"></div>
+      </div>
+    </section>
+  </div>
 
-        <div class="card" id="shiftsSupervisorCard" style="display:none;">
-            <div class="card-header">
-                <h3 class="card-title">⚙️ إدارة الشفتات والتثبيت في Discord</h3>
-            </div>
-            <div class="grid-2">
-                <div>
-                    <div class="form-group">
-                        <label>اسم الشفت:</label>
-                        <input type="text" id="shiftNameInput" class="form-control" placeholder="مثال: شفت المساء الأول">
-                    </div>
-                    <div class="form-group">
-                        <label>اليوم:</label>
-                        <select id="shiftDaySel" class="form-control">
-                            <option value="all">كل يوم</option>
-                            <option value="sun">الأحد</option>
-                            <option value="mon">الاثنين</option>
-                            <option value="tue">الثلاثاء</option>
-                            <option value="wed">الأربعاء</option>
-                            <option value="thu">الخميس</option>
-                            <option value="fri">الجمعة</option>
-                            <option value="sat">السبت</option>
-                        </select>
-                    </div>
-                </div>
-                <div>
-                    <div class="form-group">
-                        <label>وقت البداية (HH:MM):</label>
-                        <input type="text" id="shiftStartInput" class="form-control ltr" placeholder="16:00">
-                    </div>
-                    <div class="form-group">
-                        <label>وقت النهاية (HH:MM):</label>
-                        <input type="text" id="shiftEndInput" class="form-control ltr" placeholder="22:00">
-                    </div>
-                </div>
-            </div>
-            <div class="form-group">
-                <label>آيديات الإداريين المعيّنين (مفصولة بفاصلة):</label>
-                <input type="text" id="shiftMembersInput" class="form-control ltr" placeholder="123456789012345678, 987654321098765432">
-            </div>
-            <button type="button" class="btn-primary" onclick="addShiftSchedule()">إضافة الشفت وتحديث الجدول</button>
+  <script>
+    const STORAGE_KEY = 'rt_admin_portal_cfg_v1';
+    const DEFAULT_CFG = {
+      apiUrl: 'https://qq833lncov.apps.bot-hosting.cloud',
+      guildId: '1411690319912898722',
+      userName: 'Mr Red',
+      userId: ''
+    };
 
-            <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;">
-
-            <div class="form-group">
-                <label>معرف شات الشفتات في Discord (للتثبيت والتحديث كل ثانيتين):</label>
-                <input type="text" id="shiftChannelInput" class="form-control ltr" placeholder="Channel ID">
-            </div>
-            <button type="button" class="btn-secondary" onclick="pinShiftsChannel()">📌 تثبيت/إرسال جدول الشفتات في الشات</button>
-            <div id="shiftAlertBox" class="alert-box"></div>
-        </div>
-
-        <div class="card" id="shiftsManageTableCard" style="display:none;">
-            <div class="card-header">
-                <h3 class="card-title">حذف أو تعديل الشفتات المجدولة</h3>
-            </div>
-            <div class="table-wrap">
-                <table>
-                    <thead><tr><th>الشفت</th><th>الفترة</th><th>الأعضاء</th><th>إجراء</th></tr></thead>
-                    <tbody id="shiftsManageBody"></tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
-    <!-- 4. الإجازات -->
-    <div id="tab-vacations" class="tab-panel">
-        <div class="grid-2">
-            <div class="card">
-                <div class="card-header">
-                    <h3 class="card-title">🏖️ تقديم طلب إجازة</h3>
-                </div>
-                <div class="form-group">
-                    <label>مدة الإجازة (بالأيام):</label>
-                    <input type="number" id="vacDaysInput" class="form-control" min="1" max="60" value="3">
-                </div>
-                <div class="form-group">
-                    <label>سبب الإجازة:</label>
-                    <textarea id="vacReasonInput" class="form-control" rows="4" placeholder="اكتب سبب الإجازة بوضوح..."></textarea>
-                </div>
-                <button type="button" class="btn-primary" onclick="submitVacation()">إرسال طلب الإجازة</button>
-                <div id="vacAlertBox" class="alert-box"></div>
-            </div>
-
-            <div class="card">
-                <div class="card-header">
-                    <h3 class="card-title">📑 سجل الإجازات</h3>
-                </div>
-                <div class="table-wrap">
-                    <table>
-                        <thead><tr><th>العضو والطلب</th><th>المدة والسبب</th><th>الحالة</th></tr></thead>
-                        <tbody id="vacationsPublicBody"></tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 5. التقارير -->
-    <div id="tab-reports" class="tab-panel">
-        <div class="card">
-            <div class="card-header">
-                <h3 class="card-title">📄 رفع تقرير إداري جديد</h3>
-            </div>
-            <div class="grid-2">
-                <div class="form-group">
-                    <label>مستوى المراجعة:</label>
-                    <select id="reportTierSel" class="form-control">
-                        <option value="الإدارة العامة">الإدارة العامة</option>
-                        <option value="الإدارة الوسطى">الإدارة الوسطى</option>
-                        <option value="الإدارة العليا">الإدارة العليا</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>عنوان التقرير:</label>
-                    <input type="text" id="reportTitleInput" class="form-control" placeholder="عنوان مختصر وواضح">
-                </div>
-            </div>
-            <div class="form-group">
-                <label>تفاصيل التقرير:</label>
-                <textarea id="reportDetailsInput" class="form-control" rows="4" placeholder="اكتب تفاصيل التقرير والإنجازات..."></textarea>
-            </div>
-            <button type="button" class="btn-primary" onclick="submitReport()">إرسال التقرير للاعتماد</button>
-            <div id="reportAlertBox" class="alert-box"></div>
-        </div>
-
-        <div class="card">
-            <div class="card-header">
-                <h3 class="card-title">📚 سجل التقارير الإدارية</h3>
-                <input type="text" id="reportsSearchInput" class="form-control" style="width:240px; padding:8px 12px;" placeholder="بحث بالرقم أو الاسم أو المستوى..." oninput="renderVacationsAndReports()">
-            </div>
-            <div class="table-wrap">
-                <table>
-                    <thead><tr><th>التقرير والمعد</th><th>المستوى والتفاصيل</th><th>الحالة</th></tr></thead>
-                    <tbody id="reportsPublicBody"></tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
-    <!-- 6. المهام والأداء -->
-    <div id="tab-tasks" class="tab-panel">
-        <div class="card" id="addDailyTaskCard" style="display:none;">
-            <div class="card-header">
-                <h3 class="card-title">➕ إضافة مهمة يومية للكادر</h3>
-            </div>
-            <div class="grid-2">
-                <div class="form-group">
-                    <label>عنوان المهمة:</label>
-                    <input type="text" id="taskTitleInput" class="form-control" placeholder="مثال: متابعة التذاكر المفتوحة">
-                </div>
-                <div class="form-group">
-                    <label>التصنيف:</label>
-                    <input type="text" id="taskCategoryInput" class="form-control" placeholder="مناوبة يومية">
-                </div>
-            </div>
-            <button type="button" class="btn-primary" onclick="addDailyTask()">إضافة المهمة اليومية</button>
-            <div id="taskAlertBox" class="alert-box"></div>
-        </div>
-
-        <div class="card">
-            <div class="card-header">
-                <h3 class="card-title">📌 قائمة المهام الإدارية اليومية</h3>
-            </div>
-            <div class="table-wrap">
-                <table>
-                    <thead><tr><th>المهمة</th><th>التصنيف</th><th>الحالة والمنفّذ</th><th>إجراء</th></tr></thead>
-                    <tbody id="dailyTasksBody"></tbody>
-                </table>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="card-header">
-                <h3 class="card-title">📊 تقرير الأداء وساعات الخدمة</h3>
-                <button type="button" class="btn-secondary" onclick="loadPoints()">تحديث النقاط</button>
-            </div>
-            <div class="table-wrap">
-                <table>
-                    <thead><tr><th>الإداري</th><th>الرتبة</th><th>وقت الخدمة</th><th>تقارير معتمدة</th><th>نقاطي المسجلة</th></tr></thead>
-                    <tbody id="performanceReportBody"></tbody>
-                </table>
-            </div>
-        </div>
-
-        <div class="grid-2">
-            <div class="card">
-                <div class="card-header"><h3 class="card-title">📈 مقارنة الأداء الأسبوعي</h3></div>
-                <div id="weeklyComparisonBox" class="feed-item" style="color:var(--text-muted);">سجّل دخولك لعرض مقارنة الأداء.</div>
-            </div>
-            <div class="card">
-                <div class="card-header"><h3 class="card-title">📜 مرجع القوانين والجزاءات</h3></div>
-                <div class="table-wrap">
-                    <table>
-                        <thead><tr><th>الدرجة</th><th>المخالفة</th><th>الإجراء</th></tr></thead>
-                        <tbody>
-                            <tr><td>الأولى</td><td>تأخر بسيط أو عدم تحديث الحالة</td><td>تنبيه إداري</td></tr>
-                            <tr><td>الثانية</td><td>تكرار الغياب دون إجازة</td><td>تحذير رسمي</td></tr>
-                            <tr><td>الثالثة</td><td>مخالفة جسيمة أو تجاوز التحذيرات</td><td>تنزيل رتبة</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 7. لوحة المسؤولين -->
-    <div id="tab-supervisors" class="tab-panel">
-        <div class="card">
-            <div class="card-header">
-                <h3 class="card-title">📡 مؤشر ضغط العمل الإداري</h3>
-                <span id="workloadPulseBadge" class="badge badge-online">ضغط منخفض</span>
-            </div>
-            <p id="workloadPulseText" style="color:var(--text-muted); font-size:14px;">جاري احتساب حجم الطلبات المفتوحة...</p>
-        </div>
-
-        <div class="stats-grid">
-            <div class="stat-card" style="--stat-color: var(--warning);">
-                <div class="stat-value" style="color: var(--warning);" id="pendingVacCount">0</div>
-                <div class="stat-label">إجازات بانتظار القرار</div>
-            </div>
-            <div class="stat-card" style="--stat-color: var(--accent);">
-                <div class="stat-value" style="color: #ff6b7b;" id="pendingRptCount">0</div>
-                <div class="stat-label">تقارير بانتظار الاعتماد</div>
-            </div>
-            <div class="stat-card" style="--stat-color: var(--info);">
-                <div class="stat-value" style="color: #60a5fa;" id="pendingAplCount">0</div>
-                <div class="stat-label">تظلمات معلقة</div>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="card-header">
-                <h3 class="card-title">🩺 فحص جاهزية الشاتات وصلاحيات البوت</h3>
-                <button type="button" class="btn-secondary" onclick="loadSystemHealth()">فحص الاتصال الآن</button>
-            </div>
-            <div id="systemHealthBox" class="feed-item" style="color:var(--text-muted);">اضغط "فحص الاتصال الآن" للتحقق من الشاتات وصلاحية إدارة الرتب.</div>
-        </div>
-
-        <div class="card">
-            <div class="card-header"><h3 class="card-title">🏖️ مراجعة طلبات الإجازة</h3></div>
-            <div class="table-wrap">
-                <table>
-                    <thead><tr><th>الطلب والعضو</th><th>المدة والسبب</th><th>ملاحظة القرار</th><th>الإجراء</th></tr></thead>
-                    <tbody id="supervisorVacationsBody"></tbody>
-                </table>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="card-header"><h3 class="card-title">⏰ إجازات منتهية المدة (بحاجة لإغلاق)</h3></div>
-            <div class="table-wrap">
-                <table>
-                    <thead><tr><th>الطلب والعضو</th><th>المدة وتاريخ البداية</th><th>الحالة</th><th>إجراء</th></tr></thead>
-                    <tbody id="expiredVacationsBody"></tbody>
-                </table>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="card-header">
-                <h3 class="card-title">📄 اعتماد التقارير الإدارية</h3>
-                <select id="supReportTierFilter" class="form-control" style="width:200px; padding:7px 11px;" onchange="renderVacationsAndReports()">
-                    <option value="all">كل المستويات</option>
-                    <option value="الإدارة العامة">الإدارة العامة</option>
-                    <option value="الإدارة الوسطى">الإدارة الوسطى</option>
-                    <option value="الإدارة العليا">الإدارة العليا</option>
-                </select>
-            </div>
-            <div class="table-wrap">
-                <table>
-                    <thead><tr><th>التقرير والمعد</th><th>المستوى والعنوان</th><th>ملاحظة القرار</th><th>الإجراء</th></tr></thead>
-                    <tbody id="supervisorReportsBody"></tbody>
-                </table>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="card-header"><h3 class="card-title">⚖️ معالجة التظلمات</h3></div>
-            <div class="table-wrap">
-                <table>
-                    <thead><tr><th>الطلب والعضو</th><th>تفاصيل التظلم</th><th>ملاحظة القرار</th><th>الإجراء</th></tr></thead>
-                    <tbody id="supervisorAppealsBody"></tbody>
-                </table>
-            </div>
-        </div>
-
-        <div id="supervisorAlertBox" class="alert-box"></div>
-    </div>
-</main>
-
-<script>
-const AUTO_CONFIG = {
-    apiUrl: window.location.origin, // أو ضع رابط استضافة البوت مثل https://your-bot-host.com
-    guildId: "1411690319912898722",
-    clientId: "1529941812473761872",
-    redirectUri: window.location.origin + window.location.pathname
-};
-
-let currentUser = null;
-let userPerms = { isSupervisor: false, canReviewVacations: false, canReviewReports: false, canWarn: false, isPresidency: false, roleName: "إداري" };
-let currentTotalPoints = 0;
-
-let latestRoster = [];
-let latestVacations = [];
-let latestReports = [];
-let latestComplaints = [];
-let latestTasks = [];
-let latestShifts = [];
-let latestAppeals = [];
-let latestActivityLog = [];
-let latestArchives = [];
-
-const SHIFT_DAY_AR = { all: "كل يوم", sun: "الأحد", mon: "الاثنين", tue: "الثلاثاء", wed: "الأربعاء", thu: "الخميس", fri: "الجمعة", sat: "السبت" };
-const JS_DAY_KEYS_UI = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
-
-function loginWithDiscord() {
-    const scope = encodeURIComponent("identify");
-    const redirect = encodeURIComponent(AUTO_CONFIG.redirectUri);
-    window.location.href = `https://discord.com/api/oauth2/authorize?client_id=${AUTO_CONFIG.clientId}&redirect_uri=${redirect}&response_type=token&scope=${scope}`;
-}
-
-function logoutDiscord() {
-    localStorage.removeItem("rt_discord_token");
-    currentUser = null;
-    document.getElementById("loginBtn").style.display = "inline-flex";
-    document.getElementById("userProfilePill").style.display = "none";
-    renderAllViews();
-}
-
-async function initDiscordAuth() {
-    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
-    let token = hashParams.get("access_token");
-    if (token) {
-        localStorage.setItem("rt_discord_token", token);
-        history.replaceState(null, "", window.location.pathname + window.location.search);
-    } else {
-        token = localStorage.getItem("rt_discord_token");
+    function loadCfg() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        return { ...DEFAULT_CFG, ...saved };
+      } catch {
+        return { ...DEFAULT_CFG };
+      }
     }
-    if (!token) return;
 
-    try {
-        const res = await fetch("https://discord.com/api/users/@me", {
-            headers: { Authorization: `Bearer ${token}` }
+    function applyCfgToInputs() {
+      const cfg = loadCfg();
+      document.getElementById('cfgApiUrl').value = cfg.apiUrl;
+      document.getElementById('cfgGuildId').value = cfg.guildId;
+      document.getElementById('cfgUserName').value = cfg.userName;
+      document.getElementById('cfgUserId').value = cfg.userId;
+    }
+
+    function getBaseApiUrl() {
+      const raw = (document.getElementById('cfgApiUrl').value || loadCfg().apiUrl || '').trim().replace(/\/+$/, '');
+      if (!raw) return '';
+      if (raw.endsWith('/api/admin') || raw.endsWith('/api/adminPortal')) return raw;
+      return `${raw}/api/admin`;
+    }
+
+    function getGuildId() {
+      return (document.getElementById('cfgGuildId').value || loadCfg().guildId || '1411690319912898722').trim();
+    }
+
+    function getUserIdentity() {
+      const userName = (document.getElementById('cfgUserName').value || loadCfg().userName || 'Mr Red').trim();
+      const customId = (document.getElementById('cfgUserId').value || loadCfg().userId || '').trim();
+      const userId = customId || `web_${userName.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/gi, '_')}`;
+      return { userId, userName };
+    }
+
+    function saveConfigAndSync() {
+      const cfg = {
+        apiUrl: document.getElementById('cfgApiUrl').value.trim(),
+        guildId: document.getElementById('cfgGuildId').value.trim(),
+        userName: document.getElementById('cfgUserName').value.trim(),
+        userId: document.getElementById('cfgUserId').value.trim()
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+      fetchOverview();
+    }
+
+    function showFeedback(elId, type, msg) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.className = `feedback ${type}`;
+      el.textContent = msg;
+    }
+
+    function setSyncStatus(ok, label) {
+      const badge = document.getElementById('syncBadge');
+      if (!badge) return;
+      badge.className = ok ? 'sync-badge' : 'sync-badge err';
+      badge.textContent = label || (ok ? '● متصل بالمزامنة الحية' : '● تعذر الاتصال بالخادم');
+    }
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll('.section').forEach((s) => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      const sec = document.getElementById(`sec-${tabName}`);
+      if (sec) sec.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    async function apiRequest(path, method = 'GET', body = null) {
+      const base = getBaseApiUrl();
+      if (!base) throw new Error('رابط API غير محدد.');
+      const opts = {
+        method,
+        headers: { 'Content-Type': 'application/json' }
+      };
+      if (body !== null) opts.body = JSON.stringify(body);
+
+      const res = await fetch(`${base}${path}`, opts);
+      let data = {};
+      try {
+        data = await res.json();
+      } catch {
+        throw new Error(`استجابة غير صالحة من الخادم (${res.status})`);
+      }
+      if (!res.ok || data.ok === false) {
+        throw new Error(data.error || data.detail || `فشل الطلب (${res.status})`);
+      }
+      return data;
+    }
+
+    function renderOverview(data) {
+      const roster = Array.isArray(data.roster) ? data.roster : [];
+      document.getElementById('stOnline').textContent = roster.filter((r) => r.status === 'online').length;
+      document.getElementById('stBusy').textContent = roster.filter((r) => r.status === 'busy').length;
+      document.getElementById('stOffline').textContent = roster.filter((r) => r.status === 'offline').length;
+
+      document.getElementById('rosterList').innerHTML = roster.length
+        ? roster.map((r) => `<div class="list-item"><strong>${r.displayName || r.userId}</strong> — الحالة: <span>${r.status}</span> <span class="muted">(${r.roleName || 'إداري'})</span></div>`).join('')
+        : '<div class="list-item muted">لا توجد سجلات خدمة بعد.</div>';
+
+      const shifts = Array.isArray(data.shifts) ? data.shifts : [];
+      document.getElementById('shiftsList').innerHTML = shifts.length
+        ? shifts.map((s) => `<div class="list-item"><strong>${s.name}</strong> — <code>${s.startTime} - ${s.endTime}</code></div>`).join('')
+        : '<div class="list-item muted">لا توجد شفتات مجدولة حالياً.</div>';
+
+      const vacations = Array.isArray(data.vacations) ? data.vacations : [];
+      document.getElementById('vacList').innerHTML = vacations.length
+        ? vacations.map((v) => `<div class="list-item"><strong>${v.userName}</strong> (${v.days} أيام) — <span>${v.status}</span><div class="muted">${v.reason}</div></div>`).join('')
+        : '';
+
+      const reports = Array.isArray(data.reports) ? data.reports : [];
+      document.getElementById('repList').innerHTML = reports.length
+        ? reports.map((r) => `<div class="list-item"><strong>${r.title}</strong> — بواسطة ${r.authorName} <span class="muted">(${r.status})</span><div class="muted">${r.details}</div></div>`).join('')
+        : '';
+
+      const tasks = Array.isArray(data.tasks) ? data.tasks : [];
+      document.getElementById('tasksList').innerHTML = tasks.length
+        ? tasks.map((t) => `<div class="list-item">${t.completed ? '✅' : '⬜'} <strong>${t.title}</strong> <span class="muted">(${t.category || 'مهمة'})</span></div>`).join('')
+        : '<div class="list-item muted">لا توجد مهام مسجلة حالياً.</div>';
+    }
+
+    async function fetchOverview() {
+      try {
+        const guildId = getGuildId();
+        const data = await apiRequest(`/overview/${encodeURIComponent(guildId)}`);
+        renderOverview(data);
+        setSyncStatus(true, '● متصل بالمزامنة الحية');
+      } catch (err) {
+        setSyncStatus(false, `● تعذر المزامنة: ${err.message}`);
+      }
+    }
+
+    async function updateDuty(status) {
+      try {
+        const { userId, userName } = getUserIdentity();
+        const guildId = getGuildId();
+        const shiftNote = document.getElementById('dutyNote').value.trim();
+        const data = await apiRequest('/duty', 'POST', {
+          guildId,
+          userId,
+          userName,
+          status,
+          shiftNote
         });
-        if (!res.ok) {
-            localStorage.removeItem("rt_discord_token");
-            return;
-        }
-        const u = await res.json();
-        const avatarUrl = u.avatar
-            ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=128`
-            : `https://cdn.discordapp.com/embed/avatars/${Number(u.id) % 5}.png`;
-        currentUser = {
-            id: u.id,
-            username: u.username,
-            displayName: u.global_name || u.username,
-            avatar: avatarUrl
-        };
-        document.getElementById("loginBtn").style.display = "none";
-        document.getElementById("userProfilePill").style.display = "flex";
-        document.getElementById("userAvatarImg").src = avatarUrl;
-        document.getElementById("userDisplayName").textContent = currentUser.displayName;
-
-        await loadPermissions();
-        await loadPoints();
-        renderAllViews();
-    } catch {}
-}
-
-function setBoxMessage(el, ok, msg) {
-    if (!el) return;
-    el.className = `alert-box ${ok ? "alert-ok" : "alert-err"}`;
-    el.textContent = msg;
-}
-
-function switchTab(evt, panelId) {
-    document.querySelectorAll(".tab-panel").forEach((el) => el.classList.remove("active"));
-    document.querySelectorAll(".nav-tabs button").forEach((btn) => btn.classList.remove("active"));
-    const target = document.getElementById(panelId);
-    if (target) target.classList.add("active");
-    if (evt && evt.currentTarget) evt.currentTarget.classList.add("active");
-}
-
-function formatDurationLive(totalSec) {
-    const s = Math.max(0, Math.floor(Number(totalSec || 0)));
-    const h = Math.floor(s / 3600);
-    const m = Math.floor((s % 3600) / 60);
-    const sec = s % 60;
-    return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
-}
-
-function getLiveSecondsForItem(item) {
-    const base = Number(item.totalSeconds || 0);
-    if (item.status === "online" && item.sessionStartedAt) {
-        return base + Math.max(0, Math.floor((Date.now() - Number(item.sessionStartedAt)) / 1000));
+        renderOverview(data);
+        showFeedback('dutyFeedback', 'ok', `تم تحديث الحالة إلى (${data.entry?.status || status}) بنجاح.`);
+      } catch (err) {
+        showFeedback('dutyFeedback', 'err', `تعذر تحديث الحالة: ${err.message}`);
+      }
     }
-    return base;
-}
 
-async function loadPermissions() {
-    if (!currentUser || !currentUser.id) return;
-    try {
-        const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/permissions/${encodeURIComponent(AUTO_CONFIG.guildId)}/${encodeURIComponent(currentUser.id)}`);
-        const data = await res.json().catch(() => ({}));
-        if (res.ok && data.ok && data.permissions) {
-            userPerms = data.permissions;
-            document.getElementById("userRoleBadge").textContent = userPerms.roleName || "Rick Town Staff";
-            renderAllViews();
-        }
-    } catch {}
-}
-
-async function loadPoints() {
-    if (!currentUser || !currentUser.id) return;
-    try {
-        const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/points/${encodeURIComponent(AUTO_CONFIG.guildId)}/${encodeURIComponent(currentUser.id)}`);
-        const data = await res.json().catch(() => ({}));
-        if (res.ok && data.ok) {
-            currentTotalPoints = Number(data.points || 0);
-            renderAllViews();
-        }
-    } catch {}
-}
-
-async function loadOverview() {
-    try {
-        const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/overview/${encodeURIComponent(AUTO_CONFIG.guildId)}`);
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.ok) return;
-        latestRoster = Array.isArray(data.roster) ? data.roster : [];
-        latestVacations = Array.isArray(data.vacations) ? data.vacations : [];
-        latestReports = Array.isArray(data.reports) ? data.reports : [];
-        latestComplaints = Array.isArray(data.complaints) ? data.complaints : [];
-        latestTasks = Array.isArray(data.tasks) ? data.tasks : [];
-        latestShifts = Array.isArray(data.shifts) ? data.shifts : [];
-        latestAppeals = Array.isArray(data.appeals) ? data.appeals : [];
-        latestActivityLog = Array.isArray(data.activityLog) ? data.activityLog : [];
-        latestArchives = Array.isArray(data.archives) ? data.archives : [];
-        if (data.channels && data.channels.shiftsChannelId && !document.getElementById("shiftChannelInput").value) {
-            document.getElementById("shiftChannelInput").value = data.channels.shiftsChannelId;
-        }
-        renderAllViews();
-    } catch {}
-}
-
-function parseHHMMUI(val) {
-    const m = String(val || "").trim().match(/^(\d{1,2}):(\d{2})$/);
-    if (!m) return null;
-    const h = Number(m[1]);
-    const min = Number(m[2]);
-    if (h < 0 || h > 23 || min < 0 || min > 59) return null;
-    return h * 60 + min;
-}
-
-function isShiftActiveUI(shift) {
-    const start = parseHHMMUI(shift.startTime);
-    const end = parseHHMMUI(shift.endTime);
-    if (start === null || end === null) return false;
-    const now = new Date();
-    const dayKey = JS_DAY_KEYS_UI[now.getDay()];
-    if (shift.dayKey && shift.dayKey !== "all" && shift.dayKey !== dayKey) return false;
-    const nowMin = now.getHours() * 60 + now.getMinutes();
-    return start <= end ? (nowMin >= start && nowMin < end) : (nowMin >= start || nowMin < end);
-}
-
-function renderRosterAndActivity() {
-    document.getElementById("statOnline").textContent = String(latestRoster.filter((r) => r.status === "online").length);
-    document.getElementById("statBusy").textContent = String(latestRoster.filter((r) => r.status === "busy").length);
-    document.getElementById("statOffline").textContent = String(latestRoster.filter((r) => r.status === "offline").length);
-    document.getElementById("statActiveShifts").textContent = String(latestShifts.filter((s) => isShiftActiveUI(s)).length);
-
-    document.getElementById("rosterTableBody").innerHTML = latestRoster.length
-        ? latestRoster.map((r) => {
-            const badge = r.status === "online"
-                ? `<span class="badge badge-online">🟢 متواجد</span>`
-                : (r.status === "busy" ? `<span class="badge badge-busy">🟡 مشغول</span>` : `<span class="badge badge-offline">🔴 خروج</span>`);
-            return `<tr>
-                <td><strong>${r.displayName || r.userId}</strong></td>
-                <td>${r.roleName || "إداري"}</td>
-                <td>${badge}</td>
-                <td><code class="ltr" style="font-size:13.5px; font-weight:800;">${formatDurationLive(getLiveSecondsForItem(r))}</code></td>
-            </tr>`;
-        }).join("")
-        : `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">لا توجد بيانات مسجلة في القائمة حالياً.</td></tr>`;
-
-    document.getElementById("activityLogList").innerHTML = latestActivityLog.length
-        ? latestActivityLog.slice(0, 15).map((item) => `<div class="feed-item">${item.text}</div>`).join("")
-        : `<div class="feed-item" style="color:var(--text-muted);">لا توجد أنشطة مسجلة بعد.</div>`;
-}
-
-function renderShiftsView() {
-    const isSup = Boolean(userPerms.isSupervisor);
-    document.getElementById("shiftsSupervisorCard").style.display = isSup ? "block" : "none";
-    document.getElementById("shiftsManageTableCard").style.display = isSup ? "block" : "none";
-
-    document.getElementById("shiftsPublicBody").innerHTML = latestShifts.length
-        ? latestShifts.map((s) => {
-            const active = isShiftActiveUI(s);
-            const membersArr = Array.isArray(s.members) ? s.members : [];
-            const onlineAssigned = membersArr.filter((m) => {
-                const r = latestRoster.find((x) => String(x.userId) === String(m.id));
-                return r && r.status === "online";
-            }).length;
-            const membersText = membersArr.length ? membersArr.map((m) => m.name || m.id).join("، ") : "غير محدد";
-            return `<tr>
-                <td><strong>${s.name}</strong></td>
-                <td>${SHIFT_DAY_AR[s.dayKey] || "كل يوم"} • <code class="ltr">${s.startTime} - ${s.endTime}</code></td>
-                <td>${membersText}<br><small style="color:var(--text-muted);">الالتزام: ${onlineAssigned}/${membersArr.length} متواجد</small></td>
-                <td>${active ? '<span class="badge badge-online">🟢 نشط الآن</span>' : '<span class="badge badge-pending">⚪ مجدول</span>'}</td>
-            </tr>`;
-        }).join("")
-        : `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">لا توجد شفتات مجدولة حالياً.</td></tr>`;
-
-    document.getElementById("shiftsManageBody").innerHTML = latestShifts.length
-        ? latestShifts.map((s) => `<tr>
-            <td>${s.name}</td>
-            <td class="ltr">${s.startTime} - ${s.endTime}</td>
-            <td>${(s.members || []).map((m) => m.name || m.id).join("، ") || "-"}</td>
-            <td><button type="button" class="btn-sm-red" onclick="removeShiftSchedule('${s.id}')">حذف</button></td>
-        </tr>`).join("")
-        : `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">لا توجد شفتات.</td></tr>`;
-}
-
-function isVacationExpired(vac) {
-    if (!vac || vac.status !== "approved") return false;
-    const days = Math.max(1, Number(vac.days || 1));
-    const start = Number(vac.createdAt || 0);
-    return start > 0 && Date.now() >= start + (days * 86400000);
-}
-
-function getVacationOverlapText(vac) {
-    const otherVac = latestVacations.filter(
-        (v) => v.id !== vac.id && String(v.userId) !== String(vac.userId) && (v.status === "approved" || v.status === "pending")
-    );
-    const sharedShifts = latestShifts.filter(
-        (s) => Array.isArray(s.members) && s.members.some((m) => String(m.id) === String(vac.userId))
-    );
-    const notes = [];
-    if (otherVac.length) notes.push(`${otherVac.length} إجازة أخرى`);
-    if (sharedShifts.length) notes.push(`شفت: ${sharedShifts.map((s) => s.name).join("، ")}`);
-    return notes.length ? `<div style="margin-top:4px; color:var(--warning); font-size:12px;">⚠️ تعارض: ${notes.join(" • ")}</div>` : "";
-}
-
-function renderVacationsAndReports() {
-    document.getElementById("vacationsPublicBody").innerHTML = latestVacations.length
-        ? latestVacations.map((v) => `<tr>
-            <td><strong>${v.userName || v.userId}</strong><br><small class="ltr" style="color:var(--text-muted);">${v.id}</small></td>
-            <td>${v.days} أيام — ${v.reason}</td>
-            <td><span class="badge ${v.status === 'approved' ? 'badge-online' : (v.status === 'rejected' ? 'badge-offline' : 'badge-pending')}">${v.status}</span></td>
-        </tr>`).join("")
-        : `<tr><td colspan="3" style="text-align:center; color:var(--text-muted);">لا توجد إجازات مسجلة.</td></tr>`;
-
-    const rSearch = String(document.getElementById("reportsSearchInput")?.value || "").trim().toLowerCase();
-    const filteredReports = rSearch
-        ? latestReports.filter((r) =>
-            String(r.id || "").toLowerCase().includes(rSearch) ||
-            String(r.authorName || "").toLowerCase().includes(rSearch) ||
-            String(r.tier || "").toLowerCase().includes(rSearch) ||
-            String(r.title || "").toLowerCase().includes(rSearch)
-        )
-        : latestReports;
-
-    document.getElementById("reportsPublicBody").innerHTML = filteredReports.length
-        ? filteredReports.map((r) => `<tr>
-            <td><strong>${r.authorName || r.authorId}</strong><br><small class="ltr" style="color:var(--text-muted);">${r.id}</small></td>
-            <td><strong>${r.title}</strong> (${r.tier || "الإدارة العامة"})<br><small style="color:var(--text-muted);">${r.details}</small></td>
-            <td><span class="badge ${r.status === 'approved' ? 'badge-online' : (r.status === 'rejected' ? 'badge-offline' : 'badge-pending')}">${r.status}</span></td>
-        </tr>`).join("")
-        : `<tr><td colspan="3" style="text-align:center; color:var(--text-muted);">لا توجد تقارير مطابقة.</td></tr>`;
-
-    const pendingVac = latestVacations.filter((v) => v.status === "pending");
-    document.getElementById("pendingVacCount").textContent = String(pendingVac.length);
-    document.getElementById("supervisorVacationsBody").innerHTML = pendingVac.length
-        ? pendingVac.map((v) => `<tr>
-            <td><strong>${v.userName || v.userId}</strong><br><small class="ltr">${v.id}</small></td>
-            <td>${v.days} أيام — ${v.reason}${getVacationOverlapText(v)}</td>
-            <td><input type="text" id="vac_note_${v.id}" class="form-control" style="padding:7px 10px; min-width:140px;" placeholder="ملاحظة..."></td>
-            <td style="white-space:nowrap;">
-                <button type="button" class="btn-sm-green" onclick="decideVacation('${v.id}', 'approve')">قبول</button>
-                <button type="button" class="btn-sm-red" onclick="decideVacation('${v.id}', 'reject')">رفض</button>
-            </td>
-        </tr>`).join("")
-        : `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">لا توجد طلبات إجازة معلقة.</td></tr>`;
-
-    const expiredList = latestVacations.filter((v) => isVacationExpired(v));
-    document.getElementById("expiredVacationsBody").innerHTML = expiredList.length
-        ? expiredList.map((v) => `<tr>
-            <td><strong>${v.userName || v.userId}</strong><br><small class="ltr">${v.id}</small></td>
-            <td>${v.days} أيام • ${v.createdAt ? new Date(v.createdAt).toLocaleDateString("ar-SA") : "-"}</td>
-            <td><span class="badge badge-busy">⏰ منتهية المدة</span></td>
-            <td><button type="button" class="btn-sm-green" onclick="completeExpiredVacation('${v.id}')">إنهاء وإرجاع لخروج</button></td>
-        </tr>`).join("")
-        : `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">لا توجد إجازات منتهية المدة حالياً.</td></tr>`;
-
-    const tierFilter = document.getElementById("supReportTierFilter")?.value || "all";
-    const pendingRpt = latestReports.filter((r) => r.status === "pending" && (tierFilter === "all" || r.tier === tierFilter));
-    document.getElementById("pendingRptCount").textContent = String(latestReports.filter((r) => r.status === "pending").length);
-    document.getElementById("supervisorReportsBody").innerHTML = pendingRpt.length
-        ? pendingRpt.map((r) => `<tr>
-            <td><strong>${r.authorName || r.authorId}</strong><br><small class="ltr">${r.id}</small></td>
-            <td>${r.tier || "الإدارة العامة"} — <strong>${r.title}</strong></td>
-            <td><input type="text" id="rpt_note_${r.id}" class="form-control" style="padding:7px 10px; min-width:140px;" placeholder="ملاحظة..."></td>
-            <td style="white-space:nowrap;">
-                <button type="button" class="btn-sm-green" onclick="decideReport('${r.id}', 'approve')">اعتماد</button>
-                <button type="button" class="btn-sm-red" onclick="decideReport('${r.id}', 'reject')">رفض</button>
-            </td>
-        </tr>`).join("")
-        : `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">لا توجد تقارير بانتظار الاعتماد.</td></tr>`;
-
-    const pendingApl = latestAppeals.filter((a) => a.status === "pending");
-    document.getElementById("pendingAplCount").textContent = String(pendingApl.length);
-    document.getElementById("supervisorAppealsBody").innerHTML = pendingApl.length
-        ? pendingApl.map((a) => `<tr>
-            <td><strong>${a.userName || a.userId}</strong><br><small class="ltr">${a.id}</small></td>
-            <td>تحذير: <strong>${a.warningId || "-"}</strong><br><small style="color:var(--text-muted);">${a.appealReason}</small></td>
-            <td><input type="text" id="apl_note_${a.id}" class="form-control" style="padding:7px 10px; min-width:140px;" placeholder="ملاحظة..."></td>
-            <td style="white-space:nowrap;">
-                <button type="button" class="btn-sm-green" onclick="decideAppeal('${a.id}', 'approve')">قبول</button>
-                <button type="button" class="btn-sm-red" onclick="decideAppeal('${a.id}', 'reject')">رفض</button>
-            </td>
-        </tr>`).join("")
-        : `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">لا توجد تظلمات معلقة.</td></tr>`;
-}
-
-function renderTasksPerformanceAndPulse() {
-    document.getElementById("addDailyTaskCard").style.display = userPerms.isSupervisor ? "block" : "none";
-
-    document.getElementById("dailyTasksBody").innerHTML = latestTasks.length
-        ? latestTasks.map((t) => `<tr>
-            <td><strong>${t.title}</strong></td>
-            <td>${t.category || "مناوبة يومية"}</td>
-            <td>${t.completed ? `<span class="badge badge-online">✅ مكتملة (${t.completedBy || ""})</span>` : `<span class="badge badge-pending">⏳ قيد التنفيذ</span>`}</td>
-            <td><button type="button" class="${t.completed ? "btn-sm-red" : "btn-sm-green"}" onclick="toggleDailyTask('${t.id}')">${t.completed ? "إلغاء الإتمام" : "إتمام"}</button></td>
-        </tr>`).join("")
-        : `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">لا توجد مهام يومية.</td></tr>`;
-
-    document.getElementById("performanceReportBody").innerHTML = latestRoster.length
-        ? latestRoster.map((u) => {
-            const approvedCnt = latestReports.filter((r) => String(r.authorId) === String(u.userId) && r.status === "approved").length;
-            const isMe = currentUser && String(u.userId) === String(currentUser.id);
-            return `<tr>
-                <td><strong>${u.displayName || u.userId}</strong></td>
-                <td>${u.roleName || "إداري"}</td>
-                <td><code class="ltr">${formatDurationLive(getLiveSecondsForItem(u))}</code></td>
-                <td><strong style="color:var(--success);">${approvedCnt}</strong></td>
-                <td><strong style="color:#ff6b7b;">${isMe ? currentTotalPoints : "-"}</strong></td>
-            </tr>`;
-        }).join("")
-        : `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">لا توجد بيانات أداء.</td></tr>`;
-
-    const openComplaints = latestComplaints.filter((c) => c.status !== "closed").length;
-    const totalOpen = latestVacations.filter((v) => v.status === "pending").length
-        + latestReports.filter((r) => r.status === "pending").length
-        + latestAppeals.filter((a) => a.status === "pending").length
-        + openComplaints;
-
-    const pulseBadge = document.getElementById("workloadPulseBadge");
-    const pulseText = document.getElementById("workloadPulseText");
-    if (totalOpen >= 8) {
-        pulseBadge.textContent = "ضغط مرتفع";
-        pulseBadge.className = "badge badge-offline";
-    } else if (totalOpen >= 3) {
-        pulseBadge.textContent = "ضغط متوسط";
-        pulseBadge.className = "badge badge-busy";
-    } else {
-        pulseBadge.textContent = "ضغط منخفض";
-        pulseBadge.className = "badge badge-online";
+    async function submitVacation() {
+      try {
+        const { userId, userName } = getUserIdentity();
+        const guildId = getGuildId();
+        const days = Number(document.getElementById('vacDays').value || 1);
+        const reason = document.getElementById('vacReason').value.trim();
+        const data = await apiRequest('/vacations', 'POST', {
+          guildId,
+          userId,
+          userName,
+          days,
+          reason
+        });
+        renderOverview(data);
+        document.getElementById('vacReason').value = '';
+        showFeedback('vacFeedback', 'ok', `تم إرسال طلب الإجازة (${data.request?.id || ''}) بنجاح.`);
+      } catch (err) {
+        showFeedback('vacFeedback', 'err', `تعذر إرسال الطلب: ${err.message}`);
+      }
     }
-    pulseText.textContent = `إجمالي الطلبات المفتوحة حالياً: ${totalOpen}.`;
 
-    const compBox = document.getElementById("weeklyComparisonBox");
-    if (currentUser && currentUser.id) {
-        const me = latestRoster.find((u) => String(u.userId) === String(currentUser.id));
-        const mySec = me ? getLiveSecondsForItem(me) : 0;
-        const prevArch = latestArchives[0];
-        const prevSnap = prevArch && Array.isArray(prevArch.rosterSnapshot)
-            ? prevArch.rosterSnapshot.find((x) => String(x.userId) === String(currentUser.id))
-            : null;
-        if (prevSnap) {
-            const diff = mySec - Number(prevSnap.trackedSeconds || 0);
-            compBox.innerHTML = `مقارنة بالدورة (<strong>${prevArch.name}</strong>): وقتك الحالي <code>${formatDurationLive(mySec)}</code> مقابل <code>${formatDurationLive(prevSnap.trackedSeconds || 0)}</code> (${diff >= 0 ? "+" : "-"}${formatDurationLive(Math.abs(diff))}).`;
-        } else {
-            compBox.innerHTML = `وقت الخدمة الحالي: <code>${formatDurationLive(mySec)}</code> (لا توجد دورة مؤرشفة سابقة للمقارنة).`;
-        }
+    async function submitReport() {
+      try {
+        const { userId, userName } = getUserIdentity();
+        const guildId = getGuildId();
+        const title = document.getElementById('repTitle').value.trim();
+        const details = document.getElementById('repDetails').value.trim();
+        const data = await apiRequest('/reports', 'POST', {
+          guildId,
+          authorId: userId,
+          authorName: userName,
+          title,
+          details
+        });
+        renderOverview(data);
+        document.getElementById('repTitle').value = '';
+        document.getElementById('repDetails').value = '';
+        showFeedback('repFeedback', 'ok', `تم إرسال التقرير (${data.report?.id || ''}) بنجاح.`);
+      } catch (err) {
+        showFeedback('repFeedback', 'err', `تعذر إرسال التقرير: ${err.message}`);
+      }
     }
-}
 
-function renderAllViews() {
-    renderRosterAndActivity();
-    renderShiftsView();
-    renderVacationsAndReports();
-    renderTasksPerformanceAndPulse();
-}
-
-function requireAuth(box) {
-    if (!currentUser || !currentUser.id) {
-        setBoxMessage(box, false, "يرجى تسجيل الدخول بحساب Discord أولاً من الزر أعلى الصفحة.");
-        return false;
-    }
-    return true;
-}
-
-async function setDutyStatus(status) {
-    const box = document.getElementById("dutyAlertBox");
-    if (!requireAuth(box)) return;
-    const shiftNote = document.getElementById("dutyShiftNoteInput").value.trim();
-    const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/duty`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ guildId: AUTO_CONFIG.guildId, userId: currentUser.id, userName: currentUser.displayName, status, shiftNote })
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.ok) return setBoxMessage(box, false, data.error || "تعذر تحديث الحالة.");
-    latestRoster = data.roster || latestRoster;
-    latestActivityLog = data.activityLog || latestActivityLog;
-    renderAllViews();
-    setBoxMessage(box, true, "تم تحديث حالة الخدمة ومزامنة Discord بنجاح.");
-}
-
-async function submitVacation() {
-    const box = document.getElementById("vacAlertBox");
-    if (!requireAuth(box)) return;
-    const days = Number(document.getElementById("vacDaysInput").value || 1);
-    const reason = document.getElementById("vacReasonInput").value.trim();
-    const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/vacations`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ guildId: AUTO_CONFIG.guildId, userId: currentUser.id, userName: currentUser.displayName, days, reason })
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.ok) return setBoxMessage(box, false, data.error || "تعذر إرسال الطلب.");
-    document.getElementById("vacReasonInput").value = "";
-    latestVacations = data.vacations || latestVacations;
-    latestActivityLog = data.activityLog || latestActivityLog;
-    renderAllViews();
-    setBoxMessage(box, true, "تم إرسال طلب الإجازة بنجاح.");
-}
-
-async function decideVacation(requestId, decision) {
-    const box = document.getElementById("supervisorAlertBox");
-    if (!requireAuth(box)) return;
-    const reviewNote = (document.getElementById(`vac_note_${requestId}`)?.value || "").trim();
-    const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/vacations/decide`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ guildId: AUTO_CONFIG.guildId, reviewerId: currentUser.id, requestId, decision, reviewNote })
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.ok) return setBoxMessage(box, false, data.error || "تعذر البت في الإجازة.");
-    latestVacations = data.vacations || latestVacations;
-    latestActivityLog = data.activityLog || latestActivityLog;
-    renderAllViews();
-    setBoxMessage(box, true, "تم تحديث حالة الإجازة.");
-}
-
-async function completeExpiredVacation(requestId) {
-    const box = document.getElementById("supervisorAlertBox");
-    if (!requireAuth(box)) return;
-    const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/vacations/complete`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ guildId: AUTO_CONFIG.guildId, reviewerId: currentUser.id, requestId })
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.ok) return setBoxMessage(box, false, data.error || "تعذر إنهاء الإجازة.");
-    latestVacations = data.vacations || latestVacations;
-    latestRoster = data.roster || latestRoster;
-    latestActivityLog = data.activityLog || latestActivityLog;
-    renderAllViews();
-    setBoxMessage(box, true, "تم إنهاء الإجازة وإرجاع الحالة إلى خروج.");
-}
-
-async function submitReport() {
-    const box = document.getElementById("reportAlertBox");
-    if (!requireAuth(box)) return;
-    const tier = document.getElementById("reportTierSel").value;
-    const title = document.getElementById("reportTitleInput").value.trim();
-    const details = document.getElementById("reportDetailsInput").value.trim();
-    const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/reports`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ guildId: AUTO_CONFIG.guildId, authorId: currentUser.id, authorName: currentUser.displayName, tier, title, details })
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.ok) return setBoxMessage(box, false, data.error || "تعذر إرسال التقرير.");
-    document.getElementById("reportTitleInput").value = "";
-    document.getElementById("reportDetailsInput").value = "";
-    latestReports = data.reports || latestReports;
-    latestActivityLog = data.activityLog || latestActivityLog;
-    renderAllViews();
-    setBoxMessage(box, true, "تم رفع التقرير الإداري بنجاح.");
-}
-
-async function decideReport(reportId, decision) {
-    const box = document.getElementById("supervisorAlertBox");
-    if (!requireAuth(box)) return;
-    const reviewNote = (document.getElementById(`rpt_note_${reportId}`)?.value || "").trim();
-    const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/reports/decide`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ guildId: AUTO_CONFIG.guildId, reviewerId: currentUser.id, reportId, decision, reviewNote })
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.ok) return setBoxMessage(box, false, data.error || "تعذر البت في التقرير.");
-    latestReports = data.reports || latestReports;
-    latestActivityLog = data.activityLog || latestActivityLog;
-    renderAllViews();
-    setBoxMessage(box, true, "تم تحديث حالة التقرير.");
-}
-
-async function decideAppeal(appealId, decision) {
-    const box = document.getElementById("supervisorAlertBox");
-    if (!requireAuth(box)) return;
-    const reviewNote = (document.getElementById(`apl_note_${appealId}`)?.value || "").trim();
-    const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/appeals/decide`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ guildId: AUTO_CONFIG.guildId, reviewerId: currentUser.id, appealId, decision, reviewNote })
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.ok) return setBoxMessage(box, false, data.error || "تعذر البت في التظلم.");
-    latestAppeals = data.appeals || latestAppeals;
-    latestActivityLog = data.activityLog || latestActivityLog;
-    renderAllViews();
-    setBoxMessage(box, true, "تم تحديث حالة التظلم.");
-}
-
-async function addDailyTask() {
-    const box = document.getElementById("taskAlertBox");
-    if (!requireAuth(box)) return;
-    const title = document.getElementById("taskTitleInput").value.trim();
-    const category = document.getElementById("taskCategoryInput").value.trim();
-    const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/tasks/add`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ guildId: AUTO_CONFIG.guildId, actorId: currentUser.id, title, category })
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.ok) return setBoxMessage(box, false, data.error || "تعذر إضافة المهمة.");
-    document.getElementById("taskTitleInput").value = "";
-    latestTasks = data.tasks || latestTasks;
-    latestActivityLog = data.activityLog || latestActivityLog;
-    renderAllViews();
-    setBoxMessage(box, true, "تمت إضافة المهمة اليومية.");
-}
-
-async function toggleDailyTask(taskId) {
-    if (!currentUser || !currentUser.id) return;
-    const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/tasks/toggle`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ guildId: AUTO_CONFIG.guildId, userId: currentUser.id, userName: currentUser.displayName, taskId })
-    });
-    const data = await res.json().catch(() => ({}));
-    if (res.ok && data.ok) {
-        latestTasks = data.tasks || latestTasks;
-        latestActivityLog = data.activityLog || latestActivityLog;
-        renderAllViews();
-    }
-}
-
-async function addShiftSchedule() {
-    const box = document.getElementById("shiftAlertBox");
-    if (!requireAuth(box)) return;
-    const name = document.getElementById("shiftNameInput").value.trim();
-    const dayKey = document.getElementById("shiftDaySel").value;
-    const startTime = document.getElementById("shiftStartInput").value.trim();
-    const endTime = document.getElementById("shiftEndInput").value.trim();
-    const memberIds = document.getElementById("shiftMembersInput").value.trim();
-    const channelId = document.getElementById("shiftChannelInput").value.trim();
-
-    const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/shifts/add`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ guildId: AUTO_CONFIG.guildId, actorId: currentUser.id, name, dayKey, startTime, endTime, memberIds, channelId })
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.ok) return setBoxMessage(box, false, data.error || "تعذر إضافة الشفت.");
-    document.getElementById("shiftNameInput").value = "";
-    document.getElementById("shiftMembersInput").value = "";
-    latestShifts = data.shifts || latestShifts;
-    latestActivityLog = data.activityLog || latestActivityLog;
-    renderAllViews();
-    setBoxMessage(box, true, "تمت إضافة الشفت وتحديث جدول Discord.");
-}
-
-async function removeShiftSchedule(shiftId) {
-    const box = document.getElementById("shiftAlertBox");
-    if (!requireAuth(box)) return;
-    const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/shifts/remove`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ guildId: AUTO_CONFIG.guildId, actorId: currentUser.id, shiftId })
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.ok) return setBoxMessage(box, false, data.error || "تعذر حذف الشفت.");
-    latestShifts = data.shifts || latestShifts;
-    latestActivityLog = data.activityLog || latestActivityLog;
-    renderAllViews();
-    setBoxMessage(box, true, "تم حذف الشفت.");
-}
-
-async function pinShiftsChannel() {
-    const box = document.getElementById("shiftAlertBox");
-    if (!requireAuth(box)) return;
-    const channelId = document.getElementById("shiftChannelInput").value.trim();
-    const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/shifts/pin`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ guildId: AUTO_CONFIG.guildId, actorId: currentUser.id, channelId })
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.ok) return setBoxMessage(box, false, data.error || "تعذر تثبيت الجدول.");
-    setBoxMessage(box, true, "تم تثبيت جدول الشفتات في الشات؛ سيتحدث كل ثانيتين تلقائياً.");
-}
-
-async function loadSystemHealth() {
-    const box = document.getElementById("systemHealthBox");
-    const res = await fetch(`${AUTO_CONFIG.apiUrl}/api/admin/health/${encodeURIComponent(AUTO_CONFIG.guildId)}`);
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.ok) return (box.textContent = "تعذر جلب حالة النظام.");
-    const chTxt = (data.channels || []).map((c) => `${c.label}: ${c.ok ? "✅" : "❌"} (${c.statusText})`).join(" • ");
-    box.innerHTML = `<div>السيرفر: <strong>${data.guildConnected ? "✅ متصل" : "❌ غير متصل"}</strong> • إدارة الرتب: <strong>${data.canManageRoles ? "✅ متاحة" : "⚠️ غير متاحة"}</strong></div><div style="margin-top:6px; color:var(--text-muted);">${chTxt}</div>`;
-}
-
-setInterval(() => renderRosterAndActivity(), 1000);
-setInterval(() => loadOverview(), 8000);
-
-initDiscordAuth();
-loadOverview();
-</script>
+    applyCfgToInputs();
+    fetchOverview();
+    setInterval(fetchOverview, 5000);
+  </script>
 </body>
 </html>
