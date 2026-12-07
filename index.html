@@ -14,11 +14,11 @@
       --text: #f4f6fb;
       --muted: #98a2b8;
       --red: #e11d38;
-      --red-hover: #c8142d;
       --green: #16a34a;
       --amber: #f59e0b;
       --danger: #dc2626;
       --blue: #2563eb;
+      --purple: #7c3aed;
     }
 
     * {
@@ -119,7 +119,6 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .tab-btn.active {
@@ -250,6 +249,7 @@
     .btn-red { background: var(--danger); }
     .btn-accent { background: var(--red); }
     .btn-blue { background: var(--blue); }
+    .btn-purple { background: var(--purple); }
 
     .msg-box {
       margin-top: 10px;
@@ -330,6 +330,14 @@
       font-weight: 700;
       background: var(--panel-3);
     }
+
+    .id-badge-preview {
+      background: linear-gradient(135deg, #1b1120 0%, #111625 65%, #1d0c14 100%);
+      border: 1px solid rgba(225, 29, 56, 0.4);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 12px;
+    }
   </style>
 </head>
 <body>
@@ -366,7 +374,7 @@
       <div class="user-avatar">MR</div>
     </div>
 
-    <!-- تسجيل الخدمة -->
+    <!-- تسجيل الخدمة + البطاقة الإدارية -->
     <section id="sec-duty" class="section active">
       <div class="box">
         <label for="shiftNote">ملاحظة المناوبة (اختياري):</label>
@@ -377,6 +385,23 @@
           <button class="btn btn-red" onclick="updateDutyStatus('offline')">🔴 تسجيل خروج</button>
         </div>
         <div id="dutyMsg" class="msg-box"></div>
+      </div>
+
+      <div class="box">
+        <h3 class="box-title">البطاقة الإدارية</h3>
+        <div class="id-badge-preview">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+            <div>
+              <div style="font-size:16px;font-weight:900" id="cardStaffName">Mr Red</div>
+              <div class="muted" id="cardStaffRole">Rick Town Staff</div>
+            </div>
+            <span class="badge" id="cardStaffStatus">🔴 خروج</span>
+          </div>
+          <div class="muted" style="margin-top:8px" id="cardStaffMeta">إجمالي الخدمة: 00:00:00 • Rick Town</div>
+        </div>
+        <div class="row-actions">
+          <button class="btn btn-purple btn-sm" onclick="downloadStaffCardImage()">🖼️ حفظ البطاقة الإدارية كصورة</button>
+        </div>
       </div>
     </section>
 
@@ -488,7 +513,7 @@
   </div>
 
   <script>
-    // إعدادات ثابتة ومخفية داخل الكود
+    // إعدادات مخفية وثابتة داخل الكود
     const API_BASE = 'https://qq833lncov.apps.bot-hosting.cloud/api/admin';
     const GUILD_ID = '1411690319912898722';
     const STAFF_STORAGE_KEY = 'rt_staff_session_v1';
@@ -514,15 +539,42 @@
       }
     }
 
-    function renderStaffHeader() {
+    function formatSec(totalSec) {
+      const sec = Math.max(0, Math.floor(Number(totalSec || 0)));
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function getMyRosterEntry() {
       const st = getStaffSession();
+      return (currentState.roster || []).find(
+        (r) => String(r.userId) === String(st.userId) || String(r.displayName) === String(st.userName)
+      ) || null;
+    }
+
+    function renderStaffCard() {
+      const st = getStaffSession();
+      const entry = getMyRosterEntry();
+      const status = entry?.status || 'offline';
+      const totalSec = Number(entry?.totalSeconds || 0) + (
+        entry?.status === 'online' && entry?.sessionStartedAt
+          ? Math.max(0, Math.floor((Date.now() - Number(entry.sessionStartedAt)) / 1000))
+          : 0
+      );
+
       document.getElementById('activeUserName').textContent = st.userName;
-      document.getElementById('activeUserRole').textContent = st.roleName;
+      document.getElementById('activeUserRole').textContent = entry?.roleName || st.roleName;
+      document.getElementById('cardStaffName').textContent = st.userName;
+      document.getElementById('cardStaffRole').textContent = entry?.roleName || st.roleName;
+      document.getElementById('cardStaffStatus').textContent = statusArabic(status);
+      document.getElementById('cardStaffMeta').textContent = `إجمالي الخدمة: ${formatSec(totalSec)} • Rick Town`;
     }
 
     function logoutStaff() {
       localStorage.removeItem(STAFF_STORAGE_KEY);
-      renderStaffHeader();
+      renderStaffCard();
       showMsg('dutyMsg', 'ok', 'تم تسجيل الخروج من الجلسة.');
     }
 
@@ -566,6 +618,149 @@
       return '🔴 خروج';
     }
 
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 6) {
+      const words = String(text || '').split(/\s+/);
+      let line = '';
+      let lineCount = 0;
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line ? `${line} ${words[i]}` : words[i];
+        if (ctx.measureText(testLine).width > maxWidth && line) {
+          ctx.fillText(line, x, y);
+          y += lineHeight;
+          line = words[i];
+          lineCount++;
+          if (lineCount >= maxLines) return y;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line && lineCount < maxLines) {
+        ctx.fillText(line, x, y);
+        y += lineHeight;
+      }
+      return y;
+    }
+
+    function downloadStaffCardImage() {
+      const st = getStaffSession();
+      const entry = getMyRosterEntry();
+      const status = entry?.status || 'offline';
+      const role = entry?.roleName || st.roleName;
+      const totalSec = Number(entry?.totalSeconds || 0) + (
+        entry?.status === 'online' && entry?.sessionStartedAt
+          ? Math.max(0, Math.floor((Date.now() - Number(entry.sessionStartedAt)) / 1000))
+          : 0
+      );
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 920;
+      canvas.height = 500;
+      const ctx = canvas.getContext('2d');
+      ctx.direction = 'rtl';
+
+      const bgGrad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      bgGrad.addColorStop(0, '#190c14');
+      bgGrad.addColorStop(0.55, '#0d111b');
+      bgGrad.addColorStop(1, '#121829');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = 'rgba(225, 29, 56, 0.55)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
+
+      ctx.fillStyle = '#e11d38';
+      ctx.fillRect(850, 56, 68, 68);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 28px Tahoma, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('RT', 816, 100);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 34px Tahoma, sans-serif';
+      ctx.fillText('Rick Town — البطاقة الإدارية', 760, 92);
+
+      ctx.fillStyle = '#98a2b8';
+      ctx.font = '18px Tahoma, sans-serif';
+      ctx.fillText('البوابة الإدارية الذكية • اعتماد رسمي للكادر', 760, 124);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.04)';
+      ctx.fillRect(54, 165, canvas.width - 108, 255);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 30px Tahoma, sans-serif';
+      ctx.fillText(`الاسم: ${st.userName}`, 830, 222);
+
+      ctx.fillStyle = '#ff6b81';
+      ctx.font = 'bold 22px Tahoma, sans-serif';
+      ctx.fillText(`الرتبة: ${role}`, 830, 268);
+
+      ctx.fillStyle = '#f4f6fb';
+      ctx.font = '22px Tahoma, sans-serif';
+      ctx.fillText(`الحالة الحالية: ${statusArabic(status)}`, 830, 314);
+      ctx.fillText(`إجمالي وقت الخدمة: ${formatSec(totalSec)}`, 830, 358);
+
+      ctx.fillStyle = '#98a2b8';
+      ctx.font = '17px Tahoma, sans-serif';
+      ctx.fillText(`تاريخ الإصدار: ${new Date().toLocaleString('ar-SA')}`, 830, 398);
+
+      const link = document.createElement('a');
+      link.download = `RickTown-ID-${st.userName.replace(/\s+/g, '_')}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function downloadReportImage(reportId) {
+      const rpt = (currentState.reports || []).find((x) => x.id === reportId);
+      if (!rpt) return;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 940;
+      canvas.height = 560;
+      const ctx = canvas.getContext('2d');
+      ctx.direction = 'rtl';
+
+      ctx.fillStyle = '#0c101a';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#e11d38';
+      ctx.fillRect(0, 0, canvas.width, 12);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(20, 26, canvas.width - 40, canvas.height - 46);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 32px Tahoma, sans-serif';
+      ctx.fillText(`تقرير إداري — ${rpt.id}`, 890, 84);
+
+      ctx.fillStyle = '#98a2b8';
+      ctx.font = '18px Tahoma, sans-serif';
+      ctx.fillText(`معد التقرير: ${rpt.authorName || rpt.authorId} | الحالة: ${rpt.status}`, 890, 124);
+
+      ctx.fillStyle = '#ff6b81';
+      ctx.font = 'bold 24px Tahoma, sans-serif';
+      ctx.fillText(`العنوان: ${rpt.title}`, 890, 178);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.04)';
+      ctx.fillRect(48, 205, canvas.width - 96, 265);
+
+      ctx.fillStyle = '#f4f6fb';
+      ctx.font = '20px Tahoma, sans-serif';
+      wrapCanvasText(ctx, `التفاصيل: ${rpt.details}`, 866, 248, canvas.width - 140, 32, 7);
+
+      ctx.fillStyle = '#98a2b8';
+      ctx.font = '16px Tahoma, sans-serif';
+      ctx.fillText(`Rick Town Admin Portal • ${new Date(rpt.createdAt || Date.now()).toLocaleString('ar-SA')}`, 890, 504);
+
+      const link = document.createElement('a');
+      link.download = `${rpt.id}-Report.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
     function renderPortal(data) {
       currentState = {
         roster: Array.isArray(data.roster) ? data.roster : currentState.roster,
@@ -576,6 +771,8 @@
         activityLog: Array.isArray(data.activityLog) ? data.activityLog : currentState.activityLog
       };
 
+      renderStaffCard();
+
       const roster = currentState.roster;
       document.getElementById('cntOnline').textContent = roster.filter((r) => r.status === 'online').length;
       document.getElementById('cntBusy').textContent = roster.filter((r) => r.status === 'busy').length;
@@ -585,7 +782,7 @@
         ? roster.map((r) => `
             <div class="card-item">
               <strong>${r.displayName || r.userId}</strong> — <span class="badge">${statusArabic(r.status)}</span>
-              <div class="muted">${r.roleName || 'إداري'}</div>
+              <div class="muted">${r.roleName || 'إداري'} • الوقت: ${formatSec(r.totalSeconds)}</div>
             </div>
           `).join('')
         : '<div class="muted">لا يوجد إداريون مسجلون في القائمة حالياً.</div>';
@@ -638,6 +835,9 @@
             <div class="card-item">
               <strong>${r.title}</strong> — ${r.authorName} <span class="badge">${r.status}</span>
               <div class="muted">${r.details}</div>
+              <div class="row-actions">
+                <button class="btn btn-purple btn-sm" onclick="downloadReportImage('${r.id}')">🖼️ حفظ التقرير كصورة</button>
+              </div>
             </div>
           `).join('')
         : '';
@@ -650,6 +850,7 @@
               <div class="row-actions">
                 <button class="btn btn-green btn-sm" onclick="decideReport('${r.id}', 'approve')">اعتماد</button>
                 <button class="btn btn-red btn-sm" onclick="decideReport('${r.id}', 'reject')">رفض</button>
+                <button class="btn btn-purple btn-sm" onclick="downloadReportImage('${r.id}')">🖼️ صورة</button>
               </div>
             </div>
           `).join('')
@@ -740,7 +941,7 @@
         renderPortal(data);
         document.getElementById('repTitle').value = '';
         document.getElementById('repDetails').value = '';
-        showMsg('repMsg', 'ok', `تم إرسال التقرير (${data.report?.id || ''}).`);
+        showMsg('repMsg', 'ok', `تم إرسال التقرير (${data.report?.id || ''}) بنجاح.`);
       } catch (err) {
         showMsg('repMsg', 'err', `تعذر إرسال التقرير: ${err.message}`);
       }
@@ -900,7 +1101,7 @@
       }
     }
 
-    renderStaffHeader();
+    renderStaffCard();
     syncOverview();
     setInterval(syncOverview, 4000);
   </script>
