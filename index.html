@@ -6,437 +6,488 @@
   <title>Rick Town — البوابة الإدارية الذكية</title>
   <style>
     :root {
-      --bg: #090b10;
-      --panel: #111520;
-      --panel-2: #171c2b;
+      --bg: #07090e;
+      --card: #10141f;
+      --card-2: #161b29;
       --border: rgba(255, 255, 255, 0.08);
-      --text: #f3f5fa;
-      --muted: #9aa3b8;
-      --accent: #ff1e38;
-      --accent-soft: rgba(255, 30, 56, 0.16);
-      --ok: #10b981;
-      --warn: #f59e0b;
-      --err: #ef4444;
+      --text: #f5f7fc;
+      --muted: #98a2b8;
+      --red: #e11d38;
+      --red-dark: #5a1320;
+      --green: #16a34a;
+      --amber: #f59e0b;
+      --danger: #dc2626;
     }
 
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
     body {
       margin: 0;
-      background: radial-gradient(circle at top, #1a1020 0%, var(--bg) 55%);
+      background: var(--bg);
       color: var(--text);
+      padding: 14px;
       min-height: 100vh;
-      padding: 16px;
     }
 
-    .container { max-width: 1020px; margin: 0 auto; }
+    .wrap { max-width: 780px; margin: 0 auto; }
 
-    .topbar {
+    .header-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 18px;
-      margin-bottom: 14px;
     }
-
     .brand { display: flex; align-items: center; gap: 12px; }
-    .logo {
-      width: 42px; height: 42px; border-radius: 12px;
-      background: var(--accent); color: #fff; font-weight: 800;
+    .rt-badge {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--red); color: #fff; font-weight: 800;
       display: grid; place-items: center; font-size: 18px;
     }
-    .brand h1 { margin: 0; font-size: 18px; }
-    .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .header-box h1 { margin: 0; font-size: 18px; }
+    .header-box p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
 
-    .user-box {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-      background: var(--panel-2); padding: 8px 12px; border-radius: 12px; border: 1px solid var(--border);
+    .nav-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
-    .user-box input {
-      background: #0c0f17; color: var(--text); border: 1px solid var(--border);
-      border-radius: 8px; padding: 6px 10px; font-size: 13px; width: 150px;
+    .nav-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
     }
 
-    .tabs {
-      display: flex; flex-wrap: wrap; gap: 8px;
-      background: var(--panel); border: 1px solid var(--border);
-      border-radius: 16px; padding: 10px; margin-bottom: 14px;
+    .profile-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
-    .tab-btn {
-      background: transparent; color: var(--muted); border: 1px solid transparent;
-      padding: 10px 14px; border-radius: 11px; cursor: pointer; font-weight: 600; font-size: 13px;
+    .profile-left { display: flex; align-items: center; gap: 10px; }
+    .logout-btn {
+      background: rgba(225, 29, 56, 0.16);
+      color: #ff6b81;
+      border: 1px solid rgba(225, 29, 56, 0.35);
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .tab-btn.active { background: var(--accent); color: #fff; }
+    .avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: #1d2336; border: 1px solid var(--border);
+      display: grid; place-items: center; font-weight: 800; font-size: 13px;
+    }
 
-    .card {
-      background: var(--panel); border: 1px solid var(--border);
-      border-radius: 16px; padding: 18px; margin-bottom: 14px;
+    .panel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
     }
-    .hero {
-      background: linear-gradient(135deg, rgba(255, 30, 56, 0.16), rgba(17, 21, 32, 0.95));
-      border: 1px solid rgba(255, 30, 56, 0.3);
-    }
-    .sync-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(16, 185, 129, 0.14); color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-top: 10px;
-    }
-    .sync-badge.err { background: rgba(239, 68, 68, 0.15); color: #f87171; border-color: rgba(239, 68, 68, 0.35); }
 
     .section { display: none; }
     .section.active { display: block; }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .stat { background: var(--panel-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
-    .stat span { color: var(--muted); font-size: 12px; }
-    .stat strong { display: block; font-size: 20px; margin-top: 6px; }
-
-    .duty-actions { display: grid; gap: 10px; margin-top: 12px; }
-    .btn {
-      border: 0; border-radius: 12px; padding: 12px 16px; font-weight: 700;
-      font-size: 14px; cursor: pointer; color: #fff; transition: opacity 0.15s;
-    }
-    .btn:hover { opacity: 0.92; }
-    .btn-on { background: var(--ok); }
-    .btn-busy { background: var(--warn); color: #111; }
-    .btn-off { background: var(--err); }
-    .btn-primary { background: var(--accent); }
-
+    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
     input, textarea, select {
-      width: 100%; background: var(--panel-2); color: var(--text);
-      border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px;
-      font-size: 14px; margin-bottom: 10px;
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      margin-bottom: 12px;
     }
 
-    .feedback {
-      margin-top: 12px; padding: 11px 14px; border-radius: 11px;
-      font-size: 13px; display: none; border: 1px solid transparent;
+    .btn-stack { display: grid; gap: 10px; }
+    .action-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 13px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #fff;
     }
-    .feedback.ok { display: block; background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
-    .feedback.err { display: block; background: rgba(239, 68, 68, 0.14); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+    .btn-online { background: var(--green); }
+    .btn-busy { background: var(--amber); color: #11131a; }
+    .btn-offline { background: var(--danger); }
+    .btn-red { background: var(--red); }
 
-    .list-item {
-      background: var(--panel-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px; margin-top: 10px; font-size: 13px;
+    .status-banner {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+    }
+    .status-banner.err {
+      display: block;
+      background: rgba(127, 29, 29, 0.35);
+      color: #fecaca;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+    }
+    .status-banner.ok {
+      display: block;
+      background: rgba(20, 83, 45, 0.38);
+      color: #bbf7d0;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+    }
+
+    .item-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-top: 8px;
+      font-size: 13px;
     }
     .muted { color: var(--muted); font-size: 12px; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="topbar">
+  <div class="wrap">
+    <div class="header-box">
       <div class="brand">
-        <div class="logo">RT</div>
+        <div class="rt-badge">RT</div>
         <div>
           <h1>Rick Town</h1>
           <p>البوابة الإدارية الذكية</p>
         </div>
       </div>
-
-      <div class="user-box">
-        <input id="cfgApiUrl" type="text" placeholder="رابط API" value="https://qq833lncov.apps.bot-hosting.cloud" />
-        <input id="cfgGuildId" type="text" placeholder="Guild ID" value="1411690319912898722" />
-        <input id="cfgUserName" type="text" placeholder="اسم الإداري" value="Mr Red" />
-        <input id="cfgUserId" type="text" placeholder="معرف المستخدم (اختياري)" value="" />
-        <button class="btn btn-primary" style="padding:8px 12px;font-size:12px" onclick="saveConfigAndSync()">حفظ ومزامنة</button>
-      </div>
+      <span id="liveDot" class="muted">● جارٍ الفحص...</span>
     </div>
 
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="roster" onclick="switchTab('roster', this)">القائمة الحية</button>
-      <button class="tab-btn" data-tab="duty" onclick="switchTab('duty', this)">تسجيل الخدمة</button>
-      <button class="tab-btn" data-tab="shifts" onclick="switchTab('shifts', this)">الشفتات</button>
-      <button class="tab-btn" data-tab="vacations" onclick="switchTab('vacations', this)">الإجازات</button>
-      <button class="tab-btn" data-tab="reports" onclick="switchTab('reports', this)">التقارير</button>
-      <button class="tab-btn" data-tab="tasks" onclick="switchTab('tasks', this)">المهام والأداء</button>
+    <div class="nav-card">
+      <button class="nav-btn" data-sec="roster" onclick="openSec('roster', this)">القائمة الحية</button>
+      <button class="nav-btn active" data-sec="duty" onclick="openSec('duty', this)">تسجيل الخدمة</button>
+      <button class="nav-btn" data-sec="shifts" onclick="openSec('shifts', this)">الشفتات</button>
+      <button class="nav-btn" data-sec="vacations" onclick="openSec('vacations', this)">الإجازات</button>
+      <button class="nav-btn" data-sec="reports" onclick="openSec('reports', this)">التقارير</button>
+      <button class="nav-btn" data-sec="tasks" onclick="openSec('tasks', this)">المهام والأداء</button>
+      <button class="nav-btn" data-sec="admins" onclick="openSec('admins', this)">لوحة المسؤولين</button>
     </div>
 
-    <div class="card hero">
-      <h2 style="margin:0 0 6px">لوحة قيادة وإدارة الكادر — Rick Town</h2>
-      <div class="muted">مزامنة فورية مع Discord، تتبع ساعات الخدمة الحية، إدارة الشفتات، الإجازات، والتقارير الإدارية.</div>
-      <div id="syncBadge" class="sync-badge">● متصل بالمزامنة الحية</div>
-    </div>
-
-    <!-- القائمة الحية -->
-    <section id="sec-roster" class="section active">
-      <div class="card">
-        <h3 style="margin-top:0">القائمة الحية للخدمة الإدارية</h3>
-        <div class="grid-3">
-          <div class="stat"><span>متواجدون الآن</span><strong id="stOnline">0</strong></div>
-          <div class="stat"><span>مشغولون الآن</span><strong id="stBusy">0</strong></div>
-          <div class="stat"><span>خارج الخدمة</span><strong id="stOffline">0</strong></div>
+    <div class="profile-bar">
+      <div class="profile-left">
+        <button class="logout-btn" onclick="resetSession()">خروج</button>
+        <div>
+          <div id="uiUserName" style="font-weight:800;font-size:14px">Mr Red</div>
+          <div id="uiUserRole" style="color:#ff6b81;font-size:11px;font-weight:700">Rick Town Staff</div>
         </div>
-        <div id="rosterList"></div>
+      </div>
+      <div class="avatar">MR</div>
+    </div>
+
+    <!-- تسجيل الخدمة (الافتراضي كما في الصورة) -->
+    <section id="sec-duty" class="section active">
+      <div class="panel-card">
+        <label for="dutyNote">ملاحظة المناوبة (اختياري):</label>
+        <input id="dutyNote" type="text" placeholder="مثال: استلام تذاكر الدعم الفني / متابعة الشاتات" />
+        <div class="btn-stack">
+          <button class="action-btn btn-online" onclick="setDuty('online')">🟢 تسجيل دخول (متواجد)</button>
+          <button class="action-btn btn-busy" onclick="setDuty('busy')">🟡 مشغول</button>
+          <button class="action-btn btn-offline" onclick="setDuty('offline')">🔴 تسجيل خروج</button>
+        </div>
+        <div id="dutyMsg" class="status-banner"></div>
       </div>
     </section>
 
-    <!-- تسجيل الخدمة -->
-    <section id="sec-duty" class="section">
-      <div class="card">
-        <h3 style="margin-top:0">تسجيل وتحديث حالة الخدمة</h3>
-        <label class="muted">ملاحظة المناوبة (اختياري)</label>
-        <input id="dutyNote" type="text" placeholder="مثال: استلام تذاكر الدعم الفني / متابعة الشاتات" />
-        <div class="duty-actions">
-          <button class="btn btn-on" onclick="updateDuty('online')">🟢 تسجيل دخول (متواجد)</button>
-          <button class="btn btn-busy" onclick="updateDuty('busy')">🟡 مشغول</button>
-          <button class="btn btn-off" onclick="updateDuty('offline')">🔴 تسجيل خروج</button>
-        </div>
-        <div id="dutyFeedback" class="feedback"></div>
+    <!-- القائمة الحية -->
+    <section id="sec-roster" class="section">
+      <div class="panel-card">
+        <h3 style="margin-top:0">القائمة الحية للخدمة</h3>
+        <div id="rosterBox"><div class="muted">لا توجد بيانات بعد.</div></div>
       </div>
     </section>
 
     <!-- الشفتات -->
     <section id="sec-shifts" class="section">
-      <div class="card">
-        <h3 style="margin-top:0">جدول الشفتات الإدارية</h3>
-        <div id="shiftsList"></div>
+      <div class="panel-card">
+        <h3 style="margin-top:0">الشفتات الإدارية</h3>
+        <div id="shiftsBox"><div class="muted">لا توجد شفتات حالياً.</div></div>
       </div>
     </section>
 
     <!-- الإجازات -->
     <section id="sec-vacations" class="section">
-      <div class="card">
-        <h3 style="margin-top:0">تقديم طلب إجازة</h3>
-        <input id="vacDays" type="number" min="1" placeholder="مدة الإجازة بالأيام (مثال: 3)" />
+      <div class="panel-card">
+        <h3 style="margin-top:0">طلب إجازة</h3>
+        <input id="vacDays" type="number" min="1" placeholder="مدة الإجازة بالأيام" />
         <textarea id="vacReason" rows="3" placeholder="سبب الإجازة..."></textarea>
-        <button class="btn btn-primary" onclick="submitVacation()">إرسال طلب الإجازة</button>
-        <div id="vacFeedback" class="feedback"></div>
-        <div id="vacList"></div>
+        <button class="action-btn btn-red" onclick="sendVacation()">إرسال طلب الإجازة</button>
+        <div id="vacMsg" class="status-banner"></div>
+        <div id="vacBox"></div>
       </div>
     </section>
 
     <!-- التقارير -->
     <section id="sec-reports" class="section">
-      <div class="card">
-        <h3 style="margin-top:0">رفع تقرير إداري</h3>
+      <div class="panel-card">
+        <h3 style="margin-top:0">رفع تقرير</h3>
         <input id="repTitle" type="text" placeholder="عنوان التقرير" />
-        <textarea id="repDetails" rows="4" placeholder="تفاصيل التقرير..."></textarea>
-        <button class="btn btn-primary" onclick="submitReport()">إرسال التقرير</button>
-        <div id="repFeedback" class="feedback"></div>
-        <div id="repList"></div>
+        <textarea id="repDetails" rows="3" placeholder="تفاصيل التقرير..."></textarea>
+        <button class="action-btn btn-red" onclick="sendReport()">إرسال التقرير</button>
+        <div id="repMsg" class="status-banner"></div>
+        <div id="repBox"></div>
       </div>
     </section>
 
     <!-- المهام والأداء -->
     <section id="sec-tasks" class="section">
-      <div class="card">
-        <h3 style="margin-top:0">المهام وسجل النشاط</h3>
-        <div id="tasksList"></div>
+      <div class="panel-card">
+        <h3 style="margin-top:0">المهام والأداء</h3>
+        <div id="tasksBox"><div class="muted">لا توجد مهام حالياً.</div></div>
+      </div>
+    </section>
+
+    <!-- لوحة المسؤولين -->
+    <section id="sec-admins" class="section">
+      <div class="panel-card">
+        <h3 style="margin-top:0">لوحة المسؤولين والربط</h3>
+        <label>رابط الخادم (API)</label>
+        <input id="apiInput" type="text" value="https://qq833lncov.apps.bot-hosting.cloud" />
+        <label>معرف السيرفر (Guild ID)</label>
+        <input id="guildInput" type="text" value="1411690319912898722" />
+        <label>اسم الإداري</label>
+        <input id="userNameInput" type="text" value="Mr Red" />
+        <label>معرف المستخدم (User ID - اختياري)</label>
+        <input id="userIdInput" type="text" value="" placeholder="اتركه فارغاً أو ضع ID" />
+        <button class="action-btn btn-red" onclick="saveSettings()">حفظ الإعدادات وتحديث البيانات</button>
+        <div id="adminMsg" class="status-banner"></div>
       </div>
     </section>
   </div>
 
   <script>
-    const STORAGE_KEY = 'rt_admin_portal_cfg_v1';
-    const DEFAULT_CFG = {
+    const KEY = 'rt_old_skin_cfg_v1';
+    const DEF = {
       apiUrl: 'https://qq833lncov.apps.bot-hosting.cloud',
       guildId: '1411690319912898722',
       userName: 'Mr Red',
       userId: ''
     };
 
-    function loadCfg() {
+    function getCfg() {
       try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-        return { ...DEFAULT_CFG, ...saved };
+        return { ...DEF, ...JSON.parse(localStorage.getItem(KEY) || '{}') };
       } catch {
-        return { ...DEFAULT_CFG };
+        return { ...DEF };
       }
     }
 
-    function applyCfgToInputs() {
-      const cfg = loadCfg();
-      document.getElementById('cfgApiUrl').value = cfg.apiUrl;
-      document.getElementById('cfgGuildId').value = cfg.guildId;
-      document.getElementById('cfgUserName').value = cfg.userName;
-      document.getElementById('cfgUserId').value = cfg.userId;
+    function syncInputs() {
+      const c = getCfg();
+      document.getElementById('apiInput').value = c.apiUrl;
+      document.getElementById('guildInput').value = c.guildId;
+      document.getElementById('userNameInput').value = c.userName;
+      document.getElementById('userIdInput').value = c.userId;
+      document.getElementById('uiUserName').textContent = c.userName || 'Mr Red';
     }
 
-    function getBaseApiUrl() {
-      const raw = (document.getElementById('cfgApiUrl').value || loadCfg().apiUrl || '').trim().replace(/\/+$/, '');
+    function baseApi() {
+      const raw = (document.getElementById('apiInput').value || getCfg().apiUrl || '').trim().replace(/\/+$/, '');
       if (!raw) return '';
       if (raw.endsWith('/api/admin') || raw.endsWith('/api/adminPortal')) return raw;
       return `${raw}/api/admin`;
     }
 
-    function getGuildId() {
-      return (document.getElementById('cfgGuildId').value || loadCfg().guildId || '1411690319912898722').trim();
+    function guildId() {
+      return (document.getElementById('guildInput').value || getCfg().guildId || '1411690319912898722').trim();
     }
 
-    function getUserIdentity() {
-      const userName = (document.getElementById('cfgUserName').value || loadCfg().userName || 'Mr Red').trim();
-      const customId = (document.getElementById('cfgUserId').value || loadCfg().userId || '').trim();
-      const userId = customId || `web_${userName.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/gi, '_')}`;
+    function identity() {
+      const userName = (document.getElementById('userNameInput').value || getCfg().userName || 'Mr Red').trim();
+      const uid = (document.getElementById('userIdInput').value || getCfg().userId || '').trim();
+      const userId = uid || `staff_${userName.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/gi, '_')}`;
       return { userId, userName };
     }
 
-    function saveConfigAndSync() {
-      const cfg = {
-        apiUrl: document.getElementById('cfgApiUrl').value.trim(),
-        guildId: document.getElementById('cfgGuildId').value.trim(),
-        userName: document.getElementById('cfgUserName').value.trim(),
-        userId: document.getElementById('cfgUserId').value.trim()
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
-      fetchOverview();
-    }
-
-    function showFeedback(elId, type, msg) {
-      const el = document.getElementById(elId);
-      if (!el) return;
-      el.className = `feedback ${type}`;
-      el.textContent = msg;
-    }
-
-    function setSyncStatus(ok, label) {
-      const badge = document.getElementById('syncBadge');
-      if (!badge) return;
-      badge.className = ok ? 'sync-badge' : 'sync-badge err';
-      badge.textContent = label || (ok ? '● متصل بالمزامنة الحية' : '● تعذر الاتصال بالخادم');
-    }
-
-    function switchTab(tabName, btn) {
+    function openSec(name, btn) {
       document.querySelectorAll('.section').forEach((s) => s.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-      const sec = document.getElementById(`sec-${tabName}`);
-      if (sec) sec.classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
+      const el = document.getElementById(`sec-${name}`);
+      if (el) el.classList.add('active');
       if (btn) btn.classList.add('active');
     }
 
-    async function apiRequest(path, method = 'GET', body = null) {
-      const base = getBaseApiUrl();
-      if (!base) throw new Error('رابط API غير محدد.');
-      const opts = {
-        method,
-        headers: { 'Content-Type': 'application/json' }
-      };
-      if (body !== null) opts.body = JSON.stringify(body);
+    function banner(id, type, text) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = `status-banner ${type}`;
+      el.textContent = text;
+    }
 
+    async function callApi(path, method = 'GET', payload = null) {
+      const base = baseApi();
+      if (!base) throw new Error('رابط API غير مضبوط');
+      const opts = { method, headers: { 'Content-Type': 'application/json' } };
+      if (payload !== null) opts.body = JSON.stringify(payload);
       const res = await fetch(`${base}${path}`, opts);
-      let data = {};
+      let json = {};
       try {
-        data = await res.json();
+        json = await res.json();
       } catch {
-        throw new Error(`استجابة غير صالحة من الخادم (${res.status})`);
+        throw new Error(`رد غير صالح من الخادم (${res.status})`);
       }
-      if (!res.ok || data.ok === false) {
-        throw new Error(data.error || data.detail || `فشل الطلب (${res.status})`);
+      if (!res.ok || json.ok === false) {
+        throw new Error(json.error || json.detail || `خطأ (${res.status})`);
       }
-      return data;
+      return json;
     }
 
-    function renderOverview(data) {
-      const roster = Array.isArray(data.roster) ? data.roster : [];
-      document.getElementById('stOnline').textContent = roster.filter((r) => r.status === 'online').length;
-      document.getElementById('stBusy').textContent = roster.filter((r) => r.status === 'busy').length;
-      document.getElementById('stOffline').textContent = roster.filter((r) => r.status === 'offline').length;
+    function renderAll(d) {
+      const roster = Array.isArray(d.roster) ? d.roster : [];
+      document.getElementById('rosterBox').innerHTML = roster.length
+        ? roster.map((r) => `<div class="item-box"><strong>${r.displayName || r.userId}</strong> — ${r.status} <span class="muted">(${r.roleName || 'إداري'})</span></div>`).join('')
+        : '<div class="muted">لا توجد سجلات خدمة حالياً.</div>';
 
-      document.getElementById('rosterList').innerHTML = roster.length
-        ? roster.map((r) => `<div class="list-item"><strong>${r.displayName || r.userId}</strong> — الحالة: <span>${r.status}</span> <span class="muted">(${r.roleName || 'إداري'})</span></div>`).join('')
-        : '<div class="list-item muted">لا توجد سجلات خدمة بعد.</div>';
+      const shifts = Array.isArray(d.shifts) ? d.shifts : [];
+      document.getElementById('shiftsBox').innerHTML = shifts.length
+        ? shifts.map((s) => `<div class="item-box"><strong>${s.name}</strong> — <code>${s.startTime} - ${s.endTime}</code></div>`).join('')
+        : '<div class="muted">لا توجد شفتات حالياً.</div>';
 
-      const shifts = Array.isArray(data.shifts) ? data.shifts : [];
-      document.getElementById('shiftsList').innerHTML = shifts.length
-        ? shifts.map((s) => `<div class="list-item"><strong>${s.name}</strong> — <code>${s.startTime} - ${s.endTime}</code></div>`).join('')
-        : '<div class="list-item muted">لا توجد شفتات مجدولة حالياً.</div>';
-
-      const vacations = Array.isArray(data.vacations) ? data.vacations : [];
-      document.getElementById('vacList').innerHTML = vacations.length
-        ? vacations.map((v) => `<div class="list-item"><strong>${v.userName}</strong> (${v.days} أيام) — <span>${v.status}</span><div class="muted">${v.reason}</div></div>`).join('')
+      const vacations = Array.isArray(d.vacations) ? d.vacations : [];
+      document.getElementById('vacBox').innerHTML = vacations.length
+        ? vacations.map((v) => `<div class="item-box"><strong>${v.userName}</strong> (${v.days} أيام) — ${v.status}<div class="muted">${v.reason}</div></div>`).join('')
         : '';
 
-      const reports = Array.isArray(data.reports) ? data.reports : [];
-      document.getElementById('repList').innerHTML = reports.length
-        ? reports.map((r) => `<div class="list-item"><strong>${r.title}</strong> — بواسطة ${r.authorName} <span class="muted">(${r.status})</span><div class="muted">${r.details}</div></div>`).join('')
+      const reports = Array.isArray(d.reports) ? d.reports : [];
+      document.getElementById('repBox').innerHTML = reports.length
+        ? reports.map((r) => `<div class="item-box"><strong>${r.title}</strong> — ${r.authorName} <span class="muted">(${r.status})</span><div class="muted">${r.details}</div></div>`).join('')
         : '';
 
-      const tasks = Array.isArray(data.tasks) ? data.tasks : [];
-      document.getElementById('tasksList').innerHTML = tasks.length
-        ? tasks.map((t) => `<div class="list-item">${t.completed ? '✅' : '⬜'} <strong>${t.title}</strong> <span class="muted">(${t.category || 'مهمة'})</span></div>`).join('')
-        : '<div class="list-item muted">لا توجد مهام مسجلة حالياً.</div>';
+      const tasks = Array.isArray(d.tasks) ? d.tasks : [];
+      document.getElementById('tasksBox').innerHTML = tasks.length
+        ? tasks.map((t) => `<div class="item-box">${t.completed ? '✅' : '⬜'} <strong>${t.title}</strong></div>`).join('')
+        : '<div class="muted">لا توجد مهام حالياً.</div>';
     }
 
-    async function fetchOverview() {
+    async function loadOverview() {
       try {
-        const guildId = getGuildId();
-        const data = await apiRequest(`/overview/${encodeURIComponent(guildId)}`);
-        renderOverview(data);
-        setSyncStatus(true, '● متصل بالمزامنة الحية');
-      } catch (err) {
-        setSyncStatus(false, `● تعذر المزامنة: ${err.message}`);
+        const data = await callApi(`/overview/${encodeURIComponent(guildId())}`);
+        renderAll(data);
+        const dot = document.getElementById('liveDot');
+        dot.textContent = '● متصل';
+        dot.style.color = '#4ade80';
+      } catch (e) {
+        const dot = document.getElementById('liveDot');
+        dot.textContent = '● غير متصل';
+        dot.style.color = '#f87171';
       }
     }
 
-    async function updateDuty(status) {
+    async function setDuty(status) {
       try {
-        const { userId, userName } = getUserIdentity();
-        const guildId = getGuildId();
+        const { userId, userName } = identity();
         const shiftNote = document.getElementById('dutyNote').value.trim();
-        const data = await apiRequest('/duty', 'POST', {
-          guildId,
+        const data = await callApi('/duty', 'POST', {
+          guildId: guildId(),
           userId,
           userName,
           status,
           shiftNote
         });
-        renderOverview(data);
-        showFeedback('dutyFeedback', 'ok', `تم تحديث الحالة إلى (${data.entry?.status || status}) بنجاح.`);
-      } catch (err) {
-        showFeedback('dutyFeedback', 'err', `تعذر تحديث الحالة: ${err.message}`);
+        renderAll(data);
+        banner('dutyMsg', 'ok', `تم تحديث الحالة إلى (${data.entry?.status || status}).`);
+      } catch (e) {
+        banner('dutyMsg', 'err', `تعذر تحديث الحالة: ${e.message}`);
       }
     }
 
-    async function submitVacation() {
+    async function sendVacation() {
       try {
-        const { userId, userName } = getUserIdentity();
-        const guildId = getGuildId();
+        const { userId, userName } = identity();
         const days = Number(document.getElementById('vacDays').value || 1);
         const reason = document.getElementById('vacReason').value.trim();
-        const data = await apiRequest('/vacations', 'POST', {
-          guildId,
+        const data = await callApi('/vacations', 'POST', {
+          guildId: guildId(),
           userId,
           userName,
           days,
           reason
         });
-        renderOverview(data);
+        renderAll(data);
         document.getElementById('vacReason').value = '';
-        showFeedback('vacFeedback', 'ok', `تم إرسال طلب الإجازة (${data.request?.id || ''}) بنجاح.`);
-      } catch (err) {
-        showFeedback('vacFeedback', 'err', `تعذر إرسال الطلب: ${err.message}`);
+        banner('vacMsg', 'ok', `تم إرسال طلب الإجازة (${data.request?.id || ''}).`);
+      } catch (e) {
+        banner('vacMsg', 'err', `تعذر إرسال الطلب: ${e.message}`);
       }
     }
 
-    async function submitReport() {
+    async function sendReport() {
       try {
-        const { userId, userName } = getUserIdentity();
-        const guildId = getGuildId();
+        const { userId, userName } = identity();
         const title = document.getElementById('repTitle').value.trim();
         const details = document.getElementById('repDetails').value.trim();
-        const data = await apiRequest('/reports', 'POST', {
-          guildId,
+        const data = await callApi('/reports', 'POST', {
+          guildId: guildId(),
           authorId: userId,
           authorName: userName,
           title,
           details
         });
-        renderOverview(data);
+        renderAll(data);
         document.getElementById('repTitle').value = '';
         document.getElementById('repDetails').value = '';
-        showFeedback('repFeedback', 'ok', `تم إرسال التقرير (${data.report?.id || ''}) بنجاح.`);
-      } catch (err) {
-        showFeedback('repFeedback', 'err', `تعذر إرسال التقرير: ${err.message}`);
+        banner('repMsg', 'ok', `تم إرسال التقرير (${data.report?.id || ''}).`);
+      } catch (e) {
+        banner('repMsg', 'err', `تعذر إرسال التقرير: ${e.message}`);
       }
     }
 
-    applyCfgToInputs();
-    fetchOverview();
-    setInterval(fetchOverview, 5000);
+    function saveSettings() {
+      const cfg = {
+        apiUrl: document.getElementById('apiInput').value.trim(),
+        guildId: document.getElementById('guildInput').value.trim(),
+        userName: document.getElementById('userNameInput').value.trim(),
+        userId: document.getElementById('userIdInput').value.trim()
+      };
+      localStorage.setItem(KEY, JSON.stringify(cfg));
+      document.getElementById('uiUserName').textContent = cfg.userName || 'Mr Red';
+      banner('adminMsg', 'ok', 'تم حفظ الإعدادات.');
+      loadOverview();
+    }
+
+    function resetSession() {
+      localStorage.removeItem(KEY);
+      syncInputs();
+      banner('dutyMsg', 'ok', 'تمت إعادة ضبط الجلسة.');
+    }
+
+    syncInputs();
+    loadOverview();
+    setInterval(loadOverview, 5000);
   </script>
 </body>
 </html>
