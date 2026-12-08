@@ -1,781 +1,1312 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rick Town — البوابة الإدارية</title>
-  <style>
-     {
-      box-sizing: border-box;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rick Town | البوابة الإدارية الرسمية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0f0a05;
+            --bg-card: #1a1108;
+            --primary: #ff7b00;
+            --primary-hover: #e06c00;
+            --primary-glow: rgba(255, 123, 0, 0.2);
+            --text-light: #ffffff;
+            --text-muted: #a89f94;
+            --border-color: #332010;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
 
-    body {
-      margin: 0;
-      padding: 16px;
-      background: #07090f;
-      color: #f8fafc;
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
-    }
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-light);
+            padding-bottom: 80px;
+        }
 
-    .card {
-      background: #111622;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(15, 10, 5, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+        }
 
-    .header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
+        .nav-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+        }
 
-    .title-wrap h1 {
-      margin: 0;
-      font-size: 20px;
-      color: #ffffff;
-    }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--text-light);
+        }
 
-    .title-wrap p {
-      margin: 4px 0 0;
-      font-size: 12px;
-      color: #94a3b8;
-    }
+        .logo .rt-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #000;
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            font-size: 15px;
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
 
-    .badge-rt {
-      background: #e11d48;
-      color: #fff;
-      font-weight: 800;
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 16px;
-    }
+        .user-header-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 123, 0, 0.08);
+            border: 1px solid var(--border-color);
+            padding: 5px 12px;
+            border-radius: 25px;
+            max-width: 55%;
+        }
 
-    .nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+        .user-header-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-light);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
 
-    .nav button {
-      background: #1a2133;
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 9px 13px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
+        .btn-discord-login {
+            background-color: var(--primary);
+            color: #000;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
 
-    .nav button.active {
-      background: #e11d48;
-      border-color: #e11d48;
-      color: #fff;
-    }
+        .btn-discord-login:hover {
+            background-color: var(--primary-hover);
+        }
 
-    .user-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
+        .logout-link {
+            color: var(--danger);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-right: 5px;
+            flex-shrink: 0;
+        }
 
-    .user-info strong {
-      display: block;
-      font-size: 14px;
-    }
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            padding: 0 20px 12px 20px;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+        }
+        .nav-links::-webkit-scrollbar { display: none; }
 
-    .user-info span {
-      font-size: 12px;
-      color: #fb7185;
-    }
+        .nav-links button {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
 
-    .btn-logout {
-      background: rgba(225, 29, 72, 0.18);
-      color: #fda4af;
-      border: 1px solid rgba(225, 29, 72, 0.35);
-      padding: 7px 12px;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
-    }
+        .nav-links button.active {
+            color: var(--primary);
+            background: rgba(255, 123, 0, 0.1);
+            border: 1px solid var(--primary);
+        }
 
-    .section {
-      display: none;
-    }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
 
-    .section.active {
-      display: block;
-    }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        .tab-content.active {
+            display: block;
+        }
 
-    label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 13px;
-      color: #cbd5e1;
-    }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
-    input, textarea, select {
-      width: 100%;
-      background: #0b0f18;
-      color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 10px;
-      padding: 11px 12px;
-      font-size: 14px;
-      margin-bottom: 10px;
-    }
+        .hero-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
 
-    .stack {
-      display: grid;
-      gap: 9px;
-    }
+        .hero-card h1 {
+            color: var(--primary);
+            font-size: 30px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px var(--primary-glow);
+        }
 
-    .btn {
-      width: 100%;
-      border: 0;
-      border-radius: 11px;
-      padding: 12px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      color: #fff;
-    }
+        .hero-card p {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
 
-    .btn-mini {
-      width: auto;
-      padding: 7px 11px;
-      font-size: 12px;
-      border-radius: 9px;
-    }
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
 
-    .g { background: #16a34a; }
-    .y { background: #eab308; color: #111827; }
-    .r { background: #dc2626; }
-    .p { background: #e11d48; }
-    .b { background: #2563eb; }
-    .v { background: #7c3aed; }
+        .tags span {
+            background: rgba(255, 123, 0, 0.05);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
 
-    .alert {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      display: none;
-    }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
 
-    .alert.ok {
-      display: block;
-      background: rgba(22, 163, 74, 0.2);
-      color: #86efac;
-      border: 1px solid rgba(74, 222, 128, 0.35);
-    }
+        .stat-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
 
-    .alert.err {
-      display: block;
-      background: rgba(220, 38, 38, 0.22);
-      color: #fca5a5;
-      border: 1px solid rgba(248, 113, 113, 0.35);
-    }
+        .stat-box .number {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
 
-    .item {
-      background: #0b0f18;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 11px;
-      padding: 11px;
-      margin-top: 8px;
-      font-size: 13px;
-    }
+        .stat-box .label {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
 
-    .muted {
-      color: #94a3b8;
-      font-size: 12px;
-    }
+        .table-container {
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
 
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 8px;
-    }
-  </style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+        }
+
+        th {
+            background: rgba(255, 123, 0, 0.05);
+            color: var(--primary);
+            padding: 14px;
+            font-size: 14px;
+            font-weight: 800;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-light);
+            vertical-align: middle;
+        }
+
+        tr:last-child td { border-bottom: none; }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 800;
+            display: inline-block;
+        }
+        .badge-active { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+        .badge-leave { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+        .badge-suspended { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-group { margin-bottom: 15px; }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--text-muted);
+        }
+
+        .form-control {
+            width: 100%;
+            background: #0f0a05;
+            border: 1px solid var(--border-color);
+            color: #fff;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            direction: rtl;
+        }
+
+        .form-control:focus { border-color: var(--primary); }
+
+        .btn-add {
+            width: 100%;
+            background: var(--primary);
+            color: #000;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-add:hover { background: var(--primary-hover); }
+
+        .btn-img-export {
+            background: rgba(255, 123, 0, 0.14);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-img-export:hover {
+            background: var(--primary);
+            color: #000;
+        }
+
+        .action-btn {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        .btn-delete { color: var(--danger); }
+        .btn-delete:hover { background: rgba(239, 68, 68, 0.1); }
+        .btn-status { color: var(--primary); }
+        .btn-status:hover { background: rgba(255, 123, 0, 0.1); }
+
+        .section-title {
+            color: var(--primary);
+            font-size: 20px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .auth-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+        .auth-card {
+            background: var(--bg-card);
+            border: 1px solid var(--primary);
+            padding: 30px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 380px;
+            text-align: center;
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        .rank-badge {
+            background: var(--primary);
+            color: #000;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 900;
+            font-size: 13px;
+        }
+
+        .duty-box {
+            text-align: center;
+            padding: 25px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        .duty-btn-on {
+            background: #10b981;
+            color: #fff;
+            padding: 12px 22px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+            margin: 5px;
+            transition: 0.2s;
+        }
+
+        .duty-btn-busy {
+            background: #f59e0b;
+            color: #000;
+            padding: 12px 22px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+            margin: 5px;
+            transition: 0.2s;
+        }
+
+        .duty-btn-off {
+            background: #ef4444;
+            color: #fff;
+            padding: 12px 22px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+            margin: 5px;
+            transition: 0.2s;
+        }
+
+        .shift-tracker-card {
+            background: rgba(255, 123, 0, 0.05);
+            border: 1px solid var(--primary);
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .shift-info-box { text-align: center; }
+        .shift-info-box .val {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--primary);
+        }
+        .shift-info-box .lbl {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .rules-list { list-style: none; padding: 0; }
+        .rules-list li {
+            background: #0f0a05;
+            border-right: 3px solid var(--primary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .status-msg {
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            display: none;
+        }
+        .status-msg.ok {
+            display: block;
+            background: rgba(16, 185, 129, 0.15);
+            color: #6ee7b7;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+        }
+        .status-msg.err {
+            display: block;
+            background: rgba(239, 68, 68, 0.16);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.35);
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <div class="card header">
-      <div class="title-wrap">
-        <h1>Rick Town</h1>
-        <p>البوابة الإدارية — إدارة الكادر والخدمة</p>
-      </div>
-      <div class="badge-rt">RT</div>
-    </div>
 
-    <div class="card nav">
-      <button data-tab="roster" onclick="openTab('roster', this)">القائمة الحية</button>
-      <button class="active" data-tab="duty" onclick="openTab('duty', this)">تسجيل الخدمة</button>
-      <button data-tab="shifts" onclick="openTab('shifts', this)">الشفتات</button>
-      <button data-tab="vacations" onclick="openTab('vacations', this)">الإجازات</button>
-      <button data-tab="reports" onclick="openTab('reports', this)">التقارير</button>
-      <button data-tab="tasks" onclick="openTab('tasks', this)">المهام</button>
-      <button data-tab="admins" onclick="openTab('admins', this)">لوحة المسؤولين</button>
-    </div>
-
-    <div class="card user-row">
-      <div class="user-info">
-        <strong id="uName">Mr Red</strong>
-        <span id="uRole">Rick Town Staff</span>
-      </div>
-      <button class="btn-logout" onclick="logoutUser()">خروج</button>
-    </div>
-
-    <!-- تسجيل الخدمة + البطاقة الإدارية -->
-    <div id="tab-duty" class="section active">
-      <div class="card">
-        <label for="dutyNote">ملاحظة المناوبة (اختياري):</label>
-        <input id="dutyNote" type="text" placeholder="مثال: متابعة التذاكر أو الشاتات" />
-        <div class="stack">
-          <button class="btn g" onclick="setDuty('online')">تسجيل دخول (متواجد)</button>
-          <button class="btn y" onclick="setDuty('busy')">مشغول</button>
-          <button class="btn r" onclick="setDuty('offline')">تسجيل خروج</button>
+    <div id="authOverlay" class="auth-overlay">
+        <div class="auth-card">
+            <h3 style="color: var(--primary); margin-bottom: 10px;">🔒 دخول القيادات والمسؤولين</h3>
+            <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 15px;">ادخل الرمز السري للتحكم بالنظام وإدارة الكادر:</p>
+            <input type="password" id="adminPasswordInput" class="form-control" placeholder="رمز الدخول..." style="margin-bottom: 15px; text-align: center; font-size: 18px;">
+            <div style="display: flex; gap: 10px;">
+                <button class="btn-add" onclick="checkAdminAuth()">دخول</button>
+                <button class="btn-add" style="background: var(--border-color); color: #fff;" onclick="closeAuthModal()">إلغاء</button>
+            </div>
         </div>
-        <div id="dutyAlert" class="alert"></div>
-      </div>
+    </div>
 
-      <div class="card">
-        <h3 style="margin-top:0">البطاقة الإدارية</h3>
-        <div class="item">
-          <strong id="idCardName">Mr Red</strong> — <span id="idCardRole" class="muted">Rick Town Staff</span>
-          <div class="muted" id="idCardStatus">الحالة: خروج | المدة: 00:00:00</div>
+    <header class="header">
+        <div class="nav-top">
+            <div class="logo">
+                <div class="rt-badge">RT</div>
+                <span>Rick Town | البوابة الإدارية</span>
+            </div>
+
+            <div id="userHeaderBox" class="user-header-profile">
+                <span class="logout-link" onclick="logoutStaff()">خروج</span>
+                <span id="headerUserName" class="user-header-name">Mr Red</span>
+            </div>
+
+            <button id="mainDiscordLoginBtn" class="btn-discord-login" style="display:none;" onclick="setStaffNamePrompt()">
+                تحديد اسم الإداري
+            </button>
         </div>
-        <div class="actions">
-          <button class="btn v btn-mini" onclick="saveStaffCardPng()">حفظ البطاقة الإدارية كصورة</button>
+
+        <div class="nav-links">
+            <button class="active" onclick="openTab(event, 'home')">الرئيسية</button>
+            <button onclick="openTab(event, 'profile')">البطاقة الإدارية</button>
+            <button onclick="openTab(event, 'duty')">تسجيل الخدمة</button>
+            <button onclick="openTab(event, 'shifts')">الشفتات</button>
+            <button onclick="openTab(event, 'requests')">الإجازات</button>
+            <button onclick="openTab(event, 'reports')">التقارير</button>
+            <button onclick="openTab(event, 'soldiers')">القائمة الحية</button>
+            <button onclick="openTab(event, 'rules')">القوانين</button>
+            <button id="adminNavBtn" onclick="requestAdminAccess(event)">⚡ لوحة القيادة</button>
         </div>
-      </div>
-    </div>
+    </header>
 
-    <!-- القائمة الحية -->
-    <div id="tab-roster" class="section">
-      <div class="card">
-        <h3 style="margin-top:0">القائمة الحية</h3>
-        <div id="rosterBox"><div class="muted">لا توجد بيانات حالياً.</div></div>
-      </div>
-    </div>
+    <main class="container">
 
-    <!-- الشفتات -->
-    <div id="tab-shifts" class="section">
-      <div class="card">
-        <h3 style="margin-top:0">الشفتات</h3>
-        <div id="shiftsBox"><div class="muted">لا توجد شفتات حالياً.</div></div>
-      </div>
-    </div>
+        <!-- الرئيسية -->
+        <div id="home" class="tab-content active">
+            <div class="hero-card">
+                <h1>Rick Town | البوابة الإدارية</h1>
+                <p>النظام • الانضباط • المتابعة — بوابة إدارة الكادر وتسجيل الخدمة والمناوبات والتقارير.</p>
+                <div class="tags">
+                    <span>Rick Town Staff</span>
+                    <span>مزامنة فورية</span>
+                    <span>بطاقات وتقارير PNG</span>
+                </div>
+            </div>
 
-    <!-- الإجازات -->
-    <div id="tab-vacations" class="section">
-      <div class="card">
-        <h3 style="margin-top:0">طلب إجازة</h3>
-        <input id="vacDays" type="number" min="1" placeholder="عدد الأيام" />
-        <textarea id="vacReason" rows="3" placeholder="سبب الإجازة"></textarea>
-        <button class="btn p" onclick="submitVac()">إرسال طلب الإجازة</button>
-        <div id="vacAlert" class="alert"></div>
-        <div id="vacBox"></div>
-      </div>
-    </div>
-
-    <!-- التقارير -->
-    <div id="tab-reports" class="section">
-      <div class="card">
-        <h3 style="margin-top:0">رفع تقرير</h3>
-        <input id="repTitle" type="text" placeholder="عنوان التقرير" />
-        <textarea id="repDetails" rows="3" placeholder="تفاصيل التقرير"></textarea>
-        <button class="btn p" onclick="submitRep()">إرسال التقرير</button>
-        <div id="repAlert" class="alert"></div>
-        <div id="repBox"></div>
-      </div>
-    </div>
-
-    <!-- المهام -->
-    <div id="tab-tasks" class="section">
-      <div class="card">
-        <h3 style="margin-top:0">المهام</h3>
-        <div id="tasksBox"><div class="muted">لا توجد مهام حالياً.</div></div>
-      </div>
-    </div>
-
-    <!-- لوحة المسؤولين -->
-    <div id="tab-admins" class="section">
-      <div class="card">
-        <h3 style="margin-top:0">إضافة مهمة</h3>
-        <input id="taskTitle" type="text" placeholder="عنوان المهمة" />
-        <input id="taskCat" type="text" placeholder="التصنيف" />
-        <button class="btn p" onclick="addNewTask()">إضافة مهمة</button>
-      </div>
-
-      <div class="card">
-        <h3 style="margin-top:0">إدارة الشفتات</h3>
-        <input id="shName" type="text" placeholder="اسم الشفت" />
-        <select id="shDay">
-          <option value="all">كل يوم</option>
-          <option value="sun">الأحد</option>
-          <option value="mon">الاثنين</option>
-          <option value="tue">الثلاثاء</option>
-          <option value="wed">الأربعاء</option>
-          <option value="thu">الخميس</option>
-          <option value="fri">الجمعة</option>
-          <option value="sat">السبت</option>
-        </select>
-        <input id="shStart" type="text" placeholder="بداية الشفت (HH:MM)" />
-        <input id="shEnd" type="text" placeholder="نهاية الشفت (HH:MM)" />
-        <input id="shMembers" type="text" placeholder="آيديات الإداريين" />
-        <input id="shChannel" type="text" placeholder="آيدي شات التثبيت (اختياري)" />
-        <div class="actions">
-          <button class="btn g btn-mini" onclick="addNewShift()">إضافة شفت</button>
-          <button class="btn b btn-mini" onclick="pinShifts()">تثبيت الشفتات</button>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="number" id="homeTotalOfficers">0</div>
+                    <div class="label">إجمالي الكادر المسجل</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number" style="color: var(--success);" id="homeActiveOfficers">0</div>
+                    <div class="label">متواجد بالخدمة</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number" style="color: var(--primary);" id="homeReportsCount">0</div>
+                    <div class="label">التقارير المرفوعة</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number" style="color: var(--warning);" id="homeTotalRequests">0</div>
+                    <div class="label">طلبات الإجازة</div>
+                </div>
+            </div>
         </div>
-        <div id="adminShiftsBox"></div>
-      </div>
 
-      <div class="card">
-        <h3 style="margin-top:0">مراجعة الإجازات</h3>
-        <div id="adminVacBox"></div>
-      </div>
+        <!-- البطاقة الإدارية -->
+        <div id="profile" class="tab-content">
+            <h2 class="section-title">🪪 البطاقة الإدارية الرسمية</h2>
+            <div class="card" style="max-width: 540px; margin: 0 auto;">
+                <div class="form-group">
+                    <label>اسم الإداري:</label>
+                    <input type="text" id="cardNameInput" class="form-control" readonly>
+                </div>
+                <div class="form-group">
+                    <label>الرتبة / الصفة الإدارية:</label>
+                    <input type="text" id="cardRoleInput" class="form-control" readonly>
+                </div>
+                <div class="form-group">
+                    <label>الحالة الحالية:</label>
+                    <input type="text" id="cardStatusInput" class="form-control" readonly>
+                </div>
+                <div class="form-group">
+                    <label>إجمالي وقت الخدمة:</label>
+                    <input type="text" id="cardTimeInput" class="form-control" readonly style="color: var(--primary); font-weight: 800;">
+                </div>
+                <button class="btn-add" onclick="exportStaffCardPng()">🖼️ حفظ البطاقة الإدارية كصورة (PNG)</button>
+            </div>
+        </div>
 
-      <div class="card">
-        <h3 style="margin-top:0">مراجعة التقارير</h3>
-        <div id="adminRepBox"></div>
-      </div>
+        <!-- تسجيل الخدمة -->
+        <div id="duty" class="tab-content">
+            <h2 class="section-title">⏱️ تسجيل الدخول والخروج من الخدمة</h2>
 
-      <div class="card">
-        <h3 style="margin-top:0">فحص الحالة</h3>
-        <button class="btn b btn-mini" onclick="runHealth()">فحص الحالة</button>
-        <div id="healthBox"></div>
-        <div id="adminAlert" class="alert"></div>
-      </div>
-    </div>
-  </div>
+            <div class="duty-box">
+                <h3 style="color: var(--primary); margin-bottom: 10px;">تحديث حالة المناوبة</h3>
+                <div class="form-group" style="max-width: 520px; margin: 0 auto 14px;">
+                    <input type="text" id="dutyNoteInput" class="form-control" placeholder="ملاحظة المناوبة (اختياري): استلام تذاكر / متابعة الشاتات">
+                </div>
+                <div>
+                    <button class="duty-btn-on" onclick="setDutyStatus('online')">🟢 تسجيل دخول (متواجد)</button>
+                    <button class="duty-btn-busy" onclick="setDutyStatus('busy')">🟡 مشغول</button>
+                    <button class="duty-btn-off" onclick="setDutyStatus('offline')">🔴 تسجيل خروج</button>
+                </div>
+                <div id="dutyAlert" class="status-msg"></div>
 
-  <script>
-    const API_URL = 'https://qq833lncov.apps.bot-hosting.cloud/api/admin';
-    const GUILD_ID = '1411690319912898722';
-    const SESSION_KEY = 'rt_session_v1';
+                <div class="shift-tracker-card">
+                    <div class="shift-info-box">
+                        <div class="val" id="currentShiftStatus">خروج</div>
+                        <div class="lbl">الحالة الحالية</div>
+                    </div>
+                    <div class="shift-info-box">
+                        <div class="val" id="currentShiftTotal">00:00:00</div>
+                        <div class="lbl">إجمالي وقت الخدمة</div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-    let state = {
-      roster: [],
-      vacations: [],
-      reports: [],
-      tasks: [],
-      shifts: []
-    };
+        <!-- الشفتات -->
+        <div id="shifts" class="tab-content">
+            <h2 class="section-title">🗓️ جدول الشفتات الإدارية</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>اسم الشفت</th>
+                            <th>التوقيت</th>
+                            <th>الأعضاء</th>
+                        </tr>
+                    </thead>
+                    <tbody id="shiftsTableBody"></tbody>
+                </table>
+            </div>
+        </div>
 
-    function getUser() {
-      try {
-        const s = JSON.parse(localStorage.getItem(SESSION_KEY) || '{}');
-        const userName = (s.userName || 'Mr Red').trim();
-        const userId = (s.userId || `staff_${userName.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/gi, '_')}`).trim();
-        const roleName = (s.roleName || 'Rick Town Staff').trim();
-        return { userId, userName, roleName };
-      } catch {
-        return { userId: 'staff_mr_red', userName: 'Mr Red', roleName: 'Rick Town Staff' };
-      }
-    }
+        <!-- الإجازات -->
+        <div id="requests" class="tab-content">
+            <h2 class="section-title">📝 تقديم طلب إجازة</h2>
+            <div class="admin-grid">
+                <div class="card">
+                    <h3 class="card-title">طلب إجازة جديد</h3>
+                    <div class="form-group">
+                        <label>مدة الإجازة بالأيام:</label>
+                        <input type="number" id="vacDaysInput" class="form-control" min="1" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label>سبب الإجازة:</label>
+                        <textarea id="vacReasonInput" class="form-control" rows="3" placeholder="اكتب سبب الإجازة..."></textarea>
+                    </div>
+                    <button class="btn-add" onclick="submitVacationReq()">إرسال طلب الإجازة</button>
+                    <div id="vacAlert" class="status-msg"></div>
+                </div>
 
-    function fmtTime(sec) {
-      const s = Math.max(0, Math.floor(Number(sec || 0)));
-      const h = String(Math.floor(s / 3600)).padStart(2, '0');
-      const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
-      const r = String(s % 60).padStart(2, '0');
-      return `${h}:${m}:${r}`;
-    }
+                <div class="card">
+                    <h3 class="card-title">📋 سجل طلبات الإجازة</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>الاسم</th>
+                                    <th>المدة</th>
+                                    <th>السبب</th>
+                                    <th>الحالة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="vacTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-    function arStatus(st) {
-      if (st === 'online') return 'متواجد';
-      if (st === 'busy') return 'مشغول';
-      return 'خروج';
-    }
+        <!-- التقارير -->
+        <div id="reports" class="tab-content">
+            <h2 class="section-title">📄 التقارير الإدارية وتحويلها إلى صورة</h2>
+            <div class="admin-grid">
+                <div class="card">
+                    <h3 class="card-title">رفع تقرير إداري</h3>
+                    <div class="form-group">
+                        <label>عنوان التقرير:</label>
+                        <input type="text" id="repTitleInput" class="form-control" placeholder="مثال: تقرير مناوبة الفترة المسائية">
+                    </div>
+                    <div class="form-group">
+                        <label>تفاصيل التقرير:</label>
+                        <textarea id="repDetailsInput" class="form-control" rows="4" placeholder="اكتب تفاصيل التقرير..."></textarea>
+                    </div>
+                    <button class="btn-add" onclick="submitReportReq()">إرسال التقرير</button>
+                    <div id="repAlert" class="status-msg"></div>
+                </div>
 
-    function refreshUserCard() {
-      const u = getUser();
-      const me = (state.roster || []).find((x) => x.userId === u.userId || x.displayName === u.userName);
-      const st = me?.status || 'offline';
-      const sec = Number(me?.totalSeconds || 0) + (
-        me?.status === 'online' && me?.sessionStartedAt
-          ? Math.max(0, Math.floor((Date.now() - Number(me.sessionStartedAt)) / 1000))
-          : 0
-      );
-      document.getElementById('uName').textContent = u.userName;
-      document.getElementById('uRole').textContent = me?.roleName || u.roleName;
-      document.getElementById('idCardName').textContent = u.userName;
-      document.getElementById('idCardRole').textContent = me?.roleName || u.roleName;
-      document.getElementById('idCardStatus').textContent = `الحالة: ${arStatus(st)} | المدة: ${fmtTime(sec)}`;
-    }
+                <div class="card">
+                    <h3 class="card-title">🗂️ التقارير المرفوعة</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>العنوان</th>
+                                    <th>المعد</th>
+                                    <th>الحالة</th>
+                                    <th>صورة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-    function logoutUser() {
-      localStorage.removeItem(SESSION_KEY);
-      refreshUserCard();
-      showAlert('dutyAlert', 'ok', 'تم تسجيل الخروج.');
-    }
+        <!-- القائمة الحية -->
+        <div id="soldiers" class="tab-content">
+            <h2 class="section-title">🎖️ القائمة الحية للكادر الإداري</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الاسم</th>
+                            <th>الرتبة</th>
+                            <th>المدة</th>
+                            <th>الحالة</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rosterTableBody"></tbody>
+                </table>
+            </div>
+        </div>
 
-    function openTab(name, btn) {
-      document.querySelectorAll('.section').forEach((s) => s.classList.remove('active'));
-      document.querySelectorAll('.nav button').forEach((b) => b.classList.remove('active'));
-      const el = document.getElementById(`tab-${name}`);
-      if (el) el.classList.add('active');
-      if (btn) btn.classList.add('active');
-    }
+        <!-- القوانين -->
+        <div id="rules" class="tab-content">
+            <h2 class="section-title">📜 القوانين والضوابط الإدارية</h2>
+            <div class="card">
+                <ul class="rules-list">
+                    <li>1. الالتزام بتسجيل الدخول والخروج من الخدمة بدقة عند بدء وانتهاء المناوبة.</li>
+                    <li>2. رفع التقارير الإدارية بوضوح ومصداقية بعد إتمام المهام أو المناوبات.</li>
+                    <li>3. تقديم طلبات الإجازة مسبقاً وتوضيح المدة والسبب بشكل كامل.</li>
+                    <li>4. احترام التسلسل الإداري والمحافظة على سرية بيانات الكادر.</li>
+                </ul>
+            </div>
+        </div>
 
-    function showAlert(id, type, msg) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.className = `alert ${type}`;
-      el.textContent = msg;
-    }
+        <!-- لوحة القيادة -->
+        <div id="admin" class="tab-content">
+            <h2 class="section-title">🛡️ لوحة القيادة والسيطرة</h2>
+            <div class="admin-grid">
+                <div class="card">
+                    <h3 class="card-title">إضافة مهمة إدارية</h3>
+                    <div class="form-group">
+                        <input type="text" id="adminTaskTitle" class="form-control" placeholder="عنوان المهمة">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="adminTaskCat" class="form-control" placeholder="التصنيف (مثال: مناوبة يومية)">
+                    </div>
+                    <button class="btn-add" onclick="adminAddTask()">إضافة المهمة</button>
+                </div>
 
-    async function api(path, method = 'GET', body = null) {
-      const opts = { method, headers: { 'Content-Type': 'application/json' } };
-      if (body !== null) opts.body = JSON.stringify(body);
-      const res = await fetch(`${API_URL}${path}`, opts);
-      let data = {};
-      try {
-        data = await res.json();
-      } catch {
-        throw new Error(`استجابة غير صالحة (${res.status})`);
-      }
-      if (!res.ok || data.ok === false) {
-        throw new Error(data.error || data.detail || `خطأ (${res.status})`);
-      }
-      return data;
-    }
+                <div class="card">
+                    <h3 class="card-title">إضافة شفت جديد</h3>
+                    <div class="form-group">
+                        <input type="text" id="adminShiftName" class="form-control" placeholder="اسم الشفت">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="adminShiftStart" class="form-control" placeholder="البداية (مثال: 18:00)">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="adminShiftEnd" class="form-control" placeholder="النهاية (مثال: 23:00)">
+                    </div>
+                    <button class="btn-add" onclick="adminAddShift()">إضافة الشفت</button>
+                </div>
 
-    function drawLines(ctx, text, x, y, maxW, lh, maxL = 6) {
-      const words = String(text || '').split(/\s+/);
-      let line = '';
-      let count = 0;
-      for (const w of words) {
-        const test = line ? `${line} ${w}` : w;
-        if (ctx.measureText(test).width > maxW && line) {
-          ctx.fillText(line, x, y);
-          y += lh;
-          line = w;
-          count++;
-          if (count >= maxL) return y;
-        } else {
-          line = test;
+                <div class="card">
+                    <h3 class="card-title">مراجعة طلبات الإجازات</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>الطلب</th>
+                                    <th>الإجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminVacTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">مراجعة التقارير</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>التقرير</th>
+                                    <th>الإجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminRepTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div id="adminAlert" class="status-msg"></div>
+        </div>
+
+    </main>
+
+    <script>
+        const API_BASE = "https://qq833lncov.apps.bot-hosting.cloud/api/admin";
+        const GUILD_ID = "1411690319912898722";
+        const ADMIN_PASSWORD = "LSPD1234";
+        const STAFF_KEY = "rt_orange_portal_staff_v1";
+
+        let isAdminLoggedIn = false;
+        let portalData = {
+            roster: [],
+            vacations: [],
+            reports: [],
+            tasks: [],
+            shifts: []
+        };
+
+        function getStaff() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(STAFF_KEY) || "{}");
+                const userName = (raw.userName || "Mr Red").trim();
+                const userId = (raw.userId || `staff_${userName.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/gi, "_")}`).trim();
+                const roleName = (raw.roleName || "Rick Town Staff").trim();
+                return { userId, userName, roleName };
+            } catch {
+                return { userId: "staff_mr_red", userName: "Mr Red", roleName: "Rick Town Staff" };
+            }
         }
-      }
-      if (line && count < maxL) {
-        ctx.fillText(line, x, y);
-        y += lh;
-      }
-      return y;
-    }
 
-    function saveStaffCardPng() {
-      const u = getUser();
-      const me = (state.roster || []).find((x) => x.userId === u.userId || x.displayName === u.userName);
-      const st = me?.status || 'offline';
-      const role = me?.roleName || u.roleName;
-      const sec = Number(me?.totalSeconds || 0) + (
-        me?.status === 'online' && me?.sessionStartedAt
-          ? Math.max(0, Math.floor((Date.now() - Number(me.sessionStartedAt)) / 1000))
-          : 0
-      );
+        function setStaffNamePrompt() {
+            const name = prompt("أدخل اسم الإداري:", getStaff().userName);
+            if (!name || !name.trim()) return;
+            const cleanName = name.trim();
+            const userId = `staff_${cleanName.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/gi, "_")}`;
+            localStorage.setItem(STAFF_KEY, JSON.stringify({ userId, userName: cleanName, roleName: "Rick Town Staff" }));
+            refreshHeaderAndCard();
+            syncPortal();
+        }
 
-      const c = document.createElement('canvas');
-      c.width = 900;
-      c.height = 480;
-      const ctx = c.getContext('2d');
-      ctx.direction = 'rtl';
+        function logoutStaff() {
+            localStorage.removeItem(STAFF_KEY);
+            refreshHeaderAndCard();
+        }
 
-      ctx.fillStyle = '#0b0f18';
-      ctx.fillRect(0, 0, c.width, c.height);
-      ctx.fillStyle = '#e11d48';
-      ctx.fillRect(0, 0, c.width, 10);
-      ctx.strokeStyle = 'rgba(225, 29, 72, 0.5)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(18, 22, c.width - 36, c.height - 40);
+        function openTab(evt, tabName) {
+            const contents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < contents.length; i++) contents[i].classList.remove("active");
+            const btns = document.querySelectorAll(".nav-links button");
+            for (let i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+            document.getElementById(tabName).classList.add("active");
+            if (evt && evt.currentTarget) evt.currentTarget.classList.add("active");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
 
-      ctx.textAlign = 'right';
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 32px Tahoma, sans-serif';
-      ctx.fillText('Rick Town — البطاقة الإدارية', 850, 82);
+        function requestAdminAccess(evt) {
+            if (isAdminLoggedIn) {
+                openTab(evt, "admin");
+            } else {
+                document.getElementById("authOverlay").style.display = "flex";
+                document.getElementById("adminPasswordInput").focus();
+            }
+        }
 
-      ctx.fillStyle = '#fb7185';
-      ctx.font = 'bold 24px Tahoma, sans-serif';
-      ctx.fillText(`الاسم: ${u.userName}`, 850, 155);
+        function checkAdminAuth() {
+            const pwd = document.getElementById("adminPasswordInput").value;
+            if (pwd === ADMIN_PASSWORD) {
+                isAdminLoggedIn = true;
+                document.getElementById("authOverlay").style.display = "none";
+                document.getElementById("adminPasswordInput").value = "";
+                openTab(null, "admin");
+                renderPortal();
+            } else {
+                alert("⚠️ الرمز السري غير صحيح!");
+            }
+        }
 
-      ctx.fillStyle = '#e2e8f0';
-      ctx.font = '21px Tahoma, sans-serif';
-      ctx.fillText(`الرتبة: ${role}`, 850, 205);
-      ctx.fillText(`الحالة: ${arStatus(st)}`, 850, 255);
-      ctx.fillText(`مدة الخدمة: ${fmtTime(sec)}`, 850, 305);
+        function closeAuthModal() {
+            document.getElementById("authOverlay").style.display = "none";
+        }
 
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '16px Tahoma, sans-serif';
-      ctx.fillText(`تاريخ الإصدار: ${new Date().toLocaleString('ar-SA')}`, 850, 415);
+        function showAlert(id, type, text) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.className = `status-msg ${type}`;
+            el.textContent = text;
+        }
 
-      const a = document.createElement('a');
-      a.download = `RickTown-Card-${u.userName.replace(/\s+/g, '_')}.png`;
-      a.href = c.toDataURL('image/png');
-      a.click();
-    }
+        function formatSeconds(sec) {
+            const s = Math.max(0, Math.floor(Number(sec || 0)));
+            const h = String(Math.floor(s / 3600)).padStart(2, "0");
+            const m = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+            const r = String(s % 60).padStart(2, "0");
+            return `${h}:${m}:${r}`;
+        }
 
-    function saveReportPng(reportId) {
-      const r = (state.reports || []).find((x) => x.id === reportId);
-      if (!r) return;
+        function statusLabel(st) {
+            if (st === "online") return "🟢 متواجد";
+            if (st === "busy") return "🟡 مشغول";
+            return "🔴 خروج";
+        }
 
-      const c = document.createElement('canvas');
-      c.width = 920;
-      c.height = 540;
-      const ctx = c.getContext('2d');
-      ctx.direction = 'rtl';
+        function getMyEntry() {
+            const st = getStaff();
+            return (portalData.roster || []).find(
+                (x) => String(x.userId) === String(st.userId) || String(x.displayName) === String(st.userName)
+            ) || null;
+        }
 
-      ctx.fillStyle = '#0b0f18';
-      ctx.fillRect(0, 0, c.width, c.height);
-      ctx.fillStyle = '#e11d48';
-      ctx.fillRect(0, 0, c.width, 10);
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(18, 22, c.width - 36, c.height - 40);
+        function refreshHeaderAndCard() {
+            const st = getStaff();
+            const me = getMyEntry();
+            const status = me?.status || "offline";
+            const role = me?.roleName || st.roleName;
+            const totalSec = Number(me?.totalSeconds || 0) + (
+                me?.status === "online" && me?.sessionStartedAt
+                    ? Math.max(0, Math.floor((Date.now() - Number(me.sessionStartedAt)) / 1000))
+                    : 0
+            );
 
-      ctx.textAlign = 'right';
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 30px Tahoma, sans-serif';
-      ctx.fillText(`تقرير إداري — ${r.id}`, 870, 78);
+            document.getElementById("headerUserName").textContent = st.userName;
+            document.getElementById("cardNameInput").value = st.userName;
+            document.getElementById("cardRoleInput").value = role;
+            document.getElementById("cardStatusInput").value = statusLabel(status);
+            document.getElementById("cardTimeInput").value = formatSeconds(totalSec);
+            document.getElementById("currentShiftStatus").textContent = statusLabel(status);
+            document.getElementById("currentShiftTotal").textContent = formatSeconds(totalSec);
+        }
 
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '18px Tahoma, sans-serif';
-      ctx.fillText(`معد التقرير: ${r.authorName || r.authorId} | الحالة: ${r.status}`, 870, 118);
+        function drawWrappedText(ctx, text, x, y, maxW, lineH, maxLines = 7) {
+            const words = String(text || "").split(/\s+/);
+            let line = "";
+            let count = 0;
+            for (const word of words) {
+                const test = line ? `${line} ${word}` : word;
+                if (ctx.measureText(test).width > maxW && line) {
+                    ctx.fillText(line, x, y);
+                    y += lineH;
+                    line = word;
+                    count++;
+                    if (count >= maxLines) return y;
+                } else {
+                    line = test;
+                }
+            }
+            if (line && count < maxLines) {
+                ctx.fillText(line, x, y);
+                y += lineH;
+            }
+            return y;
+        }
 
-      ctx.fillStyle = '#fb7185';
-      ctx.font = 'bold 23px Tahoma, sans-serif';
-      ctx.fillText(`العنوان: ${r.title}`, 870, 168);
+        function exportStaffCardPng() {
+            const st = getStaff();
+            const me = getMyEntry();
+            const status = me?.status || "offline";
+            const role = me?.roleName || st.roleName;
+            const totalSec = Number(me?.totalSeconds || 0) + (
+                me?.status === "online" && me?.sessionStartedAt
+                    ? Math.max(0, Math.floor((Date.now() - Number(me.sessionStartedAt)) / 1000))
+                    : 0
+            );
 
-      ctx.fillStyle = '#f8fafc';
-      ctx.font = '20px Tahoma, sans-serif';
-      drawLines(ctx, `التفاصيل: ${r.details}`, 870, 218, c.width - 100, 32, 7);
+            const canvas = document.createElement("canvas");
+            canvas.width = 920;
+            canvas.height = 480;
+            const ctx = canvas.getContext("2d");
+            ctx.direction = "rtl";
 
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '16px Tahoma, sans-serif';
-      ctx.fillText(`Rick Town • ${new Date(r.createdAt || Date.now()).toLocaleString('ar-SA')}`, 870, 488);
+            ctx.fillStyle = "#0f0a05";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      const a = document.createElement('a');
-      a.download = `${r.id}-Report.png`;
-      a.href = c.toDataURL('image/png');
-      a.click();
-    }
+            ctx.fillStyle = "#1a1108";
+            ctx.fillRect(24, 24, canvas.width - 48, canvas.height - 48);
 
-    function render(data) {
-      state = {
-        roster: Array.isArray(data.roster) ? data.roster : state.roster,
-        vacations: Array.isArray(data.vacations) ? data.vacations : state.vacations,
-        reports: Array.isArray(data.reports) ? data.reports : state.reports,
-        tasks: Array.isArray(data.tasks) ? data.tasks : state.tasks,
-        shifts: Array.isArray(data.shifts) ? data.shifts : state.shifts
-      };
+            ctx.strokeStyle = "#ff7b00";
+            ctx.lineWidth = 3;
+            ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
 
-      refreshUserCard();
+            ctx.textAlign = "right";
+            ctx.fillStyle = "#ff7b00";
+            ctx.font = "bold 32px Cairo, Tahoma, sans-serif";
+            ctx.fillText("Rick Town — البطاقة الإدارية", 860, 86);
 
-      document.getElementById('rosterBox').innerHTML = state.roster.length
-        ? state.roster.map((x) => `<div class="item"><strong>${x.displayName || x.userId}</strong> — ${arStatus(x.status)} <span class="muted">(${fmtTime(x.totalSeconds)})</span></div>`).join('')
-        : '<div class="muted">لا توجد بيانات حالياً.</div>';
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 25px Cairo, Tahoma, sans-serif";
+            ctx.fillText(`الاسم: ${st.userName}`, 860, 155);
 
-      document.getElementById('shiftsBox').innerHTML = state.shifts.length
-        ? state.shifts.map((x) => `<div class="item"><strong>${x.name}</strong> — <code>${x.startTime} - ${x.endTime}</code></div>`).join('')
-        : '<div class="muted">لا توجد شفتات حالياً.</div>';
+            ctx.fillStyle = "#a89f94";
+            ctx.font = "21px Cairo, Tahoma, sans-serif";
+            ctx.fillText(`الرتبة: ${role}`, 860, 205);
+            ctx.fillText(`الحالة: ${statusLabel(status)}`, 860, 255);
+            ctx.fillText(`إجمالي الخدمة: ${formatSeconds(totalSec)}`, 860, 305);
 
-      document.getElementById('adminShiftsBox').innerHTML = state.shifts.length
-        ? state.shifts.map((x) => `<div class="item"><strong>${x.name}</strong> <code>(${x.startTime} - ${x.endTime})</code><div class="actions"><button class="btn r btn-mini" onclick="delShift('${x.id}')">حذف</button></div></div>`).join('')
-        : '';
+            ctx.fillStyle = "#a89f94";
+            ctx.font = "16px Cairo, Tahoma, sans-serif";
+            ctx.fillText(`تاريخ الإصدار: ${new Date().toLocaleString("ar-SA")}`, 860, 415);
 
-      document.getElementById('vacBox').innerHTML = state.vacations.length
-        ? state.vacations.map((x) => `<div class="item"><strong>${x.userName}</strong> (${x.days} أيام) — ${x.status}<div class="muted">${x.reason}</div></div>`).join('')
-        : '';
+            const link = document.createElement("a");
+            link.download = `RickTown-ID-${st.userName.replace(/\s+/g, "_")}.png`;
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+        }
 
-      document.getElementById('adminVacBox').innerHTML = state.vacations.length
-        ? state.vacations.map((x) => `<div class="item"><strong>${x.id}</strong> — ${x.userName} (${x.days} أيام) — ${x.status}<div class="muted">${x.reason}</div><div class="actions"><button class="btn g btn-mini" onclick="decVac('${x.id}','approve')">قبول</button><button class="btn r btn-mini" onclick="decVac('${x.id}','reject')">رفض</button><button class="btn y btn-mini" onclick="endVac('${x.id}')">إنهاء</button></div></div>`).join('')
-        : '<div class="muted">لا توجد طلبات إجازة.</div>';
+        function exportReportPng(reportId) {
+            const rep = (portalData.reports || []).find((x) => x.id === reportId);
+            if (!rep) return;
 
-      document.getElementById('repBox').innerHTML = state.reports.length
-        ? state.reports.map((x) => `<div class="item"><strong>${x.title}</strong> — ${x.authorName} <span class="muted">(${x.status})</span><div class="muted">${x.details}</div><div class="actions"><button class="btn v btn-mini" onclick="saveReportPng('${x.id}')">حفظ التقرير كصورة</button></div></div>`).join('')
-        : '';
+            const canvas = document.createElement("canvas");
+            canvas.width = 940;
+            canvas.height = 540;
+            const ctx = canvas.getContext("2d");
+            ctx.direction = "rtl";
 
-      document.getElementById('adminRepBox').innerHTML = state.reports.length
-        ? state.reports.map((x) => `<div class="item"><strong>${x.id}</strong> — ${x.title} (${x.authorName}) — ${x.status}<div class="muted">${x.details}</div><div class="actions"><button class="btn g btn-mini" onclick="decRep('${x.id}','approve')">اعتماد</button><button class="btn r btn-mini" onclick="decRep('${x.id}','reject')">رفض</button><button class="btn v btn-mini" onclick="saveReportPng('${x.id}')">صورة</button></div></div>`).join('')
-        : '<div class="muted">لا توجد تقارير.</div>';
+            ctx.fillStyle = "#0f0a05";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      document.getElementById('tasksBox').innerHTML = state.tasks.length
-        ? state.tasks.map((x) => `<div class="item"><label style="margin:0;cursor:pointer"><input type="checkbox" style="width:auto;margin:0 0 0 6px" ${x.completed ? 'checked' : ''} onchange="togTask('${x.id}')" />${x.title}</label></div>`).join('')
-        : '<div class="muted">لا توجد مهام حالياً.</div>';
-    }
+            ctx.fillStyle = "#1a1108";
+            ctx.fillRect(24, 24, canvas.width - 48, canvas.height - 48);
 
-    async function sync() {
-      try {
-        const data = await api(`/overview/${encodeURIComponent(GUILD_ID)}`);
-        render(data);
-      } catch (_) {}
-    }
+            ctx.strokeStyle = "#ff7b00";
+            ctx.lineWidth = 3;
+            ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
 
-    async function setDuty(status) {
-      try {
-        const u = getUser();
-        const shiftNote = document.getElementById('dutyNote').value.trim();
-        const data = await api('/duty', 'POST', { guildId: GUILD_ID, userId: u.userId, userName: u.userName, status, shiftNote });
-        render(data);
-        showAlert('dutyAlert', 'ok', `تم تحديث الحالة إلى (${arStatus(data.entry?.status || status)}).`);
-      } catch (e) {
-        showAlert('dutyAlert', 'err', `تعذر تحديث الحالة: ${e.message}`);
-      }
-    }
+            ctx.textAlign = "right";
+            ctx.fillStyle = "#ff7b00";
+            ctx.font = "bold 30px Cairo, Tahoma, sans-serif";
+            ctx.fillText(`تقرير إداري — ${rep.id}`, 880, 82);
 
-    async function submitVac() {
-      try {
-        const u = getUser();
-        const days = Number(document.getElementById('vacDays').value || 1);
-        const reason = document.getElementById('vacReason').value.trim();
-        const data = await api('/vacations', 'POST', { guildId: GUILD_ID, userId: u.userId, userName: u.userName, days, reason });
-        render(data);
-        document.getElementById('vacReason').value = '';
-        showAlert('vacAlert', 'ok', 'تم إرسال طلب الإجازة.');
-      } catch (e) {
-        showAlert('vacAlert', 'err', `تعذر إرسال الطلب: ${e.message}`);
-      }
-    }
+            ctx.fillStyle = "#a89f94";
+            ctx.font = "18px Cairo, Tahoma, sans-serif";
+            ctx.fillText(`معد التقرير: ${rep.authorName || rep.authorId} | الحالة: ${rep.status}`, 880, 124);
 
-    async function submitRep() {
-      try {
-        const u = getUser();
-        const title = document.getElementById('repTitle').value.trim();
-        const details = document.getElementById('repDetails').value.trim();
-        const data = await api('/reports', 'POST', { guildId: GUILD_ID, authorId: u.userId, authorName: u.userName, title, details });
-        render(data);
-        document.getElementById('repTitle').value = '';
-        document.getElementById('repDetails').value = '';
-        showAlert('repAlert', 'ok', 'تم إرسال التقرير.');
-      } catch (e) {
-        showAlert('repAlert', 'err', `تعذر إرسال التقرير: ${e.message}`);
-      }
-    }
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 23px Cairo, Tahoma, sans-serif";
+            ctx.fillText(`العنوان: ${rep.title}`, 880, 174);
 
-    async function addNewTask() {
-      try {
-        const u = getUser();
-        const title = document.getElementById('taskTitle').value.trim();
-        const category = document.getElementById('taskCat').value.trim() || 'مهمة';
-        const data = await api('/tasks/add', 'POST', { guildId: GUILD_ID, actorId: u.userId, title, category });
-        render(data);
-        document.getElementById('taskTitle').value = '';
-        showAlert('adminAlert', 'ok', 'تمت إضافة المهمة.');
-      } catch (e) {
-        showAlert('adminAlert', 'err', e.message);
-      }
-    }
+            ctx.fillStyle = "#f5f5f5";
+            ctx.font = "20px Cairo, Tahoma, sans-serif";
+            drawWrappedText(ctx, `التفاصيل: ${rep.details}`, 880, 224, canvas.width - 120, 32, 7);
 
-    async function togTask(taskId) {
-      try {
-        const u = getUser();
-        const data = await api('/tasks/toggle', 'POST', { guildId: GUILD_ID, userId: u.userId, userName: u.userName, taskId });
-        render(data);
-      } catch (e) {
-        showAlert('adminAlert', 'err', e.message);
-      }
-    }
+            ctx.fillStyle = "#a89f94";
+            ctx.font = "16px Cairo, Tahoma, sans-serif";
+            ctx.fillText(`Rick Town • ${new Date(rep.createdAt || Date.now()).toLocaleString("ar-SA")}`, 880, 488);
 
-    async function addNewShift() {
-      try {
-        const u = getUser();
-        const data = await api('/shifts/add', 'POST', {
-          guildId: GUILD_ID,
-          actorId: u.userId,
-          name: document.getElementById('shName').value.trim(),
-          dayKey: document.getElementById('shDay').value,
-          startTime: document.getElementById('shStart').value.trim(),
-          endTime: document.getElementById('shEnd').value.trim(),
-          memberIds: document.getElementById('shMembers').value.trim(),
-          channelId: document.getElementById('shChannel').value.trim()
-        });
-        render(data);
-        showAlert('adminAlert', 'ok', 'تمت إضافة الشفت.');
-      } catch (e) {
-        showAlert('adminAlert', 'err', e.message);
-      }
-    }
+            const link = document.createElement("a");
+            link.download = `${rep.id}-Report.png`;
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+        }
 
-    async function delShift(shiftId) {
-      try {
-        const u = getUser();
-        const data = await api('/shifts/remove', 'POST', { guildId: GUILD_ID, actorId: u.userId, shiftId });
-        render(data);
-        showAlert('adminAlert', 'ok', 'تم حذف الشفت.');
-      } catch (e) {
-        showAlert('adminAlert', 'err', e.message);
-      }
-    }
+        async function apiCall(path, method = "GET", payload = null) {
+            const opts = { method, headers: { "Content-Type": "application/json" } };
+            if (payload !== null) opts.body = JSON.stringify(payload);
+            const res = await fetch(`${API_BASE}${path}`, opts);
+            let data = {};
+            try {
+                data = await res.json();
+            } catch {
+                throw new Error(`استجابة غير صالحة (${res.status})`);
+            }
+            if (!res.ok || data.ok === false) {
+                throw new Error(data.error || data.detail || `فشل الطلب (${res.status})`);
+            }
+            return data;
+        }
 
-    async function pinShifts() {
-      try {
-        const u = getUser();
-        await api('/shifts/pin', 'POST', { guildId: GUILD_ID, actorId: u.userId, channelId: document.getElementById('shChannel').value.trim() });
-        showAlert('adminAlert', 'ok', 'تم تثبيت الشفتات.');
-      } catch (e) {
-        showAlert('adminAlert', 'err', e.message);
-      }
-    }
+        function renderPortal() {
+            refreshHeaderAndCard();
 
-    async function decVac(requestId, decision) {
-      try {
-        const u = getUser();
-        const data = await api('/vacations/decide', 'POST', { guildId: GUILD_ID, reviewerId: u.userId, requestId, decision });
-        render(data);
-        showAlert('adminAlert', 'ok', 'تم تحديث قرار الإجازة.');
-      } catch (e) {
-        showAlert('adminAlert', 'err', e.message);
-      }
-    }
+            const roster = portalData.roster || [];
+            const vacations = portalData.vacations || [];
+            const reports = portalData.reports || [];
+            const shifts = portalData.shifts || [];
 
-    async function endVac(requestId) {
-      try {
-        const u = getUser();
-        const data = await api('/vacations/complete', 'POST', { guildId: GUILD_ID, reviewerId: u.userId, requestId });
-        render(data);
-        showAlert('adminAlert', 'ok', 'تم إنهاء الإجازة.');
-      } catch (e) {
-        showAlert('adminAlert', 'err', e.message);
-      }
-    }
+            document.getElementById("homeTotalOfficers").textContent = roster.length;
+            document.getElementById("homeActiveOfficers").textContent = roster.filter((o) => o.status === "online").length;
+            document.getElementById("homeReportsCount").textContent = reports.length;
+            document.getElementById("homeTotalRequests").textContent = vacations.filter((r) => r.status === "pending").length;
 
-    async function decRep(reportId, decision) {
-      try {
-        const u = getUser();
-        const data = await api('/reports/decide', 'POST', { guildId: GUILD_ID, reviewerId: u.userId, reportId, decision });
-        render(data);
-        showAlert('adminAlert', 'ok', 'تم تحديث قرار التقرير.');
-      } catch (e) {
-        showAlert('adminAlert', 'err', e.message);
-      }
-    }
+            document.getElementById("rosterTableBody").innerHTML = roster.length
+                ? roster.map((o) => `
+                    <tr>
+                        <td><strong>${o.displayName || o.userId}</strong></td>
+                        <td><span class="rank-badge">${o.roleName || "إداري"}</span></td>
+                        <td>${formatSeconds(o.totalSeconds)}</td>
+                        <td><span class="badge ${o.status === "online" ? "badge-active" : o.status === "busy" ? "badge-leave" : "badge-suspended"}">${statusLabel(o.status)}</span></td>
+                    </tr>
+                `).join("")
+                : `<tr><td colspan="4" style="text-align:center;">لا توجد بيانات حالياً.</td></tr>`;
 
-    async function runHealth() {
-      try {
-        const h = await api(`/health/${encodeURIComponent(GUILD_ID)}`);
-        document.getElementById('healthBox').innerHTML = `<div class="item">السيرفر متصل: <strong>${h.guildConnected ? 'نعم' : 'لا'}</strong> | إدارة الرتب: <strong>${h.canManageRoles ? 'نعم' : 'لا'}</strong></div>` +
-          (h.channels || []).map((c) => `<div class="item">${c.label}: <strong>${c.statusText}</strong></div>`).join('');
-      } catch (e) {
-        showAlert('adminAlert', 'err', e.message);
-      }
-    }
+            document.getElementById("shiftsTableBody").innerHTML = shifts.length
+                ? shifts.map((s) => `
+                    <tr>
+                        <td><strong>${s.name}</strong></td>
+                        <td>${s.startTime} - ${s.endTime}</td>
+                        <td>${(s.members || []).map((m) => m.name || m.id).join("، ") || "غير محدد"}</td>
+                    </tr>
+                `).join("")
+                : `<tr><td colspan="3" style="text-align:center;">لا توجد شفتات حالياً.</td></tr>`;
 
-    refreshUserCard();
-    sync();
-    setInterval(sync, 4000);
-  </script>
+            document.getElementById("vacTableBody").innerHTML = vacations.length
+                ? vacations.map((v) => `
+                    <tr>
+                        <td>${v.userName}</td>
+                        <td>${v.days} أيام</td>
+                        <td>${v.reason}</td>
+                        <td>${v.status}</td>
+                    </tr>
+                `).join("")
+                : `<tr><td colspan="4" style="text-align:center;">لا توجد إجازات.</td></tr>`;
+
+            document.getElementById("reportsTableBody").innerHTML = reports.length
+                ? reports.map((r) => `
+                    <tr>
+                        <td><strong>${r.title}</strong></td>
+                        <td>${r.authorName || r.authorId}</td>
+                        <td>${r.status}</td>
+                        <td><button class="btn-img-export" onclick="exportReportPng('${r.id}')">🖼️ صورة</button></td>
+                    </tr>
+                `).join("")
+                : `<tr><td colspan="4" style="text-align:center;">لا توجد تقارير.</td></tr>`;
+
+            document.getElementById("adminVacTableBody").innerHTML = vacations.filter((v) => v.status === "pending").map((v) => `
+                <tr>
+                    <td>${v.userName} (${v.days} أيام) — ${v.reason}</td>
+                    <td>
+                        <button class="action-btn btn-status" onclick="decideVac('${v.id}', 'approve')">قبول</button>
+                        <button class="action-btn btn-delete" onclick="decideVac('${v.id}', 'reject')">رفض</button>
+                    </td>
+                </tr>
+            `).join("") || `<tr><td colspan="2" style="text-align:center;">لا توجد طلبات معلقة.</td></tr>`;
+
+            document.getElementById("adminRepTableBody").innerHTML = reports.map((r) => `
+                <tr>
+                    <td>${r.title} (${r.authorName})</td>
+                    <td>
+                        <button class="action-btn btn-status" onclick="decideRep('${r.id}', 'approve')">اعتماد</button>
+                        <button class="action-btn btn-delete" onclick="decideRep('${r.id}', 'reject')">رفض</button>
+                        <button class="btn-img-export" onclick="exportReportPng('${r.id}')">🖼️ صورة</button>
+                    </td>
+                </tr>
+            `).join("") || `<tr><td colspan="2" style="text-align:center;">لا توجد تقارير.</td></tr>`;
+        }
+
+        async function syncPortal() {
+            try {
+                const data = await apiCall(`/overview/${encodeURIComponent(GUILD_ID)}`);
+                portalData = { ...portalData, ...data };
+                renderPortal();
+            } catch (_) {}
+        }
+
+        async function setDutyStatus(status) {
+            try {
+                const st = getStaff();
+                const shiftNote = document.getElementById("dutyNoteInput").value.trim();
+                const data = await apiCall("/duty", "POST", {
+                    guildId: GUILD_ID,
+                    userId: st.userId,
+                    userName: st.userName,
+                    status,
+                    shiftNote
+                });
+                portalData = { ...portalData, ...data };
+                renderPortal();
+                showAlert("dutyAlert", "ok", `تم تحديث الحالة إلى (${statusLabel(data.entry?.status || status)}) بنجاح.`);
+            } catch (err) {
+                showAlert("dutyAlert", "err", `تعذر تحديث الحالة: ${err.message}`);
+            }
+        }
+
+        async function submitVacationReq() {
+            try {
+                const st = getStaff();
+                const days = Number(document.getElementById("vacDaysInput").value || 1);
+                const reason = document.getElementById("vacReasonInput").value.trim();
+                const data = await apiCall("/vacations", "POST", {
+                    guildId: GUILD_ID,
+                    userId: st.userId,
+                    userName: st.userName,
+                    days,
+                    reason
+                });
+                portalData = { ...portalData, ...data };
+                renderPortal();
+                document.getElementById("vacReasonInput").value = "";
+                showAlert("vacAlert", "ok", "تم إرسال طلب الإجازة بنجاح.");
+            } catch (err) {
+                showAlert("vacAlert", "err", `تعذر إرسال الطلب: ${err.message}`);
+            }
+        }
+
+        async function submitReportReq() {
+            try {
+                const st = getStaff();
+                const title = document.getElementById("repTitleInput").value.trim();
+                const details = document.getElementById("repDetailsInput").value.trim();
+                const data = await apiCall("/reports", "POST", {
+                    guildId: GUILD_ID,
+                    authorId: st.userId,
+                    authorName: st.userName,
+                    title,
+                    details
+                });
+                portalData = { ...portalData, ...data };
+                renderPortal();
+                document.getElementById("repTitleInput").value = "";
+                document.getElementById("repDetailsInput").value = "";
+                showAlert("repAlert", "ok", "تم إرسال التقرير بنجاح، ويمكنك حفظه كصورة PNG.");
+            } catch (err) {
+                showAlert("repAlert", "err", `تعذر إرسال التقرير: ${err.message}`);
+            }
+        }
+
+        async function adminAddTask() {
+            try {
+                const st = getStaff();
+                const title = document.getElementById("adminTaskTitle").value.trim();
+                const category = document.getElementById("adminTaskCat").value.trim() || "مناوبة يومية";
+                const data = await apiCall("/tasks/add", "POST", { guildId: GUILD_ID, actorId: st.userId, title, category });
+                portalData = { ...portalData, ...data };
+                renderPortal();
+                document.getElementById("adminTaskTitle").value = "";
+                showAlert("adminAlert", "ok", "تمت إضافة المهمة.");
+            } catch (err) {
+                showAlert("adminAlert", "err", err.message);
+            }
+        }
+
+        async function adminAddShift() {
+            try {
+                const st = getStaff();
+                const data = await apiCall("/shifts/add", "POST", {
+                    guildId: GUILD_ID,
+                    actorId: st.userId,
+                    name: document.getElementById("adminShiftName").value.trim(),
+                    startTime: document.getElementById("adminShiftStart").value.trim(),
+                    endTime: document.getElementById("adminShiftEnd").value.trim()
+                });
+                portalData = { ...portalData, ...data };
+                renderPortal();
+                showAlert("adminAlert", "ok", "تمت إضافة الشفت.");
+            } catch (err) {
+                showAlert("adminAlert", "err", err.message);
+            }
+        }
+
+        async function decideVac(requestId, decision) {
+            try {
+                const st = getStaff();
+                const data = await apiCall("/vacations/decide", "POST", { guildId: GUILD_ID, reviewerId: st.userId, requestId, decision });
+                portalData = { ...portalData, ...data };
+                renderPortal();
+                showAlert("adminAlert", "ok", "تم تحديث قرار الإجازة.");
+            } catch (err) {
+                showAlert("adminAlert", "err", err.message);
+            }
+        }
+
+        async function decideRep(reportId, decision) {
+            try {
+                const st = getStaff();
+                const data = await apiCall("/reports/decide", "POST", { guildId: GUILD_ID, reviewerId: st.userId, reportId, decision });
+                portalData = { ...portalData, ...data };
+                renderPortal();
+                showAlert("adminAlert", "ok", "تم تحديث قرار التقرير.");
+            } catch (err) {
+                showAlert("adminAlert", "err", err.message);
+            }
+        }
+
+        renderPortal();
+        syncPortal();
+        setInterval(syncPortal, 4000);
+    </script>
 </body>
 </html>
