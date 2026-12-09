@@ -93,22 +93,6 @@
             text-overflow: ellipsis;
         }
 
-        .btn-discord-login {
-            background-color: var(--primary);
-            color: #fff;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 800;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .btn-discord-login:hover {
-            background-color: var(--primary-hover);
-        }
-
         .logout-link {
             color: #ff6b81;
             font-size: 12px;
@@ -544,10 +528,6 @@
                 <span class="logout-link" onclick="logoutStaff()">خروج</span>
                 <span id="headerUserName" class="user-header-name">Mr Red</span>
             </div>
-
-            <button id="mainDiscordLoginBtn" class="btn-discord-login" style="display:none;" onclick="setStaffNamePrompt()">
-                تحديد اسم الإداري
-            </button>
         </div>
 
         <div class="nav-links">
@@ -600,24 +580,25 @@
         <!-- البطاقة الإدارية -->
         <div id="profile" class="tab-content">
             <h2 class="section-title">🪪 البطاقة الإدارية الرسمية</h2>
-            <div class="card" style="max-width: 540px; margin: 0 auto;">
+            <div class="card" style="max-width: 560px; margin: 0 auto;">
                 <div class="form-group">
-                    <label>اسم الإداري:</label>
-                    <input type="text" id="cardNameInput" class="form-control" readonly>
+                    <label>الاسم:</label>
+                    <input type="text" id="cardNameInput" class="form-control">
                 </div>
                 <div class="form-group">
-                    <label>الرتبة / الصفة الإدارية:</label>
-                    <input type="text" id="cardRoleInput" class="form-control" readonly>
+                    <label>الرتبة الإدارية:</label>
+                    <input type="text" id="cardRoleInput" class="form-control">
                 </div>
                 <div class="form-group">
-                    <label>الحالة الحالية:</label>
-                    <input type="text" id="cardStatusInput" class="form-control" readonly>
+                    <label>رقم الإداري:</label>
+                    <input type="text" id="cardNumberInput" class="form-control" value="RT-ADM-01">
                 </div>
                 <div class="form-group">
-                    <label>إجمالي وقت الخدمة:</label>
-                    <input type="text" id="cardTimeInput" class="form-control" readonly style="color: #ff758f; font-weight: 800;">
+                    <label>صورة الإداري (اختياري):</label>
+                    <input type="file" id="cardPhotoFile" class="form-control" accept="image/*" onchange="handleCardPhotoUpload(event)">
                 </div>
                 <button class="btn-add" onclick="exportStaffCardPng()">🖼️ حفظ البطاقة الإدارية كصورة (PNG)</button>
+                <div id="cardAlert" class="status-msg"></div>
             </div>
         </div>
 
@@ -711,12 +692,16 @@
                 <div class="card">
                     <h3 class="card-title">رفع تقرير إداري</h3>
                     <div class="form-group">
-                        <label>عنوان التقرير:</label>
-                        <input type="text" id="repTitleInput" class="form-control" placeholder="مثال: تقرير مناوبة الفترة المسائية">
+                        <label>رقم التقرير:</label>
+                        <input type="text" id="repCodeInput" class="form-control" value="RT-WR-2026-0827">
                     </div>
                     <div class="form-group">
-                        <label>تفاصيل التقرير:</label>
-                        <textarea id="repDetailsInput" class="form-control" rows="4" placeholder="اكتب تفاصيل التقرير..."></textarea>
+                        <label>عنوان التقرير:</label>
+                        <input type="text" id="repTitleInput" class="form-control" placeholder="مثال: تقرير أسبوعي للإدارة">
+                    </div>
+                    <div class="form-group">
+                        <label>ملاحظات التقرير:</label>
+                        <textarea id="repDetailsInput" class="form-control" rows="4" placeholder="اكتب تفاصيل وملاحظات التقرير..."></textarea>
                     </div>
                     <button class="btn-add" onclick="submitReportReq()">إرسال التقرير</button>
                     <div id="repAlert" class="status-msg"></div>
@@ -884,7 +869,11 @@
         const STAFF_KEY = "rt_crimson_portal_staff_v1";
         const REJECTED_VAC_KEY = "rt_hidden_rejected_vacations_v1";
 
+        const REPORT_TEMPLATE_SRC = "./report-template.jpg";
+        const CARD_TEMPLATE_SRC = "./card-template.jpg";
+
         let isAdminLoggedIn = false;
+        let uploadedStaffPhotoDataUrl = "";
         let portalData = {
             roster: [],
             vacations: [],
@@ -892,6 +881,16 @@
             tasks: [],
             shifts: []
         };
+
+        function handleCardPhotoUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                uploadedStaffPhotoDataUrl = String(reader.result || "");
+            };
+            reader.readAsDataURL(file);
+        }
 
         function getHiddenRejectedIds() {
             try {
@@ -928,16 +927,6 @@
             } catch {
                 return { userId: "staff_mr_red", userName: "Mr Red", roleName: "Rick Town Staff" };
             }
-        }
-
-        function setStaffNamePrompt() {
-            const name = prompt("أدخل اسم الإداري:", getStaff().userName);
-            if (!name || !name.trim()) return;
-            const cleanName = name.trim();
-            const userId = `staff_${cleanName.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/gi, "_")}`;
-            localStorage.setItem(STAFF_KEY, JSON.stringify({ userId, userName: cleanName, roleName: "Rick Town Staff" }));
-            refreshHeaderAndCard();
-            syncPortal();
         }
 
         function logoutStaff() {
@@ -1022,134 +1011,158 @@
             );
 
             document.getElementById("headerUserName").textContent = st.userName;
-            document.getElementById("cardNameInput").value = st.userName;
-            document.getElementById("cardRoleInput").value = role;
-            document.getElementById("cardStatusInput").value = statusLabel(status);
-            document.getElementById("cardTimeInput").value = formatSeconds(totalSec);
+            if (!document.getElementById("cardNameInput").value) {
+                document.getElementById("cardNameInput").value = st.userName;
+            }
+            if (!document.getElementById("cardRoleInput").value) {
+                document.getElementById("cardRoleInput").value = role;
+            }
             document.getElementById("currentShiftStatus").textContent = statusLabel(status);
             document.getElementById("currentShiftTotal").textContent = formatSeconds(totalSec);
         }
 
-        function drawWrappedText(ctx, text, x, y, maxW, lineH, maxLines = 7) {
-            const words = String(text || "").split(/\s+/);
-            let line = "";
-            let count = 0;
-            for (const word of words) {
-                const test = line ? `${line} ${word}` : word;
-                if (ctx.measureText(test).width > maxW && line) {
-                    ctx.fillText(line, x, y);
-                    y += lineH;
-                    line = word;
-                    count++;
-                    if (count >= maxLines) return y;
-                } else {
-                    line = test;
+        function loadImageSafe(src) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.crossOrigin = "anonymous";
+                img.onload = () => resolve(img);
+                img.onerror = () => reject(new Error(`تعذر تحميل القالب (${src}). تأكد من رفع ملف الصورة بجانب index.html.`));
+                img.src = src;
+            });
+        }
+
+        function wrapCanvasLines(ctx, text, x, y, maxW, lineH, maxLines = 10) {
+            const paragraphs = String(text || "").split(/\r?\n/);
+            let currY = y;
+            let linesDrawn = 0;
+
+            for (const para of paragraphs) {
+                const words = para.trim().split(/\s+/).filter(Boolean);
+                let line = "";
+                for (const word of words) {
+                    const testLine = line ? `${line} ${word}` : word;
+                    if (ctx.measureText(testLine).width > maxW && line) {
+                        ctx.fillText(line, x, currY);
+                        currY += lineH;
+                        linesDrawn++;
+                        line = word;
+                        if (linesDrawn >= maxLines) return currY;
+                    } else {
+                        line = testLine;
+                    }
+                }
+                if (line && linesDrawn < maxLines) {
+                    ctx.fillText(line, x, currY);
+                    currY += lineH;
+                    linesDrawn++;
+                    if (linesDrawn >= maxLines) return currY;
                 }
             }
-            if (line && count < maxLines) {
-                ctx.fillText(line, x, y);
-                y += lineH;
+            return currY;
+        }
+
+        async function exportStaffCardPng() {
+            try {
+                const st = getStaff();
+                const nameVal = (document.getElementById("cardNameInput").value || st.userName).trim();
+                const roleVal = (document.getElementById("cardRoleInput").value || st.roleName).trim();
+                const numVal = (document.getElementById("cardNumberInput").value || "RT-ADM-01").trim();
+                const issueDate = new Date().toLocaleDateString("ar-SA");
+
+                const bgImg = await loadImageSafe(CARD_TEMPLATE_SRC);
+                const canvas = document.createElement("canvas");
+                canvas.width = bgImg.naturalWidth || 1000;
+                canvas.height = bgImg.naturalHeight || 600;
+                const ctx = canvas.getContext("2d");
+                ctx.direction = "rtl";
+                ctx.textAlign = "right";
+
+                ctx.drawImage(bgImg, 0, 0, canvas.width, canvas.height);
+
+                const w = canvas.width;
+                const h = canvas.height;
+
+                // حقول البطاقة حسب القالب الرسمي: الاسم، الرتبة الإدارية، رقم الإداري، تاريخ الإصدار
+                ctx.fillStyle = "#ffffff";
+                ctx.font = `bold ${Math.round(h * 0.036)}px Cairo, Tahoma, sans-serif`;
+                ctx.fillText(nameVal, w * 0.50, h * 0.605);
+                ctx.fillText(roleVal, w * 0.27, h * 0.605);
+                ctx.fillText(numVal, w * 0.50, h * 0.745);
+                ctx.fillText(issueDate, w * 0.27, h * 0.745);
+
+                if (uploadedStaffPhotoDataUrl) {
+                    const avatarImg = await loadImageSafe(uploadedStaffPhotoDataUrl);
+                    const boxX = w * 0.728;
+                    const boxY = h * 0.315;
+                    const boxW = w * 0.175;
+                    const boxH = h * 0.365;
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.rect(boxX, boxY, boxW, boxH);
+                    ctx.clip();
+                    ctx.drawImage(avatarImg, boxX, boxY, boxW, boxH);
+                    ctx.restore();
+                }
+
+                const link = document.createElement("a");
+                link.download = `RickTown-Card-${nameVal.replace(/\s+/g, "_")}.png`;
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+                showAlert("cardAlert", "ok", "تم إنشاء وتنزيل البطاقة الإدارية بنجاح.");
+            } catch (err) {
+                showAlert("cardAlert", "err", err.message);
             }
-            return y;
         }
 
-        function exportStaffCardPng() {
-            const st = getStaff();
-            const me = getMyEntry();
-            const status = me?.status || "offline";
-            const role = me?.roleName || st.roleName;
-            const totalSec = Number(me?.totalSeconds || 0) + (
-                me?.status === "online" && me?.sessionStartedAt
-                    ? Math.max(0, Math.floor((Date.now() - Number(me.sessionStartedAt)) / 1000))
-                    : 0
-            );
+        async function exportReportPng(reportId) {
+            try {
+                const rep = (portalData.reports || []).find((x) => String(x.id) === String(reportId));
+                if (!rep) return;
 
-            const canvas = document.createElement("canvas");
-            canvas.width = 920;
-            canvas.height = 480;
-            const ctx = canvas.getContext("2d");
-            ctx.direction = "rtl";
+                const bgImg = await loadImageSafe(REPORT_TEMPLATE_SRC);
+                const canvas = document.createElement("canvas");
+                canvas.width = bgImg.naturalWidth || 900;
+                canvas.height = bgImg.naturalHeight || 1200;
+                const ctx = canvas.getContext("2d");
+                ctx.direction = "rtl";
 
-            ctx.fillStyle = "#0c0406";
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(bgImg, 0, 0, canvas.width, canvas.height);
 
-            ctx.fillStyle = "#19090d";
-            ctx.fillRect(24, 24, canvas.width - 48, canvas.height - 48);
+                const w = canvas.width;
+                const h = canvas.height;
+                const repNumber = (document.getElementById("repCodeInput")?.value || rep.id || "RT-WR-2026-0827").trim();
+                const repDate = new Date(rep.createdAt || Date.now()).toLocaleDateString("ar-SA");
 
-            ctx.strokeStyle = "#c81e3a";
-            ctx.lineWidth = 3;
-            ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
+                // رقم التقرير أعلى اليمين
+                ctx.textAlign = "left";
+                ctx.fillStyle = "#e2e8f0";
+                ctx.font = `bold ${Math.round(h * 0.017)}px Cairo, Tahoma, sans-serif`;
+                ctx.fillText(repNumber, w * 0.74, h * 0.145);
 
-            ctx.textAlign = "right";
-            ctx.fillStyle = "#ff5c77";
-            ctx.font = "bold 32px Cairo, Tahoma, sans-serif";
-            ctx.fillText("Rick Town — البطاقة الإدارية", 860, 86);
+                // اسم الإداري
+                ctx.textAlign = "right";
+                ctx.fillStyle = "#ffffff";
+                ctx.font = `bold ${Math.round(h * 0.023)}px Cairo, Tahoma, sans-serif`;
+                ctx.fillText(rep.authorName || rep.authorId || "Mr Red", w * 0.74, h * 0.378);
 
-            ctx.fillStyle = "#ffffff";
-            ctx.font = "bold 25px Cairo, Tahoma, sans-serif";
-            ctx.fillText(`الاسم: ${st.userName}`, 860, 155);
+                // ملاحظات وتفاصيل التقرير
+                ctx.fillStyle = "#f8fafc";
+                ctx.font = `${Math.round(h * 0.021)}px Cairo, Tahoma, sans-serif`;
+                const notesText = rep.title ? `${rep.title} — ${rep.details}` : rep.details;
+                wrapCanvasLines(ctx, notesText, w * 0.74, h * 0.465, w * 0.54, h * 0.036, 9);
 
-            ctx.fillStyle = "#b8a3a8";
-            ctx.font = "21px Cairo, Tahoma, sans-serif";
-            ctx.fillText(`الرتبة: ${role}`, 860, 205);
-            ctx.fillText(`الحالة: ${statusLabel(status)}`, 860, 255);
-            ctx.fillText(`إجمالي الخدمة: ${formatSeconds(totalSec)}`, 860, 305);
+                // تاريخ التقرير أسفل النموذج
+                ctx.fillStyle = "#ffffff";
+                ctx.font = `bold ${Math.round(h * 0.02)}px Cairo, Tahoma, sans-serif`;
+                ctx.fillText(repDate, w * 0.74, h * 0.822);
 
-            ctx.fillStyle = "#b8a3a8";
-            ctx.font = "16px Cairo, Tahoma, sans-serif";
-            ctx.fillText(`تاريخ الإصدار: ${new Date().toLocaleString("ar-SA")}`, 860, 415);
-
-            const link = document.createElement("a");
-            link.download = `RickTown-ID-${st.userName.replace(/\s+/g, "_")}.png`;
-            link.href = canvas.toDataURL("image/png");
-            link.click();
-        }
-
-        function exportReportPng(reportId) {
-            const rep = (portalData.reports || []).find((x) => x.id === reportId);
-            if (!rep) return;
-
-            const canvas = document.createElement("canvas");
-            canvas.width = 940;
-            canvas.height = 540;
-            const ctx = canvas.getContext("2d");
-            ctx.direction = "rtl";
-
-            ctx.fillStyle = "#0c0406";
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            ctx.fillStyle = "#19090d";
-            ctx.fillRect(24, 24, canvas.width - 48, canvas.height - 48);
-
-            ctx.strokeStyle = "#c81e3a";
-            ctx.lineWidth = 3;
-            ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
-
-            ctx.textAlign = "right";
-            ctx.fillStyle = "#ff5c77";
-            ctx.font = "bold 30px Cairo, Tahoma, sans-serif";
-            ctx.fillText(`تقرير إداري — ${rep.id}`, 880, 82);
-
-            ctx.fillStyle = "#b8a3a8";
-            ctx.font = "18px Cairo, Tahoma, sans-serif";
-            ctx.fillText(`معد التقرير: ${rep.authorName || rep.authorId} | الحالة: ${rep.status}`, 880, 124);
-
-            ctx.fillStyle = "#ffffff";
-            ctx.font = "bold 23px Cairo, Tahoma, sans-serif";
-            ctx.fillText(`العنوان: ${rep.title}`, 880, 174);
-
-            ctx.fillStyle = "#ffffff";
-            ctx.font = "20px Cairo, Tahoma, sans-serif";
-            drawWrappedText(ctx, `التفاصيل: ${rep.details}`, 880, 224, canvas.width - 120, 32, 7);
-
-            ctx.fillStyle = "#b8a3a8";
-            ctx.font = "16px Cairo, Tahoma, sans-serif";
-            ctx.fillText(`Rick Town • ${new Date(rep.createdAt || Date.now()).toLocaleString("ar-SA")}`, 880, 488);
-
-            const link = document.createElement("a");
-            link.download = `${rep.id}-Report.png`;
-            link.href = canvas.toDataURL("image/png");
-            link.click();
+                const link = document.createElement("a");
+                link.download = `${rep.id || "Report"}-Weekly.png`;
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+            } catch (err) {
+                showAlert("repAlert", "err", err.message);
+            }
         }
 
         async function apiCall(path, method = "GET", payload = null) {
@@ -1418,7 +1431,6 @@
                 });
                 portalData = { ...portalData, ...data };
                 renderPortal();
-                document.getElementById("repTitleInput").value = "";
                 document.getElementById("repDetailsInput").value = "";
                 showAlert("repAlert", "ok", "تم إرسال التقرير بنجاح، ويمكنك حفظه كصورة PNG.");
             } catch (err) {
