@@ -113,7 +113,10 @@
             font-size: 12px;
             font-weight: 800;
             cursor: pointer;
+            transition: 0.2s;
         }
+
+        .btn-discord:hover { opacity: 0.9; }
 
         .logout-link {
             color: #ff6b81;
@@ -608,11 +611,11 @@
 
             <div id="userHeaderBox" class="user-header-profile">
                 <span class="logout-link" onclick="logoutStaff()">خروج</span>
-                <span id="headerUserName" class="user-header-name">Mr Red</span>
+                <span id="headerUserName" class="user-header-name">غير مربوط</span>
                 <img id="headerAvatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar">
             </div>
 
-            <button class="btn-discord" onclick="connectDiscordAccount()">ربط Discord</button>
+            <button id="discordConnectBtn" class="btn-discord" onclick="connectDiscordAccount()">ربط حساب Discord</button>
         </div>
 
         <div class="nav-links">
@@ -635,10 +638,10 @@
         <div id="home" class="tab-content active">
             <div class="hero-card">
                 <h1>Rick Town | البوابة الإدارية</h1>
-                <p>النظام • الانضباط • المتابعة — بوابة إدارة الكادر وتسجيل الخدمة والمناوبات والنقاط والتقارير.</p>
+                <p>النظام • الانضباط • المتابعة — اربط حسابك في Discord لسحب اسمك ورتبتك وصورتك تلقائياً.</p>
                 <div class="tags">
                     <span>Rick Town Staff</span>
-                    <span>مزامنة مع البوت</span>
+                    <span>ربط مباشر مع Discord</span>
                     <span>بطاقات وتقارير PNG</span>
                 </div>
             </div>
@@ -671,11 +674,11 @@
             <h2 class="section-title">🪪 البطاقة الإدارية الرسمية</h2>
             <div class="card" style="max-width: 560px; margin: 0 auto;">
                 <div class="form-group">
-                    <label>الاسم:</label>
+                    <label>الاسم (يُجلب من ديسكورد أو قابل للتعديل):</label>
                     <input type="text" id="cardNameInput" class="form-control">
                 </div>
                 <div class="form-group">
-                    <label>الرتبة الإدارية:</label>
+                    <label>الرتبة الإدارية (تُجلب من السيرفر):</label>
                     <input type="text" id="cardRoleInput" class="form-control">
                 </div>
                 <div class="form-group">
@@ -683,7 +686,7 @@
                     <input type="text" id="cardNumberInput" class="form-control" value="RT-ADM-01">
                 </div>
                 <div class="form-group">
-                    <label>صورة الإداري (اختياري):</label>
+                    <label>صورة مخصصة للبطاقة (إذا لم تُرفع تُستخدم صورة ديسكورد تلقائياً):</label>
                     <input type="file" id="cardPhotoFile" class="form-control" accept="image/*" onchange="handleCardPhotoUpload(event)">
                 </div>
                 <button class="btn-add" onclick="exportStaffCardPng()">🖼️ حفظ البطاقة الإدارية كصورة (PNG)</button>
@@ -1242,32 +1245,17 @@
 
         function getStaff() {
             const raw = readJsonKey(STAFF_KEY, {});
-            const userName = (raw.userName || "Mr Red").trim();
-            const userId = (raw.userId || `staff_${userName.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/gi, "_")}`).trim();
+            const isLinked = Boolean(raw.isLinked && raw.userId);
+            const userName = (raw.userName || "غير مربوط").trim();
+            const userId = (raw.userId || "guest_staff").trim();
             const roleName = (raw.roleName || "Rick Town Staff").trim();
             const avatar = (raw.avatar || "https://cdn.discordapp.com/embed/avatars/0.png").trim();
-            return { userId, userName, roleName, avatar };
+            return { isLinked, userId, userName, roleName, avatar };
         }
 
+        // توجيه مباشر لربط حساب ديسكورد وسحب المعلومات
         function connectDiscordAccount() {
-            const current = getStaff();
-            const nameInput = prompt("أدخل اسمك في Discord أو اتركه كما هو للانتقال إلى ربط البوت:", current.userName);
-            if (nameInput && nameInput.trim()) {
-                const cleanName = nameInput.trim();
-                const userId = `discord_${cleanName.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/gi, "_")}`;
-                localStorage.setItem(STAFF_KEY, JSON.stringify({
-                    userId,
-                    userName: cleanName,
-                    roleName: current.roleName,
-                    avatar: current.avatar
-                }));
-                refreshHeaderAndCard();
-                syncPortal();
-            }
-            const goOauth = confirm("هل تريد التوجه لرابط مصادقة Discord الخاص بالبوت الآن؟");
-            if (goOauth) {
-                window.location.href = `${BOT_HOST_ORIGIN}/api/auth/login`;
-            }
+            window.location.href = `${BOT_HOST_ORIGIN}/api/auth/login`;
         }
 
         async function logoutStaff() {
@@ -1374,11 +1362,18 @@
 
             document.getElementById("headerUserName").textContent = st.userName;
             document.getElementById("headerAvatar").src = st.avatar;
-            if (!document.getElementById("cardNameInput").value || forceZero) {
-                document.getElementById("cardNameInput").value = st.userName;
+            const connectBtn = document.getElementById("discordConnectBtn");
+            if (connectBtn) {
+                connectBtn.textContent = st.isLinked ? "تحديث بيانات Discord" : "ربط حساب Discord";
             }
-            if (!document.getElementById("cardRoleInput").value || forceZero) {
-                document.getElementById("cardRoleInput").value = role;
+
+            if (st.isLinked) {
+                if (!document.getElementById("cardNameInput").value || forceZero) {
+                    document.getElementById("cardNameInput").value = st.userName;
+                }
+                if (!document.getElementById("cardRoleInput").value || forceZero) {
+                    document.getElementById("cardRoleInput").value = role;
+                }
             }
             document.getElementById("currentShiftStatus").textContent = statusLabel(status);
             document.getElementById("currentShiftTotal").textContent = formatSeconds(totalSec);
@@ -1453,18 +1448,21 @@
                 ctx.fillText(numVal, w * 0.50, h * 0.745);
                 ctx.fillText(issueDate, w * 0.27, h * 0.745);
 
-                if (uploadedStaffPhotoDataUrl) {
-                    const avatarImg = await loadImageSafe(uploadedStaffPhotoDataUrl);
-                    const boxX = w * 0.728;
-                    const boxY = h * 0.315;
-                    const boxW = w * 0.175;
-                    const boxH = h * 0.365;
-                    ctx.save();
-                    ctx.beginPath();
-                    ctx.rect(boxX, boxY, boxW, boxH);
-                    ctx.clip();
-                    ctx.drawImage(avatarImg, boxX, boxY, boxW, boxH);
-                    ctx.restore();
+                const photoToDraw = uploadedStaffPhotoDataUrl || (st.isLinked ? st.avatar : "");
+                if (photoToDraw) {
+                    try {
+                        const avatarImg = await loadImageSafe(photoToDraw);
+                        const boxX = w * 0.728;
+                        const boxY = h * 0.315;
+                        const boxW = w * 0.175;
+                        const boxH = h * 0.365;
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.rect(boxX, boxY, boxW, boxH);
+                        ctx.clip();
+                        ctx.drawImage(avatarImg, boxX, boxY, boxW, boxH);
+                        ctx.restore();
+                    } catch (_) {}
                 }
 
                 const link = document.createElement("a");
@@ -1668,6 +1666,15 @@
             } catch (_) {}
         }
 
+        function ensureDiscordLinked(alertId) {
+            const st = getStaff();
+            if (!st.isLinked) {
+                showAlert(alertId, "err", "يرجى ربط حساب Discord أولاً من الزر العلوي لسحب بياناتك.");
+                return false;
+            }
+            return true;
+        }
+
         async function adminAdjustPoints() {
             try {
                 const name = document.getElementById("ptsStaffName").value.trim();
@@ -1679,12 +1686,13 @@
                 const userId = target?.userId || `staff_${name.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/gi, "_")}`;
                 const totalPts = setPointsDelta(userId, amount);
                 try {
-                    await apiCall("/points", "POST", { guildId: GUILD_ID, userId, userName: name, delta: amount });
+                    const data = await apiCall("/points", "POST", { guildId: GUILD_ID, userId, userName: name, delta: amount });
+                    if (Array.isArray(data.roster)) portalData.roster = data.roster;
                 } catch (_) {}
                 pushAuditLog(`تعديل نقاط ${name} بمقدار (${amount >= 0 ? "+" + amount : amount}) — الإجمالي: ${totalPts} pt`);
                 sendDiscordWebhook("⭐ تحديث النقاط الإدارية", `**الإداري:** ${name}\n**التعديل:** ${amount >= 0 ? "+" + amount : amount}\n**الإجمالي:** ${totalPts} pt`);
                 renderPortal();
-                showAlert("adminAlert", "ok", `تم تحديث نقاط ${name} (${amount >= 0 ? "+" + amount : amount}) — الإجمالي: ${totalPts} pt.`);
+                showAlert("adminAlert", "ok", `تم تحديث نقاط ${name} (${amount >= 0 ? "+" + amount : amount}).`);
             } catch (err) {
                 showAlert("adminAlert", "err", err.message);
             }
@@ -1699,7 +1707,8 @@
                 (r) => String(r.userId) !== String(userId) && String(r.displayName) !== String(displayName)
             );
             try {
-                await apiCall("/staff/remove", "POST", { guildId: GUILD_ID, userId, userName: displayName });
+                const data = await apiCall("/staff/remove", "POST", { guildId: GUILD_ID, userId, userName: displayName });
+                if (Array.isArray(data.roster)) portalData.roster = data.roster;
             } catch (_) {}
             pushAuditLog(`حذف (${displayName}) من قائمة الإدارة`);
             renderPortal();
@@ -1707,6 +1716,7 @@
         }
 
         async function setDutyStatus(status) {
+            if (!ensureDiscordLinked("dutyAlert")) return;
             try {
                 const st = getStaff();
                 const shiftNote = document.getElementById("dutyNoteInput").value.trim();
@@ -1714,6 +1724,7 @@
                     guildId: GUILD_ID,
                     userId: st.userId,
                     userName: st.userName,
+                    roleName: st.roleName,
                     status,
                     shiftNote
                 };
@@ -1729,6 +1740,7 @@
         }
 
         async function submitVacationReq() {
+            if (!ensureDiscordLinked("vacAlert")) return;
             try {
                 const st = getStaff();
                 const days = Number(document.getElementById("vacDaysInput").value || 1);
@@ -1779,16 +1791,6 @@
                     decision: "approve"
                 });
                 portalData = { ...portalData, ...data };
-                if (targetName) {
-                    const updatedRoster = await apiCall("/duty", "POST", {
-                        guildId: GUILD_ID,
-                        userId: `staff_${targetName.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/gi, "_")}`,
-                        userName: targetName,
-                        status: "vacation",
-                        shiftNote: "إجازة معتمدة"
-                    });
-                    portalData = { ...portalData, ...updatedRoster };
-                }
                 pushAuditLog(`قبول وتثبيت إجازة (${targetName || requestId})`);
                 sendDiscordWebhook("🌴 اعتماد إجازة إدارية", `تم قبول وتثبيت إجازة **${targetName || requestId}** وتحديث حالته.`);
                 renderPortal();
@@ -1847,6 +1849,7 @@
         }
 
         async function submitReportReq() {
+            if (!ensureDiscordLinked("repAlert")) return;
             try {
                 const st = getStaff();
                 const title = document.getElementById("repTitleInput").value.trim();
@@ -1907,13 +1910,15 @@
             if (userParam) {
                 try {
                     const parsed = JSON.parse(decodeURIComponent(userParam));
-                    const displayName = parsed.serverName || parsed.nickname || parsed.username || "Mr Red";
+                    const displayName = parsed.serverName || parsed.nickname || parsed.username || "Admin";
                     localStorage.setItem(STAFF_KEY, JSON.stringify({
-                        userId: String(parsed.id || `discord_${displayName}`),
+                        isLinked: true,
+                        userId: String(parsed.id),
                         userName: displayName,
                         roleName: parsed.roleName || "Rick Town Staff",
                         avatar: parsed.avatar || "https://cdn.discordapp.com/embed/avatars/0.png"
                     }));
+                    window.history.replaceState({}, document.title, window.location.pathname);
                 } catch (_) {}
             }
             renderPortal();
