@@ -19,6 +19,7 @@
             --success: #10b981;
             --warning: #f59e0b;
             --danger: #ef4444;
+            --discord: #5865f2;
         }
 
         * {
@@ -49,13 +50,15 @@
             justify-content: space-between;
             align-items: center;
             padding: 12px 20px;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .logo {
             display: flex;
             align-items: center;
             gap: 10px;
-            font-size: 20px;
+            font-size: 19px;
             font-weight: 900;
             color: var(--text-light);
         }
@@ -76,12 +79,20 @@
         .user-header-profile {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             background: rgba(200, 30, 58, 0.12);
             border: 1px solid var(--border-color);
             padding: 5px 12px;
             border-radius: 25px;
-            max-width: 55%;
+            max-width: 65%;
+        }
+
+        .user-header-profile img {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid var(--primary);
         }
 
         .user-header-name {
@@ -93,12 +104,23 @@
             text-overflow: ellipsis;
         }
 
+        .btn-discord {
+            background-color: var(--discord);
+            color: #fff;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
         .logout-link {
             color: #ff6b81;
             font-size: 12px;
             font-weight: 800;
             cursor: pointer;
-            margin-right: 5px;
+            margin-right: 4px;
             flex-shrink: 0;
         }
 
@@ -220,6 +242,25 @@
             font-weight: 700;
         }
 
+        .honor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .honor-card {
+            background: linear-gradient(145deg, #220910, #140509);
+            border: 1px solid var(--primary);
+            border-radius: 14px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .honor-card .medal { font-size: 22px; margin-bottom: 4px; }
+        .honor-card .h-name { font-size: 16px; font-weight: 900; color: #fff; }
+        .honor-card .h-pts { font-size: 13px; font-weight: 800; color: #fbbf24; margin-top: 4px; }
+
         .table-container {
             background: var(--bg-card);
             border-radius: 12px;
@@ -327,6 +368,29 @@
 
         .btn-add:hover { background: var(--primary-hover); }
 
+        .preset-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .preset-btn {
+            background: rgba(200, 30, 58, 0.14);
+            color: #ff8fa3;
+            border: 1px solid var(--border-color);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .preset-btn:hover {
+            border-color: var(--primary);
+            color: #fff;
+        }
+
         .btn-img-export {
             background: rgba(200, 30, 58, 0.18);
             color: #ff8fa3;
@@ -352,10 +416,11 @@
             padding: 5px 9px;
             border-radius: 6px;
             font-weight: 700;
+            margin-left: 4px;
         }
 
-        .btn-delete { color: #ff6b81; background: rgba(239, 68, 68, 0.12); }
-        .btn-delete:hover { background: rgba(239, 68, 68, 0.24); }
+        .btn-delete { color: #ff6b81; background: rgba(239, 68, 68, 0.14); }
+        .btn-delete:hover { background: rgba(239, 68, 68, 0.28); }
         .btn-status { color: #6ee7b7; background: rgba(16, 185, 129, 0.14); }
         .btn-status:hover { background: rgba(16, 185, 129, 0.26); }
 
@@ -395,6 +460,11 @@
             border-radius: 6px;
             font-weight: 800;
             font-size: 12px;
+        }
+
+        .points-badge {
+            color: #fbbf24;
+            font-weight: 900;
         }
 
         .duty-box {
@@ -481,6 +551,18 @@
             font-size: 14px;
         }
 
+        .audit-list {
+            list-style: none;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+        .audit-list li {
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
         .status-msg {
             margin-top: 12px;
             padding: 10px 14px;
@@ -527,7 +609,10 @@
             <div id="userHeaderBox" class="user-header-profile">
                 <span class="logout-link" onclick="logoutStaff()">خروج</span>
                 <span id="headerUserName" class="user-header-name">Mr Red</span>
+                <img id="headerAvatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar">
             </div>
+
+            <button class="btn-discord" onclick="connectDiscordAccount()">ربط Discord</button>
         </div>
 
         <div class="nav-links">
@@ -536,6 +621,7 @@
             <button onclick="openTab(event, 'duty')">تسجيل الخدمة</button>
             <button onclick="openTab(event, 'shifts')">الشفتات</button>
             <button onclick="openTab(event, 'requests')">الإجازات</button>
+            <button onclick="openTab(event, 'tickets')">التذاكر</button>
             <button onclick="openTab(event, 'reports')">التقارير</button>
             <button onclick="openTab(event, 'soldiers')">القائمة الحية</button>
             <button onclick="openTab(event, 'rules')">القوانين</button>
@@ -549,10 +635,10 @@
         <div id="home" class="tab-content active">
             <div class="hero-card">
                 <h1>Rick Town | البوابة الإدارية</h1>
-                <p>النظام • الانضباط • المتابعة — بوابة إدارة الكادر وتسجيل الخدمة والمناوبات والتقارير.</p>
+                <p>النظام • الانضباط • المتابعة — بوابة إدارة الكادر وتسجيل الخدمة والمناوبات والنقاط والتقارير.</p>
                 <div class="tags">
                     <span>Rick Town Staff</span>
-                    <span>مزامنة فورية</span>
+                    <span>مزامنة مع البوت</span>
                     <span>بطاقات وتقارير PNG</span>
                 </div>
             </div>
@@ -575,6 +661,9 @@
                     <div class="label">طلبات الإجازة المعلقة</div>
                 </div>
             </div>
+
+            <h3 class="section-title" style="font-size:17px;margin-bottom:12px;">🏆 لوحة الشرف — الأعلى نقاطاً</h3>
+            <div class="honor-grid" id="topHonorGrid"></div>
         </div>
 
         <!-- البطاقة الإدارية -->
@@ -625,7 +714,11 @@
                     </div>
                     <div class="shift-info-box">
                         <div class="val" id="currentShiftTotal">00:00:00</div>
-                        <div class="lbl">إجمالي وقت الخدمة</div>
+                        <div class="lbl">عداد وقت الخدمة</div>
+                    </div>
+                    <div class="shift-info-box">
+                        <div class="val" style="color:#fbbf24" id="currentStaffPoints">0</div>
+                        <div class="lbl">نقاطي الإدارية</div>
                     </div>
                 </div>
             </div>
@@ -685,12 +778,61 @@
             </div>
         </div>
 
+        <!-- التذاكر والبلاغات الداخلية -->
+        <div id="tickets" class="tab-content">
+            <h2 class="section-title">🎫 التذاكر والبلاغات الداخلية</h2>
+            <div class="admin-grid">
+                <div class="card">
+                    <h3 class="card-title">رفع تذكرة / تصعيد للقيادة</h3>
+                    <div class="form-group">
+                        <label>رقم التذكرة أو الحالة:</label>
+                        <input type="text" id="ticketRefInput" class="form-control" placeholder="مثال: TKT-104">
+                    </div>
+                    <div class="form-group">
+                        <label>نوع البلاغ:</label>
+                        <select id="ticketTypeInput" class="form-control">
+                            <option value="مراجعة شكوى / مخالفة">مراجعة شكوى / مخالفة</option>
+                            <option value="طلب فك باند للمراجعة">طلب فك باند للمراجعة</option>
+                            <option value="استفسار قيادي">استفسار قيادي</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>التفاصيل:</label>
+                        <textarea id="ticketNotesInput" class="form-control" rows="3" placeholder="اكتب ملخص الحالة والأدلة..."></textarea>
+                    </div>
+                    <button class="btn-add" onclick="submitInternalTicket()">إرسال التذكرة</button>
+                    <div id="ticketAlert" class="status-msg"></div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">📂 سجل التذاكر المرفوعة</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>المرجع</th>
+                                    <th>النوع</th>
+                                    <th>الحالة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ticketsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- التقارير -->
         <div id="reports" class="tab-content">
             <h2 class="section-title">📄 التقارير الإدارية وتحويلها إلى صورة</h2>
             <div class="admin-grid">
                 <div class="card">
                     <h3 class="card-title">رفع تقرير إداري</h3>
+                    <div class="preset-row">
+                        <button type="button" class="preset-btn" onclick="applyReportPreset('shift')">⚡ قالب متابعة شفت</button>
+                        <button type="button" class="preset-btn" onclick="applyReportPreset('tickets')">🎫 قالب تذاكر ومخالفات</button>
+                        <button type="button" class="preset-btn" onclick="applyReportPreset('leave')">🌴 قالب إجازات والكادر</button>
+                    </div>
                     <div class="form-group">
                         <label>رقم التقرير:</label>
                         <input type="text" id="repCodeInput" class="form-control" value="RT-WR-2026-0827">
@@ -708,7 +850,7 @@
                 </div>
 
                 <div class="card">
-                    <h3 class="card-title">🗂️ التقارير المرفوعة</h3>
+                    <h3 class="card-title">🗂️ التقارير المرفوعة والأرشيف</h3>
                     <div class="table-container">
                         <table>
                             <thead>
@@ -735,6 +877,7 @@
                         <tr>
                             <th>الاسم</th>
                             <th>الرتبة</th>
+                            <th>النقاط</th>
                             <th>المدة</th>
                             <th>الحالة</th>
                         </tr>
@@ -762,6 +905,28 @@
             <h2 class="section-title">🛡️ لوحة القيادة والسيطرة</h2>
 
             <div class="admin-grid">
+                <div class="card">
+                    <h3 class="card-title">🔗 إشعارات Discord التلقائية (Webhook)</h3>
+                    <div class="form-group">
+                        <label>رابط Discord Webhook:</label>
+                        <input type="text" id="discordWebhookInput" class="form-control" placeholder="https://discord.com/api/webhooks/...">
+                    </div>
+                    <button class="btn-add" onclick="saveDiscordWebhook()">حفظ رابط Webhook</button>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">⭐ إدارة النقاط والمكافآت</h3>
+                    <div class="form-group">
+                        <label>اسم الإداري:</label>
+                        <input type="text" id="ptsStaffName" class="form-control" placeholder="مثال: Mr Red">
+                    </div>
+                    <div class="form-group">
+                        <label>النقاط (+ إضافة أو - خصم):</label>
+                        <input type="number" id="ptsAmountInput" class="form-control" placeholder="مثال: 10 أو -5">
+                    </div>
+                    <button class="btn-add" onclick="adminAdjustPoints()">تحديث نقاط الإداري</button>
+                </div>
+
                 <div class="card">
                     <h3 class="card-title">🛠️ تعديل حالة أو بيانات إداري يدوياً</h3>
                     <div class="form-group">
@@ -800,18 +965,11 @@
                 </div>
 
                 <div class="card">
-                    <h3 class="card-title">إضافة مهمة إدارية</h3>
+                    <h3 class="card-title">📢 مولّد تعميم لديسكورد وإضافة شفت</h3>
                     <div class="form-group">
-                        <input type="text" id="adminTaskTitle" class="form-control" placeholder="عنوان المهمة">
+                        <input type="text" id="broadcastTargetInput" class="form-control" placeholder="اسم الإداري أو الموضوع للتعميم">
                     </div>
-                    <div class="form-group">
-                        <input type="text" id="adminTaskCat" class="form-control" placeholder="التصنيف (مثال: مناوبة يومية)">
-                    </div>
-                    <button class="btn-add" onclick="adminAddTask()">إضافة المهمة</button>
-                </div>
-
-                <div class="card">
-                    <h3 class="card-title">إضافة شفت جديد</h3>
+                    <button class="btn-add" style="margin-bottom:14px" onclick="copyDiscordBroadcast()">📋 نسخ رسالة تعميم منسقة</button>
                     <div class="form-group">
                         <input type="text" id="adminShiftName" class="form-control" placeholder="اسم الشفت">
                     </div>
@@ -826,15 +984,16 @@
             </div>
 
             <div class="card">
-                <h3 class="card-title">👥 التحكم المباشر في حالات الكادر الإداري</h3>
+                <h3 class="card-title">👥 التحكم المباشر في الكادر الإداري (الحالة، النقاط، والحذف)</h3>
                 <div class="table-container">
                     <table>
                         <thead>
                             <tr>
                                 <th>الاسم</th>
                                 <th>الرتبة</th>
+                                <th>النقاط</th>
                                 <th>الحالة</th>
-                                <th>تغيير الحالة فوراً</th>
+                                <th>الإجراءات</th>
                             </tr>
                         </thead>
                         <tbody id="adminRosterTableBody"></tbody>
@@ -857,6 +1016,11 @@
                 </div>
             </div>
 
+            <div class="card">
+                <h3 class="card-title">🕵️ سجل الرقابة والحركات الإدارية</h3>
+                <ul class="audit-list" id="auditLogList"></ul>
+            </div>
+
             <div id="adminAlert" class="status-msg"></div>
         </div>
 
@@ -864,10 +1028,17 @@
 
     <script>
         const API_BASE = "https://qq833lncov.apps.bot-hosting.cloud/api/admin";
+        const BOT_HOST_ORIGIN = "https://qq833lncov.apps.bot-hosting.cloud";
         const GUILD_ID = "1411690319912898722";
         const ADMIN_PASSWORD = "LSPD1234";
-        const STAFF_KEY = "rt_crimson_portal_staff_v1";
+
+        const STAFF_KEY = "rt_crimson_portal_staff_v2";
         const REJECTED_VAC_KEY = "rt_hidden_rejected_vacations_v1";
+        const DELETED_STAFF_KEY = "rt_deleted_staff_ids_v1";
+        const POINTS_MAP_KEY = "rt_staff_points_map_v1";
+        const AUDIT_LOG_KEY = "rt_audit_log_v1";
+        const WEBHOOK_KEY = "rt_discord_webhook_url_v1";
+        const TICKETS_KEY = "rt_internal_tickets_v1";
 
         const REPORT_TEMPLATE_SRC = "./report-template.jpg";
         const CARD_TEMPLATE_SRC = "./card-template.jpg";
@@ -882,6 +1053,162 @@
             shifts: []
         };
 
+        function readJsonKey(key, fallback) {
+            try {
+                const parsed = JSON.parse(localStorage.getItem(key) || "null");
+                return parsed ?? fallback;
+            } catch {
+                return fallback;
+            }
+        }
+
+        function saveDiscordWebhook() {
+            const url = (document.getElementById("discordWebhookInput").value || "").trim();
+            localStorage.setItem(WEBHOOK_KEY, url);
+            pushAuditLog("تحديث إعدادات Discord Webhook");
+            showAlert("adminAlert", "ok", "تم حفظ رابط Discord Webhook بنجاح.");
+        }
+
+        async function sendDiscordWebhook(title, description) {
+            const url = (localStorage.getItem(WEBHOOK_KEY) || "").trim();
+            if (!url || !url.startsWith("https://discord.com/api/webhooks/")) return;
+            try {
+                await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        username: "Rick Town Portal",
+                        embeds: [{
+                            title,
+                            description,
+                            color: 0xc81e3a,
+                            timestamp: new Date().toISOString()
+                        }]
+                    })
+                });
+            } catch (_) {}
+        }
+
+        function applyReportPreset(type) {
+            const titleEl = document.getElementById("repTitleInput");
+            const notesEl = document.getElementById("repDetailsInput");
+            if (type === "shift") {
+                titleEl.value = "تقرير متابعة شفت — Rick Town";
+                notesEl.value = "تمت تغطية المناوبة ومتابعة البلاغات والتذاكر بانضباط كامل دون معوقات تذكر.";
+            } else if (type === "tickets") {
+                titleEl.value = "تقرير مراجعة التذاكر والمخالفات";
+                notesEl.value = "تمت مراجعة التذاكر المفتوحة والرد عليها وتصعيد الحالات التي تتطلب قراراً قيادياً.";
+            } else if (type === "leave") {
+                titleEl.value = "تقرير الإجازات وحالات الكادر";
+                notesEl.value = "تمت مراجعة طلبات الإجازة وتحديث حالات الكادر الإداري في القائمة الحية.";
+            }
+        }
+
+        function submitInternalTicket() {
+            const st = getStaff();
+            const ref = (document.getElementById("ticketRefInput").value || `TKT-${Math.floor(100 + Math.random() * 900)}`).trim();
+            const type = document.getElementById("ticketTypeInput").value;
+            const notes = document.getElementById("ticketNotesInput").value.trim();
+            if (!notes) {
+                showAlert("ticketAlert", "err", "يرجى كتابة تفاصيل التذكرة قبل الإرسال.");
+                return;
+            }
+            const tickets = readJsonKey(TICKETS_KEY, []);
+            tickets.unshift({
+                id: Date.now(),
+                ref,
+                type,
+                notes,
+                author: st.userName,
+                status: "قيد المراجعة"
+            });
+            localStorage.setItem(TICKETS_KEY, JSON.stringify(tickets.slice(0, 50)));
+            document.getElementById("ticketNotesInput").value = "";
+            renderTicketsTable();
+            pushAuditLog(`رفع تذكرة داخلية (${ref}) بواسطة ${st.userName}`);
+            sendDiscordWebhook("🎫 تذكرة إدارية جديدة", `**المرجع:** ${ref}\n**النوع:** ${type}\n**بواسطة:** ${st.userName}\n**التفاصيل:** ${notes}`);
+            showAlert("ticketAlert", "ok", "تم إرسال التذكرة الداخلية وتسجيلها بنجاح.");
+        }
+
+        function renderTicketsTable() {
+            const el = document.getElementById("ticketsTableBody");
+            if (!el) return;
+            const tickets = readJsonKey(TICKETS_KEY, []);
+            el.innerHTML = tickets.length
+                ? tickets.map((t) => `
+                    <tr>
+                        <td><strong>${t.ref}</strong></td>
+                        <td>${t.type} — ${t.notes}</td>
+                        <td><span class="badge badge-leave">${t.status}</span></td>
+                    </tr>
+                `).join("")
+                : `<tr><td colspan="3" style="text-align:center;">لا توجد تذاكر مرفوعة حالياً.</td></tr>`;
+        }
+
+        function pushAuditLog(actionText) {
+            const logs = readJsonKey(AUDIT_LOG_KEY, []);
+            logs.unshift(`${new Date().toLocaleTimeString("ar-SA")} — ${actionText}`);
+            localStorage.setItem(AUDIT_LOG_KEY, JSON.stringify(logs.slice(0, 40)));
+            renderAuditLog();
+        }
+
+        function renderAuditLog() {
+            const el = document.getElementById("auditLogList");
+            if (!el) return;
+            const logs = readJsonKey(AUDIT_LOG_KEY, []);
+            el.innerHTML = logs.length
+                ? logs.map((item) => `<li>${item}</li>`).join("")
+                : `<li>لا توجد حركات مسجلة بعد.</li>`;
+        }
+
+        function copyDiscordBroadcast() {
+            const target = (document.getElementById("broadcastTargetInput").value || "الكادر الإداري").trim();
+            const text = `🚨 **إعلان رسمي — Rick Town**\n📌 الموضوع: ${target}\n🕒 التاريخ: ${new Date().toLocaleDateString("ar-SA")}\n— إدارة دولة ريك تاون`;
+            navigator.clipboard?.writeText(text).catch(() => {});
+            pushAuditLog(`تم توليد ونسخ تعميم ديسكورد بخصوص: ${target}`);
+            sendDiscordWebhook("📢 تعميم إداري — Rick Town", `**الموضوع:** ${target}\n**التاريخ:** ${new Date().toLocaleDateString("ar-SA")}`);
+            showAlert("adminAlert", "ok", "تم نسخ رسالة التعميم المنسقة بنجاح.");
+        }
+
+        function getPointsMap() {
+            return readJsonKey(POINTS_MAP_KEY, {});
+        }
+
+        function setPointsDelta(userId, delta) {
+            const map = getPointsMap();
+            const current = Number(map[userId] || 0);
+            map[userId] = current + Number(delta || 0);
+            localStorage.setItem(POINTS_MAP_KEY, JSON.stringify(map));
+            return map[userId];
+        }
+
+        function getStaffPoints(entryOrId) {
+            const id = typeof entryOrId === "string" ? entryOrId : (entryOrId?.userId || "");
+            const apiPts = typeof entryOrId === "object" ? Number(entryOrId?.points || 0) : 0;
+            const localPts = Number(getPointsMap()[id] || 0);
+            return apiPts + localPts;
+        }
+
+        function getDeletedStaffSet() {
+            return new Set(readJsonKey(DELETED_STAFF_KEY, []).map(String));
+        }
+
+        function addDeletedStaff(userId, displayName) {
+            const set = getDeletedStaffSet();
+            if (userId) set.add(String(userId));
+            if (displayName) set.add(String(displayName).toLowerCase());
+            localStorage.setItem(DELETED_STAFF_KEY, JSON.stringify([...set]));
+        }
+
+        function getVisibleRoster() {
+            const deleted = getDeletedStaffSet();
+            return (portalData.roster || []).filter((r) => {
+                const idMatch = deleted.has(String(r.userId || ""));
+                const nameMatch = deleted.has(String(r.displayName || "").toLowerCase());
+                return !idMatch && !nameMatch;
+            });
+        }
+
         function handleCardPhotoUpload(event) {
             const file = event.target.files?.[0];
             if (!file) return;
@@ -893,11 +1220,7 @@
         }
 
         function getHiddenRejectedIds() {
-            try {
-                return JSON.parse(localStorage.getItem(REJECTED_VAC_KEY) || "[]");
-            } catch {
-                return [];
-            }
+            return readJsonKey(REJECTED_VAC_KEY, []);
         }
 
         function addHiddenRejectedId(id) {
@@ -918,20 +1241,54 @@
         }
 
         function getStaff() {
-            try {
-                const raw = JSON.parse(localStorage.getItem(STAFF_KEY) || "{}");
-                const userName = (raw.userName || "Mr Red").trim();
-                const userId = (raw.userId || `staff_${userName.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/gi, "_")}`).trim();
-                const roleName = (raw.roleName || "Rick Town Staff").trim();
-                return { userId, userName, roleName };
-            } catch {
-                return { userId: "staff_mr_red", userName: "Mr Red", roleName: "Rick Town Staff" };
+            const raw = readJsonKey(STAFF_KEY, {});
+            const userName = (raw.userName || "Mr Red").trim();
+            const userId = (raw.userId || `staff_${userName.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/gi, "_")}`).trim();
+            const roleName = (raw.roleName || "Rick Town Staff").trim();
+            const avatar = (raw.avatar || "https://cdn.discordapp.com/embed/avatars/0.png").trim();
+            return { userId, userName, roleName, avatar };
+        }
+
+        function connectDiscordAccount() {
+            const current = getStaff();
+            const nameInput = prompt("أدخل اسمك في Discord أو اتركه كما هو للانتقال إلى ربط البوت:", current.userName);
+            if (nameInput && nameInput.trim()) {
+                const cleanName = nameInput.trim();
+                const userId = `discord_${cleanName.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/gi, "_")}`;
+                localStorage.setItem(STAFF_KEY, JSON.stringify({
+                    userId,
+                    userName: cleanName,
+                    roleName: current.roleName,
+                    avatar: current.avatar
+                }));
+                refreshHeaderAndCard();
+                syncPortal();
+            }
+            const goOauth = confirm("هل تريد التوجه لرابط مصادقة Discord الخاص بالبوت الآن؟");
+            if (goOauth) {
+                window.location.href = `${BOT_HOST_ORIGIN}/api/auth/login`;
             }
         }
 
-        function logoutStaff() {
+        async function logoutStaff() {
+            const st = getStaff();
             localStorage.removeItem(STAFF_KEY);
-            refreshHeaderAndCard();
+            try {
+                await apiCall("/duty", "POST", {
+                    guildId: GUILD_ID,
+                    userId: st.userId,
+                    userName: st.userName,
+                    status: "offline",
+                    totalSeconds: 0,
+                    sessionStartedAt: null,
+                    shiftNote: "تسجيل خروج وتصفير العداد"
+                });
+                await syncPortal();
+            } catch (_) {}
+            refreshHeaderAndCard(true);
+            pushAuditLog(`تسجيل خروج وتصفير عداد الوقت لـ ${st.userName}`);
+            sendDiscordWebhook("🔴 تسجيل خروج من الخدمة", `**الإداري:** ${st.userName}\nتم إنهاء الجلسة وتصفير العداد.`);
+            showAlert("dutyAlert", "ok", "تم تسجيل الخروج وتصفير عداد الوقت.");
         }
 
         function openTab(evt, tabName) {
@@ -959,8 +1316,10 @@
                 isAdminLoggedIn = true;
                 document.getElementById("authOverlay").style.display = "none";
                 document.getElementById("adminPasswordInput").value = "";
+                document.getElementById("discordWebhookInput").value = localStorage.getItem(WEBHOOK_KEY) || "";
                 openTab(null, "admin");
                 renderPortal();
+                renderAuditLog();
             } else {
                 alert("⚠️ الرمز السري غير صحيح!");
             }
@@ -994,31 +1353,36 @@
 
         function getMyEntry() {
             const st = getStaff();
-            return (portalData.roster || []).find(
+            return getVisibleRoster().find(
                 (x) => String(x.userId) === String(st.userId) || String(x.displayName) === String(st.userName)
             ) || null;
         }
 
-        function refreshHeaderAndCard() {
+        function refreshHeaderAndCard(forceZero = false) {
             const st = getStaff();
             const me = getMyEntry();
-            const status = me?.status || "offline";
+            const status = forceZero ? "offline" : (me?.status || "offline");
             const role = me?.roleName || st.roleName;
-            const totalSec = Number(me?.totalSeconds || 0) + (
-                me?.status === "online" && me?.sessionStartedAt
-                    ? Math.max(0, Math.floor((Date.now() - Number(me.sessionStartedAt)) / 1000))
-                    : 0
+            const totalSec = forceZero ? 0 : (
+                Number(me?.totalSeconds || 0) + (
+                    me?.status === "online" && me?.sessionStartedAt
+                        ? Math.max(0, Math.floor((Date.now() - Number(me.sessionStartedAt)) / 1000))
+                        : 0
+                )
             );
+            const pts = forceZero ? 0 : getStaffPoints(me || st.userId);
 
             document.getElementById("headerUserName").textContent = st.userName;
-            if (!document.getElementById("cardNameInput").value) {
+            document.getElementById("headerAvatar").src = st.avatar;
+            if (!document.getElementById("cardNameInput").value || forceZero) {
                 document.getElementById("cardNameInput").value = st.userName;
             }
-            if (!document.getElementById("cardRoleInput").value) {
+            if (!document.getElementById("cardRoleInput").value || forceZero) {
                 document.getElementById("cardRoleInput").value = role;
             }
             document.getElementById("currentShiftStatus").textContent = statusLabel(status);
             document.getElementById("currentShiftTotal").textContent = formatSeconds(totalSec);
+            document.getElementById("currentStaffPoints").textContent = String(pts);
         }
 
         function loadImageSafe(src) {
@@ -1082,7 +1446,6 @@
                 const w = canvas.width;
                 const h = canvas.height;
 
-                // حقول البطاقة حسب القالب الرسمي: الاسم، الرتبة الإدارية، رقم الإداري، تاريخ الإصدار
                 ctx.fillStyle = "#ffffff";
                 ctx.font = `bold ${Math.round(h * 0.036)}px Cairo, Tahoma, sans-serif`;
                 ctx.fillText(nameVal, w * 0.50, h * 0.605);
@@ -1133,25 +1496,21 @@
                 const repNumber = (document.getElementById("repCodeInput")?.value || rep.id || "RT-WR-2026-0827").trim();
                 const repDate = new Date(rep.createdAt || Date.now()).toLocaleDateString("ar-SA");
 
-                // رقم التقرير أعلى اليمين
                 ctx.textAlign = "left";
                 ctx.fillStyle = "#e2e8f0";
                 ctx.font = `bold ${Math.round(h * 0.017)}px Cairo, Tahoma, sans-serif`;
                 ctx.fillText(repNumber, w * 0.74, h * 0.145);
 
-                // اسم الإداري
                 ctx.textAlign = "right";
                 ctx.fillStyle = "#ffffff";
                 ctx.font = `bold ${Math.round(h * 0.023)}px Cairo, Tahoma, sans-serif`;
                 ctx.fillText(rep.authorName || rep.authorId || "Mr Red", w * 0.74, h * 0.378);
 
-                // ملاحظات وتفاصيل التقرير
                 ctx.fillStyle = "#f8fafc";
                 ctx.font = `${Math.round(h * 0.021)}px Cairo, Tahoma, sans-serif`;
                 const notesText = rep.title ? `${rep.title} — ${rep.details}` : rep.details;
                 wrapCanvasLines(ctx, notesText, w * 0.74, h * 0.465, w * 0.54, h * 0.036, 9);
 
-                // تاريخ التقرير أسفل النموذج
                 ctx.fillStyle = "#ffffff";
                 ctx.font = `bold ${Math.round(h * 0.02)}px Cairo, Tahoma, sans-serif`;
                 ctx.fillText(repDate, w * 0.74, h * 0.822);
@@ -1181,10 +1540,27 @@
             return data;
         }
 
+        function renderTopHonor(roster) {
+            const el = document.getElementById("topHonorGrid");
+            if (!el) return;
+            const medals = ["🥇", "🥈", "🥉"];
+            const sorted = [...roster].sort((a, b) => getStaffPoints(b) - getStaffPoints(a)).slice(0, 3);
+            el.innerHTML = sorted.length
+                ? sorted.map((m, idx) => `
+                    <div class="honor-card">
+                        <div class="medal">${medals[idx] || "⭐"}</div>
+                        <div class="h-name">${m.displayName || m.userId}</div>
+                        <div class="h-pts">${getStaffPoints(m)} نقطة</div>
+                    </div>
+                `).join("")
+                : `<div class="honor-card"><div class="h-name">لا يوجد بيانات بعد</div></div>`;
+        }
+
         function renderPortal() {
             refreshHeaderAndCard();
+            renderTicketsTable();
 
-            const roster = portalData.roster || [];
+            const roster = getVisibleRoster();
             const vacations = getVisibleVacations();
             const reports = portalData.reports || [];
             const shifts = portalData.shifts || [];
@@ -1193,17 +1569,19 @@
             document.getElementById("homeActiveOfficers").textContent = roster.filter((o) => o.status === "online").length;
             document.getElementById("homeReportsCount").textContent = reports.length;
             document.getElementById("homeTotalRequests").textContent = vacations.filter((r) => r.status === "pending").length;
+            renderTopHonor(roster);
 
             document.getElementById("rosterTableBody").innerHTML = roster.length
                 ? roster.map((o) => `
                     <tr>
                         <td><strong>${o.displayName || o.userId}</strong></td>
                         <td><span class="rank-badge">${o.roleName || "إداري"}</span></td>
+                        <td><span class="points-badge">${getStaffPoints(o)} pt</span></td>
                         <td>${formatSeconds(o.totalSeconds)}</td>
                         <td><span class="badge ${o.status === "online" ? "badge-active" : o.status === "busy" ? "badge-leave" : "badge-suspended"}">${statusLabel(o.status)}</span></td>
                     </tr>
                 `).join("")
-                : `<tr><td colspan="4" style="text-align:center;">لا توجد بيانات حالياً.</td></tr>`;
+                : `<tr><td colspan="5" style="text-align:center;">لا توجد بيانات حالياً.</td></tr>`;
 
             document.getElementById("shiftsTableBody").innerHTML = shifts.length
                 ? shifts.map((s) => `
@@ -1247,16 +1625,17 @@
                     <tr>
                         <td><strong>${o.displayName || o.userId}</strong></td>
                         <td>${o.roleName || "إداري"}</td>
+                        <td><span class="points-badge">${getStaffPoints(o)} pt</span></td>
                         <td><span class="badge ${o.status === "online" ? "badge-active" : o.status === "busy" ? "badge-leave" : "badge-suspended"}">${statusLabel(o.status)}</span></td>
                         <td>
                             <button class="action-btn btn-status" onclick="quickSetMemberStatus('${encodeURIComponent(o.userId)}', '${encodeURIComponent(o.displayName || o.userId)}', 'online')">متواجد</button>
                             <button class="action-btn" style="background:rgba(245,158,11,0.16);color:#fbbf24" onclick="quickSetMemberStatus('${encodeURIComponent(o.userId)}', '${encodeURIComponent(o.displayName || o.userId)}', 'busy')">مشغول</button>
                             <button class="action-btn btn-delete" onclick="quickSetMemberStatus('${encodeURIComponent(o.userId)}', '${encodeURIComponent(o.displayName || o.userId)}', 'offline')">خروج</button>
-                            <button class="action-btn" style="background:rgba(200,30,58,0.2);color:#ff8fa3" onclick="quickSetMemberStatus('${encodeURIComponent(o.userId)}', '${encodeURIComponent(o.displayName || o.userId)}', 'vacation')">إجازة</button>
+                            <button class="action-btn btn-delete" onclick="deleteStaffMember('${encodeURIComponent(o.userId)}', '${encodeURIComponent(o.displayName || o.userId)}')">🗑️ حذف</button>
                         </td>
                     </tr>
                 `).join("")
-                : `<tr><td colspan="4" style="text-align:center;">لا يوجد إداريون في القائمة.</td></tr>`;
+                : `<tr><td colspan="5" style="text-align:center;">لا يوجد إداريون في القائمة.</td></tr>`;
 
             document.getElementById("reportsTableBody").innerHTML = reports.length
                 ? reports.map((r) => `
@@ -1289,19 +1668,60 @@
             } catch (_) {}
         }
 
+        async function adminAdjustPoints() {
+            try {
+                const name = document.getElementById("ptsStaffName").value.trim();
+                const amount = Number(document.getElementById("ptsAmountInput").value);
+                if (!name || Number.isNaN(amount)) return alert("أدخل اسم الإداري وعدد النقاط.");
+                const target = getVisibleRoster().find(
+                    (r) => String(r.displayName || "").toLowerCase() === name.toLowerCase() || String(r.userId) === name
+                );
+                const userId = target?.userId || `staff_${name.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/gi, "_")}`;
+                const totalPts = setPointsDelta(userId, amount);
+                try {
+                    await apiCall("/points", "POST", { guildId: GUILD_ID, userId, userName: name, delta: amount });
+                } catch (_) {}
+                pushAuditLog(`تعديل نقاط ${name} بمقدار (${amount >= 0 ? "+" + amount : amount}) — الإجمالي: ${totalPts} pt`);
+                sendDiscordWebhook("⭐ تحديث النقاط الإدارية", `**الإداري:** ${name}\n**التعديل:** ${amount >= 0 ? "+" + amount : amount}\n**الإجمالي:** ${totalPts} pt`);
+                renderPortal();
+                showAlert("adminAlert", "ok", `تم تحديث نقاط ${name} (${amount >= 0 ? "+" + amount : amount}) — الإجمالي: ${totalPts} pt.`);
+            } catch (err) {
+                showAlert("adminAlert", "err", err.message);
+            }
+        }
+
+        async function deleteStaffMember(encodedUserId, encodedName) {
+            const userId = decodeURIComponent(encodedUserId);
+            const displayName = decodeURIComponent(encodedName);
+            if (!confirm(`هل أنت متأكد من حذف (${displayName}) من قائمة الإدارة؟`)) return;
+            addDeletedStaff(userId, displayName);
+            portalData.roster = (portalData.roster || []).filter(
+                (r) => String(r.userId) !== String(userId) && String(r.displayName) !== String(displayName)
+            );
+            try {
+                await apiCall("/staff/remove", "POST", { guildId: GUILD_ID, userId, userName: displayName });
+            } catch (_) {}
+            pushAuditLog(`حذف (${displayName}) من قائمة الإدارة`);
+            renderPortal();
+            showAlert("adminAlert", "ok", `تم حذف (${displayName}) من قائمة الإدارة.`);
+        }
+
         async function setDutyStatus(status) {
             try {
                 const st = getStaff();
                 const shiftNote = document.getElementById("dutyNoteInput").value.trim();
-                const data = await apiCall("/duty", "POST", {
+                const payload = {
                     guildId: GUILD_ID,
                     userId: st.userId,
                     userName: st.userName,
                     status,
                     shiftNote
-                });
+                };
+                if (status === "offline") payload.totalSeconds = 0;
+                const data = await apiCall("/duty", "POST", payload);
                 portalData = { ...portalData, ...data };
                 renderPortal();
+                sendDiscordWebhook("⏱️ تحديث حالة الخدمة", `**الإداري:** ${st.userName}\n**الحالة:** ${statusLabel(status)}\n**ملاحظة:** ${shiftNote || "لا يوجد"}`);
                 showAlert("dutyAlert", "ok", `تم تحديث الحالة إلى (${statusLabel(data.entry?.status || status)}) بنجاح.`);
             } catch (err) {
                 showAlert("dutyAlert", "err", `تعذر تحديث الحالة: ${err.message}`);
@@ -1346,6 +1766,7 @@
                         });
                         if (Array.isArray(data.vacations)) portalData.vacations = data.vacations;
                     } catch (_) {}
+                    pushAuditLog(`رفض وإخفاء طلب إجازة (${targetName || requestId})`);
                     renderPortal();
                     showAlert("adminAlert", "ok", "تم رفض الطلب وإخفاؤه من النظام.");
                     return;
@@ -1368,6 +1789,8 @@
                     });
                     portalData = { ...portalData, ...updatedRoster };
                 }
+                pushAuditLog(`قبول وتثبيت إجازة (${targetName || requestId})`);
+                sendDiscordWebhook("🌴 اعتماد إجازة إدارية", `تم قبول وتثبيت إجازة **${targetName || requestId}** وتحديث حالته.`);
                 renderPortal();
                 showAlert("adminAlert", "ok", "تم قبول الإجازة وتحديث حالة الإداري وتثبيت القبول.");
             } catch (err) {
@@ -1379,14 +1802,17 @@
             try {
                 const userId = decodeURIComponent(encodedUserId);
                 const userName = decodeURIComponent(encodedName);
-                const data = await apiCall("/duty", "POST", {
+                const payload = {
                     guildId: GUILD_ID,
                     userId,
                     userName,
                     status,
                     shiftNote: "تعديل يدوي من لوحة القيادة"
-                });
+                };
+                if (status === "offline") payload.totalSeconds = 0;
+                const data = await apiCall("/duty", "POST", payload);
                 portalData = { ...portalData, ...data };
+                pushAuditLog(`تغيير حالة ${userName} إلى (${statusLabel(status)})`);
                 renderPortal();
                 showAlert("adminAlert", "ok", `تم تحديث حالة ${userName} إلى (${statusLabel(status)}).`);
             } catch (err) {
@@ -1401,15 +1827,18 @@
                 const status = document.getElementById("editStaffStatus").value;
                 if (!name) return alert("اكتب اسم الإداري أولاً.");
                 const userId = `staff_${name.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/gi, "_")}`;
-                const data = await apiCall("/duty", "POST", {
+                const payload = {
                     guildId: GUILD_ID,
                     userId,
                     userName: name,
                     roleName,
                     status,
                     shiftNote: "تعديل من لوحة القيادة"
-                });
+                };
+                if (status === "offline") payload.totalSeconds = 0;
+                const data = await apiCall("/duty", "POST", payload);
                 portalData = { ...portalData, ...data };
+                pushAuditLog(`تحديث بيانات وحالة ${name} (${statusLabel(status)})`);
                 renderPortal();
                 showAlert("adminAlert", "ok", `تم حفظ بيانات وحالة ${name}.`);
             } catch (err) {
@@ -1432,38 +1861,26 @@
                 portalData = { ...portalData, ...data };
                 renderPortal();
                 document.getElementById("repDetailsInput").value = "";
+                sendDiscordWebhook("📄 تقرير إداري جديد", `**العنوان:** ${title}\n**المعد:** ${st.userName}`);
                 showAlert("repAlert", "ok", "تم إرسال التقرير بنجاح، ويمكنك حفظه كصورة PNG.");
             } catch (err) {
                 showAlert("repAlert", "err", `تعذر إرسال التقرير: ${err.message}`);
             }
         }
 
-        async function adminAddTask() {
-            try {
-                const st = getStaff();
-                const title = document.getElementById("adminTaskTitle").value.trim();
-                const category = document.getElementById("adminTaskCat").value.trim() || "مناوبة يومية";
-                const data = await apiCall("/tasks/add", "POST", { guildId: GUILD_ID, actorId: st.userId, title, category });
-                portalData = { ...portalData, ...data };
-                renderPortal();
-                document.getElementById("adminTaskTitle").value = "";
-                showAlert("adminAlert", "ok", "تمت إضافة المهمة.");
-            } catch (err) {
-                showAlert("adminAlert", "err", err.message);
-            }
-        }
-
         async function adminAddShift() {
             try {
                 const st = getStaff();
+                const name = document.getElementById("adminShiftName").value.trim();
                 const data = await apiCall("/shifts/add", "POST", {
                     guildId: GUILD_ID,
                     actorId: st.userId,
-                    name: document.getElementById("adminShiftName").value.trim(),
+                    name,
                     startTime: document.getElementById("adminShiftStart").value.trim(),
                     endTime: document.getElementById("adminShiftEnd").value.trim()
                 });
                 portalData = { ...portalData, ...data };
+                pushAuditLog(`إضافة شفت جديد: ${name}`);
                 renderPortal();
                 showAlert("adminAlert", "ok", "تمت إضافة الشفت.");
             } catch (err) {
@@ -1476,6 +1893,7 @@
                 const st = getStaff();
                 const data = await apiCall("/reports/decide", "POST", { guildId: GUILD_ID, reviewerId: st.userId, reportId, decision });
                 portalData = { ...portalData, ...data };
+                pushAuditLog(`تحديث قرار التقرير ${reportId} إلى (${decision})`);
                 renderPortal();
                 showAlert("adminAlert", "ok", "تم تحديث قرار التقرير.");
             } catch (err) {
@@ -1483,9 +1901,30 @@
             }
         }
 
-        renderPortal();
-        syncPortal();
-        setInterval(syncPortal, 4000);
+        window.addEventListener("DOMContentLoaded", () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const userParam = urlParams.get("user");
+            if (userParam) {
+                try {
+                    const parsed = JSON.parse(decodeURIComponent(userParam));
+                    const displayName = parsed.serverName || parsed.nickname || parsed.username || "Mr Red";
+                    localStorage.setItem(STAFF_KEY, JSON.stringify({
+                        userId: String(parsed.id || `discord_${displayName}`),
+                        userName: displayName,
+                        roleName: parsed.roleName || "Rick Town Staff",
+                        avatar: parsed.avatar || "https://cdn.discordapp.com/embed/avatars/0.png"
+                    }));
+                } catch (_) {}
+            }
+            renderPortal();
+            renderAuditLog();
+            syncPortal();
+            setInterval(() => {
+                refreshHeaderAndCard();
+                syncPortal();
+            }, 4000);
+            setInterval(() => refreshHeaderAndCard(), 1000);
+        });
     </script>
 </body>
 </html>
